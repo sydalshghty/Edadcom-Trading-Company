@@ -1,0 +1,661 @@
+<t t-name="website.privacypolicy">
+    <t t-call="website.layout">
+        <t t-set="is_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+        <t t-set="additional_title" t-value="'سياسة الخصوصية' if is_ar else 'Privacy Policy'"/>
+
+        <div id="wrap" t-att-class="'oe_structure oe_empty edadcom-privacy-page is-rtl' if is_ar else 'oe_structure oe_empty edadcom-privacy-page is-ltr'" t-att-dir="'rtl' if is_ar else 'ltr'">
+
+            <style>
+                .edadcom-privacy-page {
+                    --ep-orange: #F26426;
+                    --ep-orange-dark: #D95720;
+                    --ep-orange-soft: #FFF3ED;
+                    --ep-ink: #111315;
+                    --ep-text: #34393E;
+                    --ep-muted: #6B7279;
+                    --ep-line: #E2E5E8;
+                    --ep-line-soft: #ECEEEF;
+                    --ep-soft: #F7F8F9;
+                    --ep-white: #FFFFFF;
+                    background: var(--ep-white);
+                    color: var(--ep-text);
+                }
+                .edadcom-privacy-page,
+                .edadcom-privacy-page * { box-sizing: border-box; }
+                .edadcom-privacy-page.is-rtl { font-family: "Tajawal", "Noto Sans Arabic", Arial, sans-serif; }
+                .edadcom-privacy-page.is-ltr { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+                .edadcom-privacy-shell { width: min(1260px, calc(100% - 48px)); margin-inline: auto; }
+
+                /* HERO */
+                .edadcom-privacy-hero {
+                    position: relative;
+                    padding: 62px 0 56px;
+                    overflow: hidden;
+                    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFC 100%);
+                    border-bottom: 1px solid var(--ep-line-soft);
+                }
+                .edadcom-privacy-hero:before {
+                    content: "";
+                    position: absolute;
+                    width: 430px;
+                    height: 430px;
+                    inset-inline-end: -150px;
+                    top: -210px;
+                    border-radius: 50%;
+                    background: radial-gradient(circle, rgba(242,100,38,.09) 0%, rgba(242,100,38,0) 70%);
+                    pointer-events: none;
+                }
+                .edadcom-privacy-hero-grid {
+                    position: relative;
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+                    gap: clamp(48px, 7vw, 96px);
+                    align-items: center;
+                }
+                .edadcom-privacy-hero-copy { max-width: 800px; text-align: start; }
+                .edadcom-privacy-eyebrow {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 14px;
+                    color: var(--ep-orange-dark);
+                    font-size: 13px;
+                    font-weight: 850;
+                    line-height: 1.4;
+                }
+                .edadcom-privacy-eyebrow:before {
+                    content: "";
+                    width: 30px;
+                    height: 2px;
+                    border-radius: 999px;
+                    background: var(--ep-orange);
+                }
+                .edadcom-privacy-hero h1 {
+                    margin: 0;
+                    color: var(--ep-ink);
+                    font-size: clamp(38px, 4vw, 56px);
+                    font-weight: 850;
+                    line-height: 1.18;
+                    letter-spacing: -.025em;
+                }
+                .edadcom-privacy-company {
+                    margin: 10px 0 0;
+                    color: #262A2E;
+                    font-size: 17px;
+                    font-weight: 750;
+                }
+                .edadcom-privacy-lead {
+                    max-width: 790px;
+                    margin: 20px 0 0;
+                    color: #555C62;
+                    font-size: 16.5px;
+                    line-height: 1.95;
+                }
+                .edadcom-privacy-meta {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 10px 16px;
+                    margin-top: 24px;
+                    color: var(--ep-muted);
+                    font-size: 13px;
+                }
+                .edadcom-privacy-meta strong { color: var(--ep-ink); }
+                .edadcom-privacy-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 7px;
+                    min-height: 34px;
+                    padding: 0 12px;
+                    border: 1px solid #F0D2C4;
+                    border-radius: 999px;
+                    background: var(--ep-orange-soft);
+                    color: var(--ep-orange-dark);
+                    font-weight: 800;
+                }
+
+                .edadcom-privacy-glance {
+                    position: relative;
+                    padding: 27px 28px;
+                    border: 1px solid #DFE3E6;
+                    border-radius: 16px;
+                    background: #FFFFFF;
+                    box-shadow: 0 16px 42px rgba(17,20,22,.07);
+                    text-align: start;
+                }
+                .edadcom-privacy-glance:before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    inset-inline: 0;
+                    height: 3px;
+                    background: var(--ep-orange);
+                    border-radius: 16px 16px 0 0;
+                }
+                .edadcom-privacy-glance-head {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding-bottom: 18px;
+                    margin-bottom: 2px;
+                    border-bottom: 1px solid var(--ep-line-soft);
+                }
+                .edadcom-privacy-glance-icon {
+                    width: 44px;
+                    height: 44px;
+                    flex: 0 0 44px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 12px;
+                    background: var(--ep-orange-soft);
+                    color: var(--ep-orange-dark);
+                    font-size: 18px;
+                }
+                .edadcom-privacy-glance-head strong {
+                    display: block;
+                    color: var(--ep-ink);
+                    font-size: 17px;
+                    font-weight: 850;
+                }
+                .edadcom-privacy-glance-head span {
+                    display: block;
+                    margin-top: 3px;
+                    color: var(--ep-muted);
+                    font-size: 12.5px;
+                    line-height: 1.55;
+                }
+                .edadcom-privacy-glance-row {
+                    display: grid;
+                    grid-template-columns: 28px minmax(0, 1fr);
+                    gap: 10px;
+                    padding: 15px 0;
+                    border-bottom: 1px solid var(--ep-line-soft);
+                    color: #555C62;
+                    font-size: 13px;
+                    line-height: 1.65;
+                }
+                .edadcom-privacy-glance-row:last-child { border-bottom: 0; padding-bottom: 0; }
+                .edadcom-privacy-glance-row i {
+                    width: 28px;
+                    height: 28px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    background: #FFF8F4;
+                    color: var(--ep-orange-dark);
+                    font-size: 12px;
+                }
+
+                /* MAIN CONTENT */
+                .edadcom-privacy-content { padding: 54px 0 72px; background: #FFFFFF; }
+                .edadcom-privacy-intro {
+                    max-width: 930px;
+                    margin-bottom: 30px;
+                    text-align: start;
+                }
+                .edadcom-privacy-intro h2 {
+                    margin: 0;
+                    color: var(--ep-ink);
+                    font-size: clamp(27px, 2.5vw, 36px);
+                    font-weight: 850;
+                    line-height: 1.32;
+                }
+                .edadcom-privacy-intro p {
+                    margin: 10px 0 0;
+                    color: var(--ep-muted);
+                    font-size: 15px;
+                    line-height: 1.9;
+                }
+                .edadcom-privacy-layout {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) 300px;
+                    gap: 38px;
+                    align-items: start;
+                }
+
+                /* ACCORDION */
+                .edadcom-privacy-accordion { display: grid; gap: 10px; }
+                .edadcom-privacy-accordion .accordion-item {
+                    border: 1px solid #DFE3E6;
+                    border-radius: 12px !important;
+                    overflow: hidden;
+                    background: #FFFFFF;
+                    box-shadow: 0 3px 12px rgba(17,20,22,.025);
+                }
+                .edadcom-privacy-accordion .accordion-button {
+                    min-height: 66px;
+                    padding: 16px 20px;
+                    background: #FFFFFF;
+                    color: var(--ep-ink);
+                    font-size: 16px;
+                    font-weight: 800;
+                    line-height: 1.55;
+                    text-align: start;
+                    box-shadow: none !important;
+                }
+                .edadcom-privacy-page.is-rtl .edadcom-privacy-accordion .accordion-button::after {
+                    margin-right: auto;
+                    margin-left: 0;
+                }
+                .edadcom-privacy-page.is-ltr .edadcom-privacy-accordion .accordion-button::after {
+                    margin-left: auto;
+                    margin-right: 0;
+                }
+                .edadcom-privacy-accordion .accordion-button:not(.collapsed) {
+                    background: #FFF9F6;
+                    color: var(--ep-ink);
+                    border-bottom: 1px solid #F2E5DE;
+                }
+                .edadcom-privacy-accordion .accordion-button:focus { outline: none; }
+                .edadcom-privacy-accordion .accordion-body {
+                    padding: 21px 22px 24px;
+                    color: var(--ep-text);
+                    font-size: 14.5px;
+                    line-height: 1.9;
+                    text-align: start;
+                }
+                .edadcom-privacy-accordion .accordion-body p { margin: 0 0 14px; }
+                .edadcom-privacy-accordion .accordion-body p:last-child { margin-bottom: 0; }
+                .edadcom-privacy-accordion .accordion-body h3 {
+                    margin: 20px 0 8px;
+                    color: var(--ep-ink);
+                    font-size: 15px;
+                    font-weight: 850;
+                    line-height: 1.55;
+                }
+                .edadcom-privacy-accordion .accordion-body h3:first-child { margin-top: 0; }
+                .edadcom-privacy-accordion .accordion-body ul {
+                    margin: 0 0 12px;
+                    padding-inline-start: 22px;
+                }
+                .edadcom-privacy-accordion .accordion-body li { margin-bottom: 6px; }
+                .edadcom-privacy-accordion .accordion-body li:last-child { margin-bottom: 0; }
+                .edadcom-privacy-accordion a {
+                    color: var(--ep-orange-dark);
+                    font-weight: 750;
+                    text-decoration: none;
+                }
+                .edadcom-privacy-accordion a:hover { text-decoration: underline; }
+
+                /* SIDEBAR */
+                .edadcom-privacy-side {
+                    position: sticky;
+                    top: 110px;
+                    padding-inline-start: 28px;
+                    border-inline-start: 1px solid var(--ep-line);
+                    text-align: start;
+                }
+                .edadcom-privacy-side-kicker {
+                    display: inline-block;
+                    margin-bottom: 7px;
+                    color: var(--ep-orange-dark);
+                    font-size: 12px;
+                    font-weight: 900;
+                }
+                .edadcom-privacy-side h3 {
+                    margin: 0;
+                    color: var(--ep-ink);
+                    font-size: 21px;
+                    font-weight: 850;
+                    line-height: 1.45;
+                }
+                .edadcom-privacy-side-lead {
+                    margin: 8px 0 23px;
+                    color: var(--ep-muted);
+                    font-size: 13px;
+                    line-height: 1.75;
+                }
+                .edadcom-privacy-side-item {
+                    display: grid;
+                    grid-template-columns: 30px minmax(0, 1fr);
+                    gap: 10px;
+                    padding: 0 0 17px;
+                    color: #555C62;
+                    font-size: 12.8px;
+                    line-height: 1.65;
+                }
+                .edadcom-privacy-side-item i {
+                    width: 30px;
+                    height: 30px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    background: var(--ep-orange-soft);
+                    color: var(--ep-orange-dark);
+                    font-size: 12px;
+                }
+                .edadcom-privacy-side-contact {
+                    margin-top: 5px;
+                    padding-top: 18px;
+                    border-top: 1px solid var(--ep-line);
+                }
+                .edadcom-privacy-side-contact strong {
+                    display: block;
+                    margin-bottom: 4px;
+                    color: var(--ep-ink);
+                    font-size: 13px;
+                    font-weight: 850;
+                }
+                .edadcom-privacy-side-contact a {
+                    color: var(--ep-orange-dark) !important;
+                    font-size: 13px;
+                    font-weight: 750;
+                    text-decoration: none !important;
+                }
+
+                /* FINAL CONTACT */
+                .edadcom-privacy-contact {
+                    margin-top: 28px;
+                    padding: 22px 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 22px;
+                    border: 1px solid #E2E5E8;
+                    border-radius: 13px;
+                    background: var(--ep-soft);
+                    text-align: start;
+                }
+                .edadcom-privacy-contact strong {
+                    display: block;
+                    margin-bottom: 4px;
+                    color: var(--ep-ink);
+                    font-size: 15px;
+                    font-weight: 850;
+                }
+                .edadcom-privacy-contact p {
+                    margin: 0;
+                    color: var(--ep-muted);
+                    font-size: 13.5px;
+                    line-height: 1.7;
+                }
+                .edadcom-privacy-contact-link {
+                    min-height: 42px;
+                    padding: 0 17px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 1px solid #E5A184;
+                    border-radius: 8px;
+                    background: #FFFFFF;
+                    color: var(--ep-orange-dark) !important;
+                    font-size: 13px;
+                    font-weight: 850;
+                    text-decoration: none !important;
+                    white-space: nowrap;
+                }
+                .edadcom-privacy-contact-link:hover { background: #FFF8F4; }
+
+                @media (max-width: 980px) {
+                    .edadcom-privacy-hero-grid { grid-template-columns: 1fr; gap: 30px; }
+                    .edadcom-privacy-glance { max-width: 720px; }
+                    .edadcom-privacy-layout { grid-template-columns: 1fr; gap: 34px; }
+                    .edadcom-privacy-side {
+                        position: static;
+                        padding-inline-start: 0;
+                        padding-top: 26px;
+                        border-inline-start: 0;
+                        border-top: 1px solid var(--ep-line);
+                    }
+                }
+                @media (max-width: 680px) {
+                    .edadcom-privacy-shell { width: calc(100% - 24px); }
+                    .edadcom-privacy-hero { padding: 40px 0 36px; }
+                    .edadcom-privacy-hero h1 { font-size: 32px; }
+                    .edadcom-privacy-company { font-size: 16px; }
+                    .edadcom-privacy-lead { font-size: 15px; line-height: 1.85; }
+                    .edadcom-privacy-glance { padding: 22px 18px; border-radius: 13px; }
+                    .edadcom-privacy-content { padding: 40px 0 52px; }
+                    .edadcom-privacy-accordion .accordion-button { min-height: 60px; padding: 14px 15px; font-size: 14.5px; }
+                    .edadcom-privacy-accordion .accordion-body { padding: 17px 15px 20px; font-size: 14px; }
+                    .edadcom-privacy-contact { align-items: flex-start; flex-direction: column; }
+                    .edadcom-privacy-contact-link { width: 100%; }
+                }
+            </style>
+
+            <section class="edadcom-privacy-hero" aria-labelledby="edadcom-privacy-title">
+                <div class="edadcom-privacy-shell">
+                    <div class="edadcom-privacy-hero-grid">
+                        <div class="edadcom-privacy-hero-copy">
+                            <div class="edadcom-privacy-eyebrow">
+                                <t t-if="is_ar">الخصوصية وحماية البيانات</t>
+                                <t t-else="">Privacy &amp; Data Protection</t>
+                            </div>
+                            <h1 id="edadcom-privacy-title"><t t-if="is_ar">سياسة الخصوصية</t><t t-else="">Privacy Policy</t></h1>
+                            <p class="edadcom-privacy-company"><t t-if="is_ar">شركة عددكم التجارية</t><t t-else="">Edadcom Trading Company</t></p>
+                            <p class="edadcom-privacy-lead">
+                                <t t-if="is_ar">نوضح هنا، بلغة واضحة، ما البيانات الشخصية التي قد نجمعها عند استخدامك لموقع عددكم وخدماته، ولماذا نحتاجها، وكيف نحميها، ومتى قد نشاركها، وكيف يمكنك ممارسة حقوقك المتعلقة بها.</t>
+                                <t t-else="">This policy explains, in clear terms, what personal data we may collect when you use Edadcom's website and services, why we need it, how we protect it, when it may be shared, and how you can exercise your rights.</t>
+                            </p>
+                            <div class="edadcom-privacy-meta">
+                                <span><strong><t t-if="is_ar">آخر تحديث:</t><t t-else="">Last updated:</t></strong> <t t-if="is_ar">15 يوليو 2026</t><t t-else="">July 15, 2026</t></span>
+                                <span class="edadcom-privacy-badge"><i class="fa fa-shield" aria-hidden="true"/><t t-if="is_ar">نظام حماية البيانات الشخصية (PDPL)</t><t t-else="">Saudi PDPL</t></span>
+                            </div>
+                        </div>
+
+                        <aside class="edadcom-privacy-glance" aria-label="Privacy at a glance">
+                            <div class="edadcom-privacy-glance-head">
+                                <span class="edadcom-privacy-glance-icon"><i class="fa fa-lock" aria-hidden="true"/></span>
+                                <div>
+                                    <strong><t t-if="is_ar">خصوصيتك باختصار</t><t t-else="">Privacy at a Glance</t></strong>
+                                    <span><t t-if="is_ar">أهم ما تحتاج معرفته قبل قراءة التفاصيل.</t><t t-else="">The key points before you read the full policy.</t></span>
+                                </div>
+                            </div>
+                            <div class="edadcom-privacy-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">لا نبيع بياناتك الشخصية.</t><t t-else="">We do not sell your personal data.</t></span></div>
+                            <div class="edadcom-privacy-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">نستخدم البيانات لتقديم خدماتنا وتنفيذ طلباتك ودعم تجربتك مع عددكم.</t><t t-else="">We use data to provide our services, fulfill your orders, and support your experience with Edadcom.</t></span></div>
+                            <div class="edadcom-privacy-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">نشارك البيانات فقط عند الحاجة مع مزودي الخدمات أو الجهات المختصة كما هو موضح أدناه.</t><t t-else="">We only share data where needed with service providers or competent authorities as described below.</t></span></div>
+                            <div class="edadcom-privacy-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">يمكنك التواصل معنا لممارسة حقوقك المتعلقة ببياناتك الشخصية.</t><t t-else="">You can contact us to exercise your rights regarding your personal data.</t></span></div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section class="edadcom-privacy-content">
+                <div class="edadcom-privacy-shell">
+                    <div class="edadcom-privacy-intro">
+                        <h2><t t-if="is_ar">كيف نتعامل مع بياناتك الشخصية</t><t t-else="">How We Handle Your Personal Data</t></h2>
+                        <p>
+                            <t t-if="is_ar">تلتزم شركة عددكم التجارية بحماية البيانات الشخصية ومعالجتها وفق نظام حماية البيانات الشخصية (PDPL) في المملكة العربية السعودية ولائحته التنفيذية والأنظمة واللوائح ذات العلاقة.</t>
+                            <t t-else="">Edadcom Trading Company is committed to protecting and processing personal data in accordance with Saudi Arabia's Personal Data Protection Law (PDPL), its Implementing Regulations, and other applicable laws and regulations.</t>
+                        </p>
+                    </div>
+
+                    <div class="edadcom-privacy-layout">
+                        <div class="accordion edadcom-privacy-accordion" id="edadcomPrivacyAccordion">
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading1">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse1" aria-expanded="true" aria-controls="privacyCollapse1"><t t-if="is_ar">1. نطاق تطبيق سياسة الخصوصية</t><t t-else="">1. Scope of This Privacy Policy</t></button>
+                                </h2>
+                                <div id="privacyCollapse1" class="accordion-collapse collapse show" aria-labelledby="privacyHeading1" data-bs-parent="#edadcomPrivacyAccordion">
+                                    <div class="accordion-body">
+                                        <p><t t-if="is_ar">تنطبق هذه السياسة على البيانات الشخصية التي نجمعها عندما:</t><t t-else="">This policy applies to personal data we collect when you:</t></p>
+                                        <ul>
+                                            <li><t t-if="is_ar">تستخدم موقعنا الإلكتروني أو خدماتنا الرقمية.</t><t t-else="">Use our website or digital services.</t></li>
+                                            <li><t t-if="is_ar">تتسوق في أحد فروعنا أو صالات العرض.</t><t t-else="">Shop at one of our branches or showrooms.</t></li>
+                                            <li><t t-if="is_ar">تتواصل مع خدمة العملاء أو أي من قنواتنا الرسمية.</t><t t-else="">Contact our customer service team or any of our official channels.</t></li>
+                                            <li><t t-if="is_ar">تتلقى رسائل تسويقية أو عروضًا من عددكم، عندما يكون ذلك مسموحًا.</t><t t-else="">Receive marketing messages or offers from Edadcom, where permitted.</t></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse2" aria-expanded="false" aria-controls="privacyCollapse2"><t t-if="is_ar">2. البيانات الشخصية التي نجمعها</t><t t-else="">2. Personal Data We Collect</t></button></h2>
+                                <div id="privacyCollapse2" class="accordion-collapse collapse" aria-labelledby="privacyHeading2" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <h3><t t-if="is_ar">بيانات الهوية</t><t t-else="">Identity data</t></h3>
+                                    <ul>
+                                        <li><t t-if="is_ar">الاسم الكامل.</t><t t-else="">Full name.</t></li>
+                                        <li><t t-if="is_ar">الجنس أو الجنسية أو تاريخ الميلاد عندما تكون مطلوبة فعليًا لخدمة محددة.</t><t t-else="">Gender, nationality, or date of birth where actually required for a specific service.</t></li>
+                                    </ul>
+                                    <h3><t t-if="is_ar">بيانات الاتصال والعنوان</t><t t-else="">Contact and address data</t></h3>
+                                    <ul>
+                                        <li><t t-if="is_ar">رقم الجوال وعنوان البريد الإلكتروني.</t><t t-else="">Mobile number and email address.</t></li>
+                                        <li><t t-if="is_ar">العنوان الوطني أو عنوان التوصيل.</t><t t-else="">National Address or delivery address.</t></li>
+                                    </ul>
+                                    <h3><t t-if="is_ar">بيانات المشتريات والمعاملات</t><t t-else="">Purchase and transaction data</t></h3>
+                                    <ul>
+                                        <li><t t-if="is_ar">تفاصيل المنتجات أو الخدمات التي تم شراؤها.</t><t t-else="">Details of products or services purchased.</t></li>
+                                        <li><t t-if="is_ar">بيانات الدفع اللازمة لإتمام العملية، بحسب طريقة الدفع المستخدمة.</t><t t-else="">Payment information required to complete a transaction, depending on the payment method used.</t></li>
+                                        <li><t t-if="is_ar">رقم الطلب وتاريخه وحالته وطلبات الإرجاع أو الضمان.</t><t t-else="">Order number, date, status, returns, and warranty requests.</t></li>
+                                    </ul>
+                                    <h3><t t-if="is_ar">بيانات الاستخدام والبيانات التقنية</t><t t-else="">Usage and technical data</t></h3>
+                                    <ul>
+                                        <li><t t-if="is_ar">معلومات تسجيل الدخول عند إنشاء حساب.</t><t t-else="">Login information when an account is created.</t></li>
+                                        <li><t t-if="is_ar">نوع الجهاز والمتصفح ونظام التشغيل وعنوان IP.</t><t t-else="">Device type, browser, operating system, and IP address.</t></li>
+                                        <li><t t-if="is_ar">ملفات تعريف الارتباط وسجل التصفح وموقع الجهاز عند منح الإذن بذلك.</t><t t-else="">Cookies, browsing activity, and device location where permission has been granted.</t></li>
+                                    </ul>
+                                    <h3><t t-if="is_ar">بيانات التسويق والاهتمامات</t><t t-else="">Marketing and preference data</t></h3>
+                                    <ul>
+                                        <li><t t-if="is_ar">التفضيلات والمنتجات المفضلة وإجابات الاستبيانات.</t><t t-else="">Preferences, favorite products, and survey responses.</t></li>
+                                        <li><t t-if="is_ar">تفاعلك مع الرسائل التسويقية أو رسائل البريد الإلكتروني.</t><t t-else="">Your interactions with marketing messages or emails.</t></li>
+                                    </ul>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse3" aria-expanded="false" aria-controls="privacyCollapse3"><t t-if="is_ar">3. كيف نجمع بياناتك؟</t><t t-else="">3. How We Collect Your Data</t></button></h2>
+                                <div id="privacyCollapse3" class="accordion-collapse collapse" aria-labelledby="privacyHeading3" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <ul>
+                                        <li><t t-if="is_ar">مباشرة منك، مثل إنشاء الحساب أو تقديم طلب أو التواصل معنا أو تعبئة أحد النماذج.</t><t t-else="">Directly from you, for example when you create an account, place an order, contact us, or complete a form.</t></li>
+                                        <li><t t-if="is_ar">من خلال زيارتك لفروعنا أو استخدام خدمات ما بعد البيع.</t><t t-else="">Through your visits to our branches or use of after-sales services.</t></li>
+                                        <li><t t-if="is_ar">من خلال ملفات تعريف الارتباط وأدوات القياس عند تصفح موقعنا.</t><t t-else="">Through cookies and measurement tools when you browse our website.</t></li>
+                                        <li><t t-if="is_ar">من أطراف ثالثة مثل مزودي خدمات الدفع والشحن والخدمات التقنية، بالقدر اللازم لتقديم الخدمة.</t><t t-else="">From third parties such as payment, shipping, and technology service providers, to the extent needed to provide the service.</t></li>
+                                    </ul>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse4" aria-expanded="false" aria-controls="privacyCollapse4"><t t-if="is_ar">4. لماذا نستخدم بياناتك؟</t><t t-else="">4. Why We Use Your Data</t></button></h2>
+                                <div id="privacyCollapse4" class="accordion-collapse collapse" aria-labelledby="privacyHeading4" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <ul>
+                                        <li><t t-if="is_ar">إنشاء حسابك وإدارته.</t><t t-else="">Create and manage your account.</t></li>
+                                        <li><t t-if="is_ar">معالجة الطلبات والمدفوعات والتوصيل والإرجاع.</t><t t-else="">Process orders, payments, delivery, and returns.</t></li>
+                                        <li><t t-if="is_ar">تقديم خدمات ما بعد البيع والدعم والرد على الاستفسارات.</t><t t-else="">Provide after-sales support and respond to inquiries.</t></li>
+                                        <li><t t-if="is_ar">حماية الموقع والأنظمة والحد من الاحتيال أو إساءة الاستخدام.</t><t t-else="">Protect our website and systems and help prevent fraud or misuse.</t></li>
+                                        <li><t t-if="is_ar">تحليل الأداء وتحسين تجربة المستخدم.</t><t t-else="">Analyze performance and improve the user experience.</t></li>
+                                        <li><t t-if="is_ar">إرسال العروض والرسائل التسويقية عندما يكون ذلك مسموحًا أو بناءً على موافقتك عندما تكون الموافقة مطلوبة.</t><t t-else="">Send offers and marketing communications where permitted or based on your consent where consent is required.</t></li>
+                                    </ul>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse5" aria-expanded="false" aria-controls="privacyCollapse5"><t t-if="is_ar">5. مشاركة البيانات الشخصية</t><t t-else="">5. Sharing Personal Data</t></button></h2>
+                                <div id="privacyCollapse5" class="accordion-collapse collapse" aria-labelledby="privacyHeading5" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">لا نبيع بياناتك الشخصية. وقد نشارك البيانات، عند الحاجة وبالقدر اللازم، مع:</t><t t-else="">We do not sell your personal data. Where necessary, and only to the extent required, we may share data with:</t></p>
+                                    <ul>
+                                        <li><t t-if="is_ar">شركات الشحن والتوصيل.</t><t t-else="">Shipping and delivery companies.</t></li>
+                                        <li><t t-if="is_ar">مزودي خدمات الدفع الإلكتروني.</t><t t-else="">Electronic payment service providers.</t></li>
+                                        <li><t t-if="is_ar">مزودي الخدمات التقنية والاستضافة والتحليلات.</t><t t-else="">Technology, hosting, and analytics service providers.</t></li>
+                                        <li><t t-if="is_ar">مزودي خدمات التسويق والبريد الإلكتروني عند وجود أساس نظامي مناسب.</t><t t-else="">Marketing and email service providers where an appropriate legal basis exists.</t></li>
+                                        <li><t t-if="is_ar">الجهات الحكومية أو التنظيمية المختصة عندما يكون الإفصاح مطلوبًا بموجب الأنظمة.</t><t t-else="">Relevant government or regulatory authorities where disclosure is required by law.</t></li>
+                                    </ul>
+                                    <p><t t-if="is_ar">نطلب من مزودي الخدمات الذين يعالجون البيانات نيابةً عنا المحافظة على سريتها وتطبيق متطلبات الحماية المناسبة.</t><t t-else="">We require service providers that process personal data on our behalf to maintain confidentiality and apply appropriate data protection safeguards.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse6" aria-expanded="false" aria-controls="privacyCollapse6"><t t-if="is_ar">6. ملفات تعريف الارتباط (Cookies)</t><t t-else="">6. Cookies</t></button></h2>
+                                <div id="privacyCollapse6" class="accordion-collapse collapse" aria-labelledby="privacyHeading6" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">نستخدم ملفات تعريف الارتباط وتقنيات مشابهة لتشغيل الموقع وتحسين الأداء وقياس الاستخدام وتخصيص بعض التجارب.</t><t t-else="">We use cookies and similar technologies to operate the website, improve performance, measure usage, and personalize certain experiences.</t></p>
+                                    <ul>
+                                        <li><t t-if="is_ar">ملفات ضرورية لتشغيل الجلسات والوظائف الأساسية.</t><t t-else="">Essential cookies used for sessions and core functionality.</t></li>
+                                        <li><t t-if="is_ar">ملفات قياس وتحليلات، بما في ذلك أدوات التحليل المستخدمة في الموقع.</t><t t-else="">Measurement and analytics cookies, including analytics tools used on the website.</t></li>
+                                        <li><t t-if="is_ar">ملفات تسويقية أو إعلانية عندما تكون مفعلة ومسموحًا بها.</t><t t-else="">Marketing or advertising cookies where enabled and permitted.</t></li>
+                                    </ul>
+                                    <p><t t-if="is_ar">يمكنك إدارة ملفات تعريف الارتباط من خلال إعدادات المتصفح. وقد يؤثر تعطيل بعض الملفات في بعض وظائف الموقع.</t><t t-else="">You can manage cookies through your browser settings. Disabling certain cookies may affect some website functionality.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading7"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse7" aria-expanded="false" aria-controls="privacyCollapse7"><t t-if="is_ar">7. حماية البيانات وأمنها</t><t t-else="">7. Data Protection and Security</t></button></h2>
+                                <div id="privacyCollapse7" class="accordion-collapse collapse" aria-labelledby="privacyHeading7" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">نطبق تدابير تقنية وتنظيمية مناسبة لحماية البيانات الشخصية من الوصول أو الاستخدام أو التعديل أو الإفصاح غير المصرح به.</t><t t-else="">We apply appropriate technical and organizational measures to protect personal data against unauthorized access, use, alteration, or disclosure.</t></p>
+                                    <ul>
+                                        <li><t t-if="is_ar">تشفير الاتصال بالموقع أثناء نقل البيانات.</t><t t-else="">Encryption of website connections while data is in transit.</t></li>
+                                        <li><t t-if="is_ar">ضوابط وصول وصلاحيات مناسبة للأنظمة والبيانات.</t><t t-else="">Appropriate access controls and permissions for systems and data.</t></li>
+                                        <li><t t-if="is_ar">إجراءات أمنية تشغيلية ومراجعة مستمرة للمخاطر.</t><t t-else="">Operational security procedures and ongoing risk review.</t></li>
+                                    </ul>
+                                    <p><t t-if="is_ar">ومع ذلك، لا توجد وسيلة نقل أو تخزين إلكتروني يمكن ضمان أمانها بنسبة 100%.</t><t t-else="">However, no method of electronic transmission or storage can be guaranteed to be 100% secure.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading8"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse8" aria-expanded="false" aria-controls="privacyCollapse8"><t t-if="is_ar">8. حقوقك المتعلقة ببياناتك الشخصية</t><t t-else="">8. Your Personal Data Rights</t></button></h2>
+                                <div id="privacyCollapse8" class="accordion-collapse collapse" aria-labelledby="privacyHeading8" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">وفقًا لنظام حماية البيانات الشخصية، وبحسب ما ينطبق على حالتك، قد تشمل حقوقك ما يلي:</t><t t-else="">Under the PDPL, and depending on your circumstances, your rights may include:</t></p>
+                                    <ul>
+                                        <li><t t-if="is_ar">الحق في معرفة الغرض من جمع بياناتك والأساس الذي تستند إليه معالجتها.</t><t t-else="">The right to know the purpose for collecting your data and the basis on which it is processed.</t></li>
+                                        <li><t t-if="is_ar">الحق في الوصول إلى بياناتك الشخصية وطلب نسخة منها وفقًا لما يتيحه النظام.</t><t t-else="">The right to access your personal data and request a copy where provided by law.</t></li>
+                                        <li><t t-if="is_ar">الحق في طلب تصحيح البيانات غير الدقيقة أو استكمال البيانات الناقصة.</t><t t-else="">The right to request correction of inaccurate or incomplete data.</t></li>
+                                        <li><t t-if="is_ar">الحق في طلب إتلاف البيانات عندما تنطبق الشروط النظامية.</t><t t-else="">The right to request destruction of personal data where the legal conditions are met.</t></li>
+                                        <li><t t-if="is_ar">سحب الموافقة عندما تكون المعالجة مبنية عليها، وفقًا للأنظمة المعمول بها.</t><t t-else="">The right to withdraw consent where processing is based on consent, subject to applicable law.</t></li>
+                                        <li><t t-if="is_ar">تقديم شكوى إلى الجهة المختصة وفق الإجراءات النظامية.</t><t t-else="">The right to submit a complaint to the competent authority in accordance with applicable procedures.</t></li>
+                                    </ul>
+                                    <p><t t-if="is_ar">يمكنك ممارسة حقوقك من خلال التواصل معنا عبر بيانات الاتصال الواردة في نهاية هذه السياسة.</t><t t-else="">You can exercise your rights by contacting us using the details provided at the end of this policy.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading9"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse9" aria-expanded="false" aria-controls="privacyCollapse9"><t t-if="is_ar">9. مدة الاحتفاظ بالبيانات</t><t t-else="">9. Data Retention</t></button></h2>
+                                <div id="privacyCollapse9" class="accordion-collapse collapse" aria-labelledby="privacyHeading9" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">نحتفظ ببياناتك الشخصية للمدة اللازمة لتحقيق الأغراض الموضحة في هذه السياسة، أو للمدة التي تتطلبها الأنظمة أو الالتزامات النظامية أو التعاقدية ذات العلاقة.</t><t t-else="">We retain personal data for as long as necessary to fulfill the purposes described in this policy or as required by applicable legal, regulatory, or contractual obligations.</t></p>
+                                    <p><t t-if="is_ar">وعند انتهاء الحاجة إليها، يتم حذف البيانات أو إتلافها أو إخفاء هويتها وفقًا لما تسمح به الأنظمة.</t><t t-else="">When the data is no longer needed, it is deleted, destroyed, or anonymized as permitted by applicable law.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading10"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse10" aria-expanded="false" aria-controls="privacyCollapse10"><t t-if="is_ar">10. نقل البيانات خارج المملكة</t><t t-else="">10. Transfers Outside Saudi Arabia</t></button></h2>
+                                <div id="privacyCollapse10" class="accordion-collapse collapse" aria-labelledby="privacyHeading10" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">قد تتطلب بعض الخدمات استخدام مزودي خدمة أو بنى تقنية خارج المملكة العربية السعودية. وفي هذه الحالات، نحرص على أن يتم نقل البيانات وفق المتطلبات والضوابط النظامية المعمول بها.</t><t t-else="">Certain services may involve service providers or technical infrastructure located outside Saudi Arabia. Where this occurs, we seek to ensure that transfers comply with applicable legal requirements and safeguards.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading11"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse11" aria-expanded="false" aria-controls="privacyCollapse11"><t t-if="is_ar">11. التعديلات على سياسة الخصوصية</t><t t-else="">11. Changes to This Privacy Policy</t></button></h2>
+                                <div id="privacyCollapse11" class="accordion-collapse collapse" aria-labelledby="privacyHeading11" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">قد نقوم بتحديث هذه السياسة من وقت إلى آخر. وعند إجراء تغييرات جوهرية، سنوضح ذلك بالطريقة المناسبة، كما سنحدّث تاريخ «آخر تحديث» الظاهر أعلى الصفحة.</t><t t-else="">We may update this policy from time to time. If material changes are made, we will provide appropriate notice and update the “Last updated” date shown at the top of this page.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="privacyHeading12"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privacyCollapse12" aria-expanded="false" aria-controls="privacyCollapse12"><t t-if="is_ar">12. كيفية التواصل معنا</t><t t-else="">12. How to Contact Us</t></button></h2>
+                                <div id="privacyCollapse12" class="accordion-collapse collapse" aria-labelledby="privacyHeading12" data-bs-parent="#edadcomPrivacyAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">إذا كان لديك استفسار أو طلب يتعلق بهذه السياسة أو ببياناتك الشخصية، يمكنك التواصل معنا عبر:</t><t t-else="">If you have a question or request regarding this policy or your personal data, you can contact us through:</t></p>
+                                    <ul>
+                                        <li><t t-if="is_ar">البريد الإلكتروني:</t><t t-else="">Email:</t> <a href="mailto:privacy@edadcom.com">privacy@edadcom.com</a></li>
+                                        <li><t t-if="is_ar">صفحة التواصل:</t><t t-else="">Contact page:</t> <a href="https://www.edadcom.com/contactus">www.edadcom.com/contactus</a></li>
+                                    </ul>
+                                </div></div>
+                            </div>
+                        </div>
+
+                        <aside class="edadcom-privacy-side" aria-label="Privacy summary">
+                            <span class="edadcom-privacy-side-kicker"><t t-if="is_ar">ملخص مهم</t><t t-else="">Key Summary</t></span>
+                            <h3><t t-if="is_ar">بياناتك تبقى تحت ضوابط واضحة</t><t t-else="">Your Data Is Handled Under Clear Controls</t></h3>
+                            <p class="edadcom-privacy-side-lead"><t t-if="is_ar">هذه النقاط تلخص المبدأ العام، بينما توضح الأقسام المقابلة التفاصيل الكاملة.</t><t t-else="">These points summarize the overall approach. The sections beside them provide the full details.</t></p>
+                            <div class="edadcom-privacy-side-item"><i class="fa fa-lock" aria-hidden="true"/><span><t t-if="is_ar">نطبق تدابير مناسبة لحماية البيانات من الوصول أو الاستخدام غير المصرح به.</t><t t-else="">We apply appropriate measures to protect data against unauthorized access or use.</t></span></div>
+                            <div class="edadcom-privacy-side-item"><i class="fa fa-exchange" aria-hidden="true"/><span><t t-if="is_ar">نشارك البيانات عند الحاجة وبالقدر اللازم لتقديم الخدمة أو الامتثال للمتطلبات النظامية.</t><t t-else="">We share data only where needed to provide the service or comply with applicable legal requirements.</t></span></div>
+                            <div class="edadcom-privacy-side-item"><i class="fa fa-user" aria-hidden="true"/><span><t t-if="is_ar">يمكنك التواصل معنا بشأن الوصول أو التصحيح أو الإتلاف أو أي طلب متعلق بالخصوصية.</t><t t-else="">You can contact us regarding access, correction, destruction, or other privacy-related requests.</t></span></div>
+                            <div class="edadcom-privacy-side-contact">
+                                <strong><t t-if="is_ar">تواصل بخصوص الخصوصية</t><t t-else="">Privacy Contact</t></strong>
+                                <a href="mailto:privacy@edadcom.com">privacy@edadcom.com</a>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <div class="edadcom-privacy-contact">
+                        <div>
+                            <strong><t t-if="is_ar">لديك طلب يتعلق ببياناتك الشخصية؟</t><t t-else="">Have a Request About Your Personal Data?</t></strong>
+                            <p><t t-if="is_ar">استخدم البريد المخصص للخصوصية، أو تواصل معنا من خلال صفحة التواصل الرسمية.</t><t t-else="">Use our dedicated privacy email or contact us through the official Contact Us page.</t></p>
+                        </div>
+                        <a class="edadcom-privacy-contact-link" href="mailto:privacy@edadcom.com"><i class="fa fa-envelope-o" aria-hidden="true"/><span style="margin-inline-start:7px;">privacy@edadcom.com</span></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</t>

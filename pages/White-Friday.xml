@@ -1,0 +1,1159 @@
+<t t-name="website.home-page">
+    <t t-call="website.layout">
+       <div id="wrap" class="oe_structure oe_empty home-offers">
+       
+        
+        <section class="s_edc_hero edc-block o_colored_level edc-space-s edc-full edc-ratio-wide bg-100" data-snippet="s_edc_hero" data-name="Edadcom · Main Slider" data-edc-type="hero" data-edc-autoplay="4" data-edc-show="both" data-edc-lang="en" data-edc-key="whf0p8jf2lvo" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-id="lang_o_1" style="background-image: none;">
+            <div class="edc-wrap container">
+                <div class="edc-hero__track">
+                    
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link edc-banner-with-timer" href="/shop/category/power-tools-254?attrib=1-20&amp;view_mode=grid" title="" data-bs-original-title="">
+                            <img src="/web/image/383771-9304369d/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A2.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377009" data-original-src="/web/image/377009-d7180524/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A2.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1440" loading="lazy"/>
+                            <img src="/web/image/381155-6673b95d/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A8.jpg%20%283%29.webp" alt="" class="edc-img edc-img--m img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="376999" data-original-src="/web/image/376999-e15a63ca/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A8.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1440" loading="lazy"/>
+                            
+                        </a>
+                    </div><div class="edc-item edc-slide o_draggable">
+                        <a class="edc-item__link edc-banner-with-timer" href="/shop/category/power-air-pumps-generators-357" title="" data-bs-original-title="" aria-describedby="popover501067">
+                            <img src="/web/image/377022-e52e714c/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A8.jpg%20%283%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="376998" data-original-src="/web/image/376998-e15a63ca/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A8.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1760" loading="lazy"/>
+                            <img src="/web/image/381155-6673b95d/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A8.jpg%20%283%29.webp" alt="" class="edc-img edc-img--m img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="376999" data-original-src="/web/image/376999-e15a63ca/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A8.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1440" loading="lazy"/>
+                            
+                        </a>
+                    </div>
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/garden-farm-409" data-bs-original-title="" title="">
+                            <img src="/web/image/377018-0375b3a6/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_13%20-%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D9%88%D8%A7%D9%84%D8%B1%D9%8A%20-%201240x400%20copy%202.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377000" data-original-src="/web/image/377000-630a9c99/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_13%20-%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D9%88%D8%A7%D9%84%D8%B1%D9%8A%20-%201240x400%20copy%202.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1760" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/special-offers-219" data-bs-original-title="" title="">
+                            <img src="/web/image/379998-dfec4e88/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A5.jpg.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="379995" data-original-src="/web/image/379995-6cd074ab/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A5.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1440" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/special-offers-219" data-bs-original-title="" title="">
+                            <img src="/web/image/377051-fab30348/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_Artboard%201%20copy%203.jpg%20%284%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377050" data-original-src="/web/image/377050-3c1f5bd9/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_Artboard%201%20copy%203.jpg%20%284%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1760" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/power-tools-254" data-bs-original-title="" title="">
+                            <img src="/web/image/377019-c9940d45/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A3.jpg%20%284%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377007" data-original-src="/web/image/377007-bce8297f/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A3.jpg%20%284%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1760" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/power-tools-254" data-bs-original-title="" title="">
+                            <img src="/web/image/377023-ba4c313d/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A7.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377013" data-original-src="/web/image/377013-dee4e9b5/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A7.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1760" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                </div>
+                <div class="edc-hero__dots o_not_editable" aria-hidden="true" contenteditable="false"/>
+            </div>
+        </section>
+
+        
+        <section class="s_edc_hero edc-block o_colored_level edc-ratio-wide edc-space-s" data-snippet="s_edc_hero" data-name="Edadcom · Main Slider" data-edc-type="hero" data-edc-autoplay="4" data-edc-show="both" data-edc-lang="ar" style="background-color: rgb(248, 249, 250); background-image: none;" data-edc-key="wi34uv4uajpr" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-id="lang_o_3">
+            <div class="edc-wrap container">
+                <div class="edc-hero__track">
+                    
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link edc-banner-with-timer" href="/shop/category/ldwt-lkhrbyy-254?category=254&amp;search=&amp;order=&amp;view_mode=grid&amp;attrib=1-20" title="" data-bs-original-title="">
+                            <img src="/web/image/380422-b9d91ec6/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A1.jpg%20%283%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="380421" data-original-src="/web/image/380421-5568bfe2/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A1.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1408" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                            
+                        </a>
+                    </div><div class="edc-item edc-slide o_draggable">
+                        <a class="edc-item__link edc-banner-with-timer" href="/shop/category/ltq-wlhw-wlmdkht-mwldt-khrb-357" title="" data-bs-original-title="" aria-describedby="popover959358">
+                            <img src="/web/image/377065-805264a2/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A4.jpg%20%283%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377064" data-original-src="/web/image/377064-794c2c5d/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_01%20-%20%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20-%201240x400-0%D9%A4.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1728" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                            
+                        </a>
+                    </div>
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/lhdyq-wlmzr-409" data-bs-original-title="" title="">
+                            <img src="/web/image/377020-ed7b0270/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_13%20-%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D9%88%D8%A7%D9%84%D8%B1%D9%8A%20-%201240x400.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377002" data-original-src="/web/image/377002-88012b74/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_13%20-%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D9%88%D8%A7%D9%84%D8%B1%D9%8A%20-%201240x400.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1728" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/rwd-khs-219" data-bs-original-title="" title="">
+                            <img src="/web/image/379997-302d811c/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A6.jpg.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="379996" data-original-src="/web/image/379996-d59275c1/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A6.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1408" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/rwd-khs-219" data-bs-original-title="" title="">
+                            <img src="/web/image/377015-abef4d94/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_Artboard%201%20copy%204.jpg%20%283%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377005" data-original-src="/web/image/377005-c2e77ef8/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001_Artboard%201%20copy%204.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1728" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/ldwt-lkhrbyy-254" data-bs-original-title="" title="">
+                            <img src="/web/image/377017-0ee107a8/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A6.jpg%20%283%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377008" data-original-src="/web/image/377008-1a758026/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A6.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1728" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/ldwt-lkhrbyy-ldrylt-wlmfkt-255?order=create_date+desc" data-bs-original-title="" title="">
+                            <img src="/web/image/380422-b9d91ec6/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A1.jpg%20%283%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="380421" data-original-src="/web/image/380421-5568bfe2/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-%D9%A1%D9%A1.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1408" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/ldwt-lkhrbyy-254" data-bs-original-title="" title="">
+                            <img src="/web/image/377021-3f39c337/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A2.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377014" data-original-src="/web/image/377014-b731b648/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%20%20-1240X400PX%20-%20OMKT-001-0%D9%A2.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1728" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                </div>
+                <div class="edc-hero__dots o_not_editable" aria-hidden="true" contenteditable="false"/>
+            </div>
+        </section>
+
+        
+        <section class="s_edc_categories edc-block o_colored_level edc-space-s edc-no-all edc-csize-l edc-chip-card pt32" data-snippet="s_edc_categories" data-name="Edadcom · Categories" data-edc-type="categories" data-edc-limit="12" data-edc-layout="row" data-edc-show="both" data-edc-lang="all" data-edc-key="rqc8oxfk6mpw" style="background-color: rgb(248, 249, 250) !important;">
+            <div class="edc-wrap container">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title o_default_snippet_text">تسوّق حسب القسم</h2>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/shop">كل الأقسام</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-body o_not_editable" contenteditable="false">
+                    <div class="edc-skeleton edc-skeleton--round"/>
+                </div>
+            </div>
+        </section>
+        
+        <section class="s_edc_banners edc-block edc-ratio-card edc-space-m o_colored_level" data-snippet="s_edc_banners" data-name="Edadcom · Banners" data-edc-type="banners" data-edc-cols="4" data-edc-mobile="swipe" data-edc-show="both" data-edc-lang="en" style="background-color: rgb(248, 249, 250); background-image: none;" data-edc-key="3dpbty8nh0g6">
+            <div class="edc-wrap container">
+                <div class="edc-banners__grid">
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/power-air-pumps-generators-357" data-bs-original-title="" title="">
+                            <img src="/web/image/377057-6c9ef6df/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%20%D9%A7-%D9%A1%D9%A0.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377029" data-original-src="/web/image/377029-c258de92/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%20%D9%A7-%D9%A1%D9%A0.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/safety-workwear-389" data-bs-original-title="" title="">
+                            <img src="/web/image/377059-fc0387f0/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%20%D9%A2-0%D9%A7.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377030" data-original-src="/web/image/377030-977d9eb0/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%20%D9%A2-0%D9%A7.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/power-tools-254" data-bs-original-title="" title="">
+                            <img src="/web/image/377052-9121044a/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%201-0%D9%A6.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377031" data-original-src="/web/image/377031-17cf9721/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%201-0%D9%A6.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/l-dd-lydwy-286" data-bs-original-title="" title="">
+                            <img src="/web/image/377053-6b657e32/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%20%D9%A4-0%D9%A9.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377033" data-original-src="/web/image/377033-b8ec7413/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001_Artboard%20%D9%A4-0%D9%A9.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_banners edc-block edc-ratio-card edc-space-m o_colored_level" data-snippet="s_edc_banners" data-name="Edadcom · Banners" data-edc-type="banners" data-edc-cols="4" data-edc-mobile="swipe" data-edc-show="both" data-edc-lang="ar" style="background-color: rgb(248, 249, 250); background-image: none;" data-edc-key="3drpr06ea1e8">
+            <div class="edc-wrap container">
+                <div class="edc-banners__grid">
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/l-dd-lydwy-286" data-bs-original-title="" title="">
+                            <img src="/web/image/377055-5246eb1b/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A4.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377034" data-original-src="/web/image/377034-540c1680/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A4.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/ldwt-lkhrbyy-254" data-bs-original-title="" title="">
+                            <img src="/web/image/377054-9a9450d5/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A1.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377036" data-original-src="/web/image/377036-ea434b6d/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A1.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/lslm-wmlbs-l-ml-389" data-bs-original-title="" title="">
+                            <img src="/web/image/377056-e77cd437/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A2.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377038" data-original-src="/web/image/377038-adeb5301/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A2.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/ltq-wlhw-wlmdkht-mwldt-khrb-357" data-bs-original-title="" title="">
+                            <img src="/web/image/377058-ea7b9519/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A5.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377039" data-original-src="/web/image/377039-39b10743/Homepage%20-%20Banner%20Design%20-403x252%20PX%20-%20OMKT-001-0%D9%A5.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level edc-with-side" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="offers" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="ar" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="7ombxzrupelh" data-edc-instock="1">
+            <div class="edc-wrap container">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title o_default_snippet_text">عروض اليوم</h2>
+                        <p class="edc-sub o_default_snippet_text">أفضل العدد بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/rwd-khs-219" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop/category/ldwt-lkhrbyy-ldrylt-wlmfkt-255?order=create_date+desc" data-bs-original-title="" title="">
+                            <img src="/web/image/377063-b13b8137/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-%D9%A1%D9%A1.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377040" data-original-src="/web/image/377040-fc2380ba/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-%D9%A1%D9%A1.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level edc-with-side" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="ar" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="7phuxvm6f624" data-edc-instock="1" data-edc-category="300">
+            <div class="edc-wrap container">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">معدات يدوية</h2>
+                        <p class="edc-sub">خصومات حتي 50%</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/l-dd-lydwy-286" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop/category/l-dd-lydwy-286" data-bs-original-title="" title="">
+                            <img src="/web/image/377060-4e13c61d/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A9.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377043" data-original-src="/web/image/377043-35adf4cf/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A9.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level edc-with-side" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="offers" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="en" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="7ot8dwbon8j6" data-edc-instock="1">
+            <div class="edc-wrap container">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">
+Today's Offers
+
+</h2>
+                        <p class="edc-sub">
+Best-Selling Tools at Special Prices
+
+</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/special-offers-219" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop/category/power-tools-drills-drivers-255?order=create_date+desc" data-bs-original-title="" title="">
+                            <img src="/web/image/377062-2fe3ff06/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A8.jpg%20%284%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377044" data-original-src="/web/image/377044-66127f30/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A8.jpg%20%284%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level edc-with-side" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="en" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="7ou3c0y4907k" data-edc-category="300" data-edc-instock="1">
+            <div class="edc-wrap container">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">HAND TOOLS</h2>
+                        <p class="edc-sub">UP TO 50% OFF</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/hand-tools-286" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop/category/hand-tools-286" data-bs-original-title="" title="">
+                            <img src="/web/image/377061-ac7679dc/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A7.jpg%20%283%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="377046" data-original-src="/web/image/377046-7870cb12/Homepage%20-%20Banner%20Design%20-280-480%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A7.jpg%20%283%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="s_edc_products edc-block edc-space-m o_colored_level edc-no-all" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="best" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="7i3elmzvyx13" data-edc-category="245" data-edc-brand="250" data-edc-instock="1" data-edc-products="35449,19998,26354,28644,22343,35641,28725,33221,21919,21920,20555,21940,21941">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">
+الأكثر مبيعًا
+
+</h2></div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/shop">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="selected" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important;" data-edc-key="vzqzgibrd9fp" data-edc-products="21899,21916,21950,21965,21947,20555,21975,21902,21939,32263,33278,35449,23087,23025,23293,23252,22483,23085,23093,23098,23108,35689,23291,32035" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">الدريلات والمفكات</h2>
+                        <p class="edc-sub">أفضل الدريلات والمفكات&amp;nbsp; بأسعار خاصة</p>
+                     
+                
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/power-tools-drills-drivers-255" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/ar/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="khn0es983n9v" data-edc-category="350" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">
+ماكينات لحام
+
+</h2>
+                        <p class="edc-sub">أفضل الماكينات اللحام بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/llhm-mkynt-lhm-350?order=create_date+desc" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="xb1lxu65g3hc" data-edc-category="357" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">موالدات كهرباء</h2>
+                        <p class="edc-sub">أفضل موالدات كهرباء&amp;nbsp;بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/power-air-pumps-generators-357" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="xbfqwi663b3p" data-edc-category="360" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">
+كمبرسورات هواء
+
+</h2>
+                        <p class="edc-sub">أفضل كمبرسورات هواء بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/power-air-pumps-air-compressors-360" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="selected" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-image: none; background-color: rgb(248, 249, 250) !important;" data-edc-key="w2p624jlx36b" data-edc-category="262" data-edc-instock="1" data-edc-products="23214,23217,23218,22936,23215,20015,23219,22995,29014,23220,24478,29012">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">
+
+
+صواريخ تلميع&amp;nbsp; &amp;nbsp;&amp;nbsp;<br/></h2>
+                        <p class="edc-sub">أفضل صواريخ تلميع بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/power-tools-grinders-polishers-262" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="selected" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="xes6gyh1zsux" data-edc-instock="1" data-edc-products="19745,19646,19735,26098,29544,28009,30593,22909,22908,22913,30607,30602,26108,32675,34603">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">معدات مراكز صيانة السيارات</h2>
+                        <p class="edc-sub">أفضل المعدات&amp;nbsp;بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/automotive-workshop-414" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/ar/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="selected" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="xfmo1ornv400" data-edc-instock="1" data-edc-products="23338,23328,23343,23337,31745,19824,23340,30302,24603,30671,30666,27306,30680,30317,30667,30682">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">أجهزة الاختبار والقياس والمساحة</h2>
+                        <p class="edc-sub">أفضل أجهزة الاختبار والقياس والمساحة بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/hand-tools-measuring-testing-315" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/ar/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level edc-no-all" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="selected" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="xf7dgla5hi4s" data-edc-instock="1" data-edc-products="28656,27006,30923,30928,30941,24157,27714,24153,30935,32728,33112,35304,36455">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">معدات الرفع&amp;nbsp;</h2>
+                        <p class="edc-sub">أفضل معدات الرفع بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/ar/shop">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/ar/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: var(--100) !important; background-image: none;" data-edc-key="xc8wa26c9liw" data-edc-category="286" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">العدد اليدوية</h2>
+                        <p class="edc-sub">&amp;nbsp;أفضل العدد اليدوية&amp;nbsp; بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/hand-tools-286" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/ar/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-image: none; background-color: rgb(248, 249, 250) !important;" data-edc-key="w42pr8k725fq" data-edc-category="375" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">
+
+
+
+السلالم&amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;<br/></h2>
+                        <p class="edc-sub">أفضل السلالم&amp;nbsp; بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/construction-site-equipment-ladders-375" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important;" data-edc-key="x9qj95ep3pzf" data-edc-instock="1" data-edc-category="384">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">خراطيم مياه</h2>
+                        <p class="edc-sub">أفضل خراطيم مياه بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/plumbing-hoses-reels-384" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block edc-space-m o_colored_level" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="category" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-color: rgb(248, 249, 250) !important; background-image: none;" data-edc-key="w3mv67pk5cct" data-edc-category="389" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">
+
+
+
+معدات السلامة&amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;<br/></h2>
+                        <p class="edc-sub">أفضل معدات السلامة&amp;nbsp; بأسعار خاصة</p>
+                    </div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all" href="/shop/category/safety-workwear-389" data-bs-original-title="" title="">عرض الكل</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="b2b-banner-section english pl-3 o_colored_level d-none o_snippet_mobile_invisible d-lg-block" style="background-color: rgb(248, 249, 250); background-image: none;" data-visibility="conditional" data-visibility-id="lang_o_1" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]">
+            <div class="b2b-container">
+                <a href="/contactus" target="_parent" class="b2b-img-link" title="" data-bs-original-title="اطلب عرض سعر للمقاولين">
+                    <img src="/web/image/360231-853714c0/Homepage%20-%20Banner%20Design%201240-100%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A2-0%D9%A2.jpg.webp" alt="" class="b2b-img img img-fluid o_we_custom_image" loading="lazy"/>
+                </a>
+            </div>
+        </section>
+
+        <section class="b2b-banner-section arabic pl-3 o_colored_level d-lg-block d-none o_snippet_mobile_invisible" style="background-color: rgb(248, 249, 250);" data-visibility="conditional" data-visibility-id="lang_o_3" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]">
+            <div class="b2b-container">
+                <a href="/contactus" target="_parent" class="b2b-img-link" title="" data-bs-original-title="اطلب عرض سعر للمقاولين">
+                    <img src="/web/image/360232-79498e59/Homepage%20-%20Banner%20Design%201240-100%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A2-0%D9%A1.jpg.webp" alt="" class="b2b-img img img-fluid o_we_custom_image" loading="lazy"/>
+                </a>
+            </div>
+        </section>
+        
+        <section class="b2b-banner-section arabic pl-3 o_colored_level o_snippet_invisible d-lg-none o_snippet_desktop_invisible o_conditional_hidden" style="background-image: none;" data-visibility="conditional" data-visibility-id="lang_o_1" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]">
+            <div class="b2b-container">
+                <a href="/contactus" target="_parent" class="b2b-img-link" title="" data-bs-original-title="اطلب عرض سعر للمقاولين">
+                    <img src="/web/image/362955-39f0b6a9/Homepage%20-%20Banner%20Design%201240-240%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A2.jpg.webp" alt="" class="b2b-img img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="360052" data-original-src="/web/image/360052-89ccfbc9/Homepage%20-%20Banner%20Design%201240-240%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A2.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1179" loading="lazy"/>
+                </a>
+            </div>
+        </section>
+        
+        <section class="b2b-banner-section arabic pl-3 o_colored_level o_snippet_invisible d-lg-none o_snippet_desktop_invisible o_conditional_hidden" style="background-image: none;" data-visibility="conditional" data-visibility-id="lang_o_3" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]">
+            <div class="b2b-container">
+                <a href="/contactus" target="_parent" class="b2b-img-link" title="" data-bs-original-title="اطلب عرض سعر للمقاولين">
+                    <img src="/web/image/362956-f085abcf/Homepage%20-%20Banner%20Design%201240-240%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A1.jpg.webp" alt="" class="b2b-img img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="360053" data-original-src="/web/image/360053-408f7022/Homepage%20-%20Banner%20Design%201240-240%20PX%20-%20OMKT-001.ai%20%20ENGLISH-0%D9%A1.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1179" loading="lazy"/>
+                </a>
+            </div>
+        </section>
+
+        <section class="sa-newsletter-section arabic o_colored_level" dir="rtl" style="background-image: none;" data-visibility="conditional" data-visibility-id="lang_o_3" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]">
+            <div>
+                <div class="sa-newsletter-box">
+                    <div class="sa-newsletter-text">
+                        <h3 class="sa-newsletter-title">تصلك عروض الساعة أول بأول</h3>
+                        <p class="sa-newsletter-subtitle">سجّل رقم واتساب واحصل على وصول مبكر</p>
+                    </div>
+                    <div class="sa-newsletter-form-wrap">
+                        <form id="saNewsletterForm" class="sa-newsletter-form" onsubmit="handleGeneralSubscribe(event)">
+                            <input type="tel" class="sa-newsletter-input" placeholder="ادخل رقم الجوال" maxlength="16" required="required" dir="ltr"/>
+                            <button type="submit" class="sa-newsletter-btn">اشترك</button>
+                        </form>
+                        <div class="sa-form-msg"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sa-newsletter-section english o_colored_level" dir="ltr" data-visibility="conditional" data-visibility-id="lang_o_1" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]">
+            <div>
+                <div class="sa-newsletter-box">
+                    <div class="sa-newsletter-text">
+                        <h3 class="sa-newsletter-title">Get hourly offers instantly</h3>
+                        <p class="sa-newsletter-subtitle">Register your WhatsApp number and get early access</p>
+                    </div>
+                    <div class="sa-newsletter-form-wrap">
+                        
+                        <form id="saNewsletterFormEn" class="sa-newsletter-form" onsubmit="handleGeneralSubscribe(event)">
+                            <input type="tel" class="sa-newsletter-input" placeholder="Enter Your Phone" maxlength="16" required="required" dir="ltr"/>
+                            <button type="submit" class="sa-newsletter-btn">Subscribe</button>
+                        </form>
+                        <div class="sa-form-msg"/>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        </div>
+        <style>
+        /*Shop By Category*/
+        .home-offers{
+            max-width: 1440px;
+            margin: auto !important;
+        }
+        .s_edc_categories .eb-cats .eb-cat .eb-cat__img{ height: fit-content !important; }
+        .s_edc_categories .eb-cats .eb-cat .eb-cat__img img{ width: 85% !important; height: 85% !important; margin: auto; }
+        .s_edc_categories .eb-cats .eb-cat span{ box-shadow: none !important; }
+
+        /*Top-Brands*/
+        .s_edc_brands .eb-brand__logo img{ inset: initial !important; max-width: 80% !important; }
+        .eb-brands .eb-brand img{ inset: initial !important; }
+
+        /*card-Product*/
+        .eb-card:hover{ box-shadow: none !important; }
+
+        /*bosh-cat-banner*/
+        .s_edc_banners .edc-img{ aspect-ratio: unset !important; }
+
+        /*error arrow btns slider*/
+        html:lang(ar) .edc-block.edc-ready .edc-nav { flex-direction: row-reverse !important; }
+        @media (max-width: 992px){ .edc-block.edc-ready .edc-nav{ display: block !important; } }
+
+        /*Banner Card-Product Style*/
+        .edc-deal--with-banner {
+            display: grid !important;
+            grid-template-columns: 280px 1fr;
+            gap: 16px;
+            align-items: start;
+            overflow: hidden !important;
+        }
+        .edc-banner-card {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 370px !important;
+        }
+        .edc-banner-card a { display: block; width: 100%; height: 100%; }
+        .edc-banner-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+        .home-offers .s_edc_products,
+        .home-offers .s_edc_categories{ background-color: #f4f5f7 !important; }
+
+        /*Workshop Bundles*/
+        .workshop-bundles-section {
+            background-color: #f4f5f7;
+            padding: 20px 0;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            direction: rtl;
+        }
+        .wb-header { text-align: center; margin-bottom: 50px; }
+        .wb-title {
+            font-size: 32px; font-weight: 800; color: #212529;
+            position: relative; display: inline-block; margin-bottom: 20px;
+        }
+        .wb-title::after {
+            content: ""; position: absolute; bottom: -15px; left: 50%;
+            transform: translateX(-50%); width: 60px; height: 4px;
+            background-color: #ff3300; border-radius: 2px;
+        }
+        .wb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px; padding: 0 15px;
+        }
+        .wb-card { background: transparent; }
+        .wb-card-inner {
+            background-color: #ffffff; border-radius: 16px; padding: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            position: relative; display: flex; flex-direction: column;
+            align-items: center; transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        @media (max-width: 768px) { .wb-card-inner{ margin-bottom: 20px; } }
+        .wb-card-inner:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1); }
+        .wb-badge {
+            background-color: #ff3300; color: white; font-size: 18px;
+            font-weight: 700; padding: 8px 30px; border-radius: 30px;
+            position: absolute; top: -30px; z-index: 10;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .wb-img-box {
+            width: 100%; border-radius: 12px; overflow: hidden;
+            margin-top: 12px; background-color: #f8f9fa;
+        }
+        .wb-img-box img { width: 100%; object-fit: cover; }
+        .wb-body { width: 100%; margin-top: 20px; }
+        .wb-feature {
+            background-color: #f8f9fa; color: #495057; font-size: 14px;
+            font-weight: 600; text-align: center; padding: 10px;
+            border-radius: 8px; margin-bottom: 20px;
+        }
+        .wb-feature i { color: #ffc107; margin-left: 5px; }
+        .wb-pricing {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 20px; padding: 0 10px;
+        }
+        .wb-new-price {
+            background-color: #ff3300; color: white; font-size: 20px;
+            font-weight: 600; padding: 5px 20px; border-radius: 8px;
+        }
+        .wb-old-price { color: #adb5bd; font-size: 18px; font-weight: 600; text-decoration: line-through; }
+        .wb-btn {
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            background-color: #343a40; color: #ffffff; text-decoration: none;
+            font-size: 14px; font-weight: 500; padding: 12px;
+            border-radius: 8px; width: 100%; transition: background-color 0.3s ease;
+        }
+        .wb-btn:hover { background-color: #212529; color: white !important; }
+
+        /*B2B Banner*/
+        /*.b2b-banner-section { margin-top: 20px; margin-bottom: 20px; }*/
+        .b2b-img-link {
+            display: block; width: 100%; border-radius: 12px;
+            overflow: hidden; transition: transform 0.25s ease;
+        }
+        .b2b-img-link:hover { transform: translateY(-3px); }
+        .b2b-img { width: 100%; object-fit: contain !important; height: auto; display: block; border-radius: 12px; }
+
+        /*Newsletter*/
+        .sa-newsletter-section {
+            background-color: #f8f9fa; padding: 25px 15px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .sa-newsletter-section.arabic { direction: rtl; }
+        .sa-newsletter-container { max-width: 1200px; margin: 0 auto; }
+        .sa-newsletter-box {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 20px; background: #ffffff; padding: 20px 30px;
+            border-radius: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+        .sa-newsletter-title { font-size: 20px; font-weight: 800; color: #111827; margin: 0 0 4px 0; }
+        .sa-newsletter-subtitle { font-size: 13px; color: #6b7280; margin: 0; font-weight: 500; }
+        .sa-newsletter-form-wrap { display: flex; flex-direction: column; align-items: flex-end; }
+        .sa-newsletter-form { display: flex; align-items: center; gap: 10px; }
+        .sa-newsletter-input {
+            width: 240px; height: 44px; padding: 0 15px;
+            border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px;
+            outline: none; transition: border-color 0.2s ease;
+            text-align: left; font-family: inherit; color: #1a1a1a;
+        }
+        .sa-newsletter-input:focus { border-color: #F26122; }
+        .sa-newsletter-btn {
+            height: 44px; padding: 0 28px; background-color: #ff3300;
+            color: white; font-weight: 800; font-size: 15px;
+            border: none; border-radius: 8px; cursor: pointer;
+            transition: background-color 0.2s ease; white-space: nowrap;
+        }
+        .sa-form-msg { font-size: 12px; margin-top: 6px; font-weight: 700; }
+        .sa-msg-success { color: #16a34a; }
+        .sa-msg-error { color: #dc2626; }
+        @media (max-width: 768px) {
+            .sa-newsletter-box { flex-direction: column; text-align: center; padding: 20px 15px; }
+            .sa-newsletter-form-wrap { width: 100%; align-items: center; }
+            .sa-newsletter-form { width: 100%; flex-direction: column; }
+            .sa-newsletter-input { width: 100%; text-align: center; }
+            .sa-newsletter-btn { width: 100%; }
+            .sa-newsletter-section.english .sa-newsletter-box,
+            .sa-newsletter-section.english .sa-newsletter-box .sa-newsletter-form{
+                flex-direction: column-reverse !important;
+            }
+        }
+
+        /*Hero Timer*/
+        .edc-banner-with-timer { position: relative; display: block; width: 100%; }
+        .edc-timer-wrapper {
+            position: absolute; bottom: 16%; left: 16%;
+            z-index: 5; pointer-events: none; text-transform: capitalize;
+        }
+        .edc-timer-wrapper.arabic{ right: 18%; left: auto; bottom: 17% }
+        .edc-timer-box {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #ffffff; padding: 8px 12px; border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            border: 1px solid #ff3300;
+        }
+        .edc-timer-text { color: #ff3300; font-weight: bold; font-size: 17px; white-space: nowrap; }
+        .edc-timer-digits { color: #ff3300; font-weight: bold; font-size: 17px; }
+        
+        @media (max-width: 1650px) {
+            .edc-timer-box { padding: 4px 8px; gap: 6px; }
+        }
+        @media (max-width: 991px) {
+            .edc-timer-wrapper { bottom: 15%; inset-inline-end: 15%; }
+            .edc-timer-box { padding: 2px 8px; gap: 6px; }
+            .edc-timer-text { font-size: 0.8rem; }
+            .edc-timer-digits { font-size: 0.9rem; }
+        }
+        @media (max-width: 650px) {
+            .edc-timer-wrapper{
+                display: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .edc-timer-wrapper {
+                bottom: 8%; inset-inline-start: 50%;
+                inset-inline-end: auto; transform: translateX(-50%);
+            }
+        }
+        
+        .s_edc_products.edc-with-side .edc-side .edc-item__link, .s_edc_products.edc-with-side .edc-side .edc-img{
+          /* min-width: 240px !important;*/
+            height: 370px !important;
+           object-fit: contain !important;
+        }
+        
+        @media (max-width: 768px){
+            .s_edc_products.edc-with-side .edc-deal{
+                display: block !important;
+            }
+            .s_edc_products.edc-with-side .edc-side .edc-item__link, .s_edc_products.edc-with-side .edc-side .edc-img{
+                display: none !important;
+            }
+        }
+        
+        
+        
+        @media (max-width: 520px) {
+            .wb-title{
+                font-size: 20px !important;
+            }
+    
+        }
+        
+        .card{
+          /*border: none !important;*/
+          border-radius: 12px !important;
+        }
+        .tp-droggol-builder-snippet-tab-1 .d_category_lable.d_active{
+            border-bottom: none !important;
+        }
+        .tp-droggol-builder-snippet-tab-1{
+            text-align: start !important;
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+        div[class*=' s_card_style_']{
+            overflow: unset !important;
+        }
+        @media (max-width: 992px) {
+    html:lang(ar) .edc-block.edc-ready .edc-nav {
+        display: flex !important;
+    }
+}
+
+    .wb-header{
+      text-align: end;
+    }
+    .wb-title::after{
+      display: none;
+    }
+    .wb-title{
+      font-size: 21.16px;
+      font-weight: 700;
+      padding-left: 15px;
+    }
+    
+    .b2b-banner-section {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+    
+    /*update home-page offers mobile*/
+    @media (max-width: 650px){
+          .s_edc_categories.edc-chip-card .eb-cat{
+            padding: 8px;
+            width: 120px;
+          }
+          .s_edc_categories .eb-cat{
+            gap: 0px;
+          }
+          .s_edc_categories .eb-cats .eb-cat .eb-cat__img img{
+            width: 70%;
+            height: 70%;
+          }
+          .s_edc_categories .eb-cats--row:has(&gt; :nth-child(7)) {
+            grid-auto-columns: unset !important;
+        }
+        .edc-block .edc-title{
+          font-size: 18px;
+          font-weight: 900;
+        }
+        .edc-block .edc-sub,
+        .edc-block .edc-all{
+          font-size: 12px;
+        }
+        .s_edc_banners .edc-tile{
+          width: 240px;
+        }
+        .s_edc_banners[data-edc-mobile="swipe"] .edc-banners__grid{
+          grid-auto-columns: auto;
+        }
+        html:lang(en)  .sa-newsletter-section.english .sa-newsletter-box, .sa-newsletter-section.english .sa-newsletter-box .sa-newsletter-form{
+          flex-direction: column !important;
+        }
+        }
+        
+        </style>
+
+        <script>
+        // Counter banner offers
+        (function () {
+            function updateEdcTimer() {
+                var boxes = document.querySelectorAll('.edc-timer-box');
+                for (var i = 0; i &lt; boxes.length; i++) {
+                    var box = boxes[i];
+                    var daysVal = parseFloat(box.getAttribute('data-edc-days') || '5');
+                    var targetKey = 'edc_timer_target_days_' + daysVal;
+                    var countToDate = localStorage.getItem(targetKey);
+
+                    if (!countToDate) {
+                        countToDate = new Date().getTime() + (daysVal * 24 * 60 * 60 * 1000);
+                        localStorage.setItem(targetKey, countToDate);
+                    } else {
+                        countToDate = parseInt(countToDate);
+                    }
+
+                    var now = new Date().getTime();
+                    var diff = countToDate - now;
+
+                    var d = box.querySelector('.edc-d');
+                    var h = box.querySelector('.edc-h');
+                    var m = box.querySelector('.edc-m');
+                    var s = box.querySelector('.edc-s');
+
+                    if (!h || !m || !s) continue;
+
+                    if (diff &lt;= 0) {
+                        if(d) d.textContent = '00';
+                        h.textContent = '00';
+                        m.textContent = '00';
+                        s.textContent = '00';
+                        continue;
+                    }
+
+                    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    if(d) d.textContent = days &lt; 10 ? '0' + days : days;
+                    h.textContent = hours &lt; 10 ? '0' + hours : hours;
+                    m.textContent = minutes &lt; 10 ? '0' + minutes : minutes;
+                    s.textContent = seconds &lt; 10 ? '0' + seconds : seconds;
+                }
+            }
+
+            if (!window.edcTimerLoopStarted) {
+                window.edcTimerLoopStarted = true;
+                setInterval(updateEdcTimer, 1000);
+                setTimeout(updateEdcTimer, 100);
+            }
+        })();
+
+        // General Subscribe Whatsapp
+        function handleGeneralSubscribe(event) {
+            event.preventDefault();
+            var form = event.target;
+            var phoneInputEl = form.querySelector(".sa-newsletter-input");
+            var msgDiv = form.closest(".sa-newsletter-form-wrap").querySelector(".sa-form-msg");
+            var phoneInput = phoneInputEl.value.trim();
+
+            phoneInput = phoneInput.replace(/[٠-٩]/g, function(d) {
+                return "٠١٢٣٤٥٦٧٨٩".indexOf(d);
+            });
+
+            var cleanPhone = phoneInput.replace(/[\s\-\(\)]/g, '');
+            var generalRegex = /^\+?[0-9]{7,15}$/;
+
+            if (!generalRegex.test(cleanPhone)) {
+                msgDiv.className = "sa-form-msg sa-msg-error";
+                msgDiv.textContent = "برجاء كتابة رقم جوال صحيح";
+                msgDiv.style.display = "block";
+                return;
+            }
+
+            var adminWhatsapp = "966920011599";
+            var textMessage = encodeURIComponent("السلام عليكم، أرغب في الاشتراك في عروض الساعة للرقم: " + cleanPhone);
+
+            msgDiv.className = "sa-form-msg sa-msg-success";
+            msgDiv.textContent = "جاري التحويل للواتساب لتأكيد الاشتراك...";
+            msgDiv.style.display = "block";
+
+            setTimeout(function() {
+                window.open("https://wa.me/" + adminWhatsapp + "?text=" + textMessage, "_blank");
+            }, 800);
+        }
+        </script>
+
+    </t>

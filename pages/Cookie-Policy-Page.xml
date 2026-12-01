@@ -1,0 +1,237 @@
+<t name="Cookie Policy" t-name="website.cookie_policy">
+    <t t-call="website.layout">
+        <t t-set="is_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+        <t t-set="additional_title" t-value="'سياسة ملفات تعريف الارتباط' if is_ar else 'Cookie Policy'"/>
+
+        <div id="wrap" t-att-class="'oe_structure oe_empty edadcom-cookie-page is-rtl' if is_ar else 'oe_structure oe_empty edadcom-cookie-page is-ltr'" t-att-dir="'rtl' if is_ar else 'ltr'">
+
+            <style>
+                .edadcom-cookie-page{--ec-orange:#F26426;--ec-orange-dark:#D95720;--ec-orange-soft:#FFF3ED;--ec-ink:#111315;--ec-text:#34393E;--ec-muted:#6B7279;--ec-line:#E2E5E8;--ec-line-soft:#ECEEEF;--ec-soft:#F7F8F9;--ec-white:#fff;background:#fff;color:var(--ec-text)}
+                .edadcom-cookie-page,.edadcom-cookie-page *{box-sizing:border-box}
+                .edadcom-cookie-page.is-rtl{font-family:"Tajawal","Noto Sans Arabic",Arial,sans-serif}
+                .edadcom-cookie-page.is-ltr{font-family:Inter,"Segoe UI",Arial,sans-serif}
+                .edadcom-cookie-shell{width:min(1260px,calc(100% - 48px));margin-inline:auto}
+
+                .edadcom-cookie-hero{position:relative;padding:62px 0 56px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#FFFDFC 100%);border-bottom:1px solid var(--ec-line-soft)}
+                .edadcom-cookie-hero:before{content:"";position:absolute;width:430px;height:430px;inset-inline-end:-150px;top:-210px;border-radius:50%;background:radial-gradient(circle,rgba(242,100,38,.09),rgba(242,100,38,0) 70%);pointer-events:none}
+                .edadcom-cookie-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(48px,7vw,96px);align-items:center}
+                .edadcom-cookie-hero-copy{max-width:800px;text-align:start}
+                .edadcom-cookie-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--ec-orange-dark);font-size:13px;font-weight:850}
+                .edadcom-cookie-eyebrow:before{content:"";width:30px;height:2px;border-radius:999px;background:var(--ec-orange)}
+                .edadcom-cookie-hero h1{margin:0;color:var(--ec-ink);font-size:clamp(38px,4vw,56px);font-weight:850;line-height:1.18;letter-spacing:-.025em}
+                .edadcom-cookie-company{margin:10px 0 0;color:#262A2E;font-size:17px;font-weight:750}
+                .edadcom-cookie-lead{max-width:790px;margin:20px 0 0;color:#555C62;font-size:16.5px;line-height:1.95}
+                .edadcom-cookie-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;color:var(--ec-muted);font-size:13px}
+                .edadcom-cookie-meta strong{color:var(--ec-ink)}
+                .edadcom-cookie-badge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid #F0D2C4;border-radius:999px;background:var(--ec-orange-soft);color:var(--ec-orange-dark);font-weight:800}
+
+                .edadcom-cookie-glance{position:relative;padding:27px 28px;border:1px solid #DFE3E6;border-radius:16px;background:#fff;box-shadow:0 16px 42px rgba(17,20,22,.07);text-align:start}
+                .edadcom-cookie-glance:before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--ec-orange);border-radius:16px 16px 0 0}
+                .edadcom-cookie-glance-head{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--ec-line-soft)}
+                .edadcom-cookie-glance-icon{width:44px;height:44px;flex:0 0 44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--ec-orange-soft);color:var(--ec-orange-dark);font-size:18px}
+                .edadcom-cookie-glance-head strong{display:block;color:var(--ec-ink);font-size:17px;font-weight:850}
+                .edadcom-cookie-glance-head span{display:block;margin-top:3px;color:var(--ec-muted);font-size:12.5px;line-height:1.55}
+                .edadcom-cookie-glance-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:15px 0;border-bottom:1px solid var(--ec-line-soft);color:#555C62;font-size:13px;line-height:1.65}
+                .edadcom-cookie-glance-row:last-child{border-bottom:0;padding-bottom:0}
+                .edadcom-cookie-glance-row i{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#FFF8F4;color:var(--ec-orange-dark);font-size:12px}
+
+                .edadcom-cookie-content{padding:54px 0 72px;background:#fff}
+                .edadcom-cookie-intro{max-width:930px;margin-bottom:30px;text-align:start}
+                .edadcom-cookie-intro h2{margin:0;color:var(--ec-ink);font-size:clamp(27px,2.5vw,36px);font-weight:850;line-height:1.32}
+                .edadcom-cookie-intro p{margin:10px 0 0;color:var(--ec-muted);font-size:15px;line-height:1.9}
+                .edadcom-cookie-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:38px;align-items:start}
+
+                .edadcom-cookie-accordion{display:grid;gap:10px}
+                .edadcom-cookie-accordion .accordion-item{border:1px solid #DFE3E6;border-radius:12px!important;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(17,20,22,.025)}
+                .edadcom-cookie-accordion .accordion-button{min-height:66px;padding:16px 20px;background:#fff;color:var(--ec-ink);font-size:16px;font-weight:800;line-height:1.55;text-align:start;box-shadow:none!important}
+                .edadcom-cookie-accordion .accordion-button:not(.collapsed){background:#FFFDFC;color:var(--ec-orange-dark);border-bottom:1px solid #F1E7E2}
+                .edadcom-cookie-page.is-rtl .edadcom-cookie-accordion .accordion-button::after{margin-right:auto;margin-left:0}
+                .edadcom-cookie-page.is-ltr .edadcom-cookie-accordion .accordion-button::after{margin-left:auto;margin-right:0}
+                .edadcom-cookie-accordion .accordion-body{padding:22px 22px 24px;color:#4D545A;font-size:14.5px;line-height:1.9;text-align:start}
+                .edadcom-cookie-accordion .accordion-body p{margin:0 0 13px}
+                .edadcom-cookie-accordion .accordion-body p:last-child{margin-bottom:0}
+                .edadcom-cookie-accordion .accordion-body ul{margin:8px 0 14px;padding-inline-start:22px}
+                .edadcom-cookie-accordion .accordion-body li{margin:6px 0}
+                .edadcom-cookie-accordion .accordion-body h3{margin:20px 0 7px;color:var(--ec-ink);font-size:15px;font-weight:850;line-height:1.55}
+                .edadcom-cookie-accordion .accordion-body h3:first-child{margin-top:0}
+                .edadcom-cookie-accordion a{color:var(--ec-orange-dark)!important;text-decoration:none!important;font-weight:750}
+                .edadcom-cookie-accordion a:hover{text-decoration:underline!important}
+
+                .edadcom-cookie-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 2px}
+                .edadcom-cookie-type{padding:15px 16px;border:1px solid #E3E6E8;border-radius:10px;background:#FAFBFC}
+                .edadcom-cookie-type strong{display:block;margin-bottom:4px;color:var(--ec-ink);font-size:14px;font-weight:850}
+                .edadcom-cookie-type span{display:block;color:var(--ec-muted);font-size:13px;line-height:1.65}
+                .edadcom-cookie-type.is-consent{background:#FFF9F6;border-color:#F0D5C8}
+
+                .edadcom-cookie-aside{position:sticky;top:100px;padding:24px;border:1px solid #DFE3E6;border-radius:14px;background:var(--ec-soft);text-align:start}
+                .edadcom-cookie-aside h3{margin:0;color:var(--ec-ink);font-size:19px;font-weight:850;line-height:1.4}
+                .edadcom-cookie-aside&gt;p{margin:8px 0 20px;color:var(--ec-muted);font-size:13.5px;line-height:1.75}
+                .edadcom-cookie-choice{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid #E0E3E5}
+                .edadcom-cookie-choice:first-of-type{border-top:0;padding-top:0}
+                .edadcom-cookie-choice i{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:var(--ec-orange-dark);font-size:12px;border:1px solid #E7D9D1}
+                .edadcom-cookie-choice strong{display:block;color:#2C3034;font-size:13.5px;font-weight:850}
+                .edadcom-cookie-choice span{display:block;margin-top:2px;color:var(--ec-muted);font-size:12.5px;line-height:1.6}
+                .edadcom-cookie-contact{margin-top:18px;padding-top:18px;border-top:1px solid #E0E3E5;color:var(--ec-muted);font-size:12.5px;line-height:1.7}
+                .edadcom-cookie-contact a{color:var(--ec-orange-dark)!important;font-weight:800;text-decoration:none!important}
+
+                @media(max-width:980px){.edadcom-cookie-hero-grid{grid-template-columns:1fr;gap:32px}.edadcom-cookie-glance{max-width:720px}.edadcom-cookie-layout{grid-template-columns:1fr}.edadcom-cookie-aside{position:static}}
+                @media(max-width:640px){.edadcom-cookie-shell{width:calc(100% - 24px)}.edadcom-cookie-hero{padding:42px 0}.edadcom-cookie-hero h1{font-size:32px}.edadcom-cookie-lead{font-size:15px;line-height:1.85}.edadcom-cookie-glance{padding:22px 18px}.edadcom-cookie-content{padding:42px 0 54px}.edadcom-cookie-types{grid-template-columns:1fr}.edadcom-cookie-accordion .accordion-button{padding:15px 16px;font-size:15px}.edadcom-cookie-accordion .accordion-body{padding:18px 16px 20px}}
+            </style>
+
+            <section class="edadcom-cookie-hero" aria-labelledby="edadcom-cookie-title">
+                <div class="edadcom-cookie-shell">
+                    <div class="edadcom-cookie-hero-grid">
+                        <div class="edadcom-cookie-hero-copy">
+                            <div class="edadcom-cookie-eyebrow"><t t-if="is_ar">الخصوصية وإدارة ملفات الارتباط</t><t t-else="">Privacy &amp; Cookie Management</t></div>
+                            <h1 id="edadcom-cookie-title"><t t-if="is_ar">سياسة ملفات تعريف الارتباط</t><t t-else="">سياسة ملفات تعريف الارتباط</t></h1>
+                            <p class="edadcom-cookie-company"><t t-if="is_ar">شركة عددكم التجارية</t><t t-else="">Edadcom Trading Company</t></p>
+                            <p class="edadcom-cookie-lead">
+                                <t t-if="is_ar">توضح هذه السياسة كيف نستخدم ملفات تعريف الارتباط والتقنيات المشابهة لتشغيل موقع عددكم، وحفظ تفضيلاتك، وفهم أداء الموقع، واستخدام ملفات التسويق فقط بعد الحصول على الموافقة المطلوبة.</t>
+                                <t t-else="">This policy explains how we use cookies and similar technologies to operate Edadcom's website, remember your preferences, understand site performance, and use marketing cookies only after the required consent has been obtained.</t>
+                            </p>
+                            <div class="edadcom-cookie-meta">
+                                <span><strong><t t-if="is_ar">آخر تحديث:</t><t t-else="">Last updated:</t></strong> <t t-if="is_ar">1 مايو 2026</t><t t-else="">May 1, 2026</t></span>
+                                <span class="edadcom-cookie-badge"><i class="fa fa-shield" aria-hidden="true"/><t t-if="is_ar">متوافق مع إطار الخصوصية لدينا</t><t t-else="">Part of our privacy framework</t></span>
+                            </div>
+                        </div>
+
+                        <aside class="edadcom-cookie-glance" aria-label="Cookie policy at a glance">
+                            <div class="edadcom-cookie-glance-head">
+                                <span class="edadcom-cookie-glance-icon"><i class="fa fa-sliders" aria-hidden="true"/></span>
+                                <div>
+                                    <strong><t t-if="is_ar">ملفات الارتباط باختصار</t><t t-else="">Cookies at a Glance</t></strong>
+                                    <span><t t-if="is_ar">أهم ما تحتاج معرفته قبل قراءة التفاصيل.</t><t t-else="">The key points before you read the full policy.</t></span>
+                                </div>
+                            </div>
+                            <div class="edadcom-cookie-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">الملفات الأساسية تُستخدم لتشغيل الموقع وتأمين الوظائف المطلوبة.</t><t t-else="">Essential cookies are used to operate the site and secure requested functionality.</t></span></div>
+                            <div class="edadcom-cookie-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">ملفات التحليل والتفضيلات تساعدنا على تحسين التجربة وحفظ الإعدادات.</t><t t-else="">Analytics and preference cookies help us improve the experience and remember settings.</t></span></div>
+                            <div class="edadcom-cookie-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">ملفات التسويق والإعلانات غير الأساسية لا تُفعّل قبل الموافقة المطلوبة.</t><t t-else="">Non-essential advertising and marketing cookies are not activated before the required consent.</t></span></div>
+                            <div class="edadcom-cookie-glance-row"><i class="fa fa-check" aria-hidden="true"/><span><t t-if="is_ar">يمكنك تعديل اختياراتك أو حذف ملفات الارتباط من إعدادات المتصفح.</t><t t-else="">You can adjust your choices or delete cookies through your browser settings.</t></span></div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section class="edadcom-cookie-content">
+                <div class="edadcom-cookie-shell">
+                    <div class="edadcom-cookie-intro">
+                        <h2><t t-if="is_ar">كيف نستخدم ملفات تعريف الارتباط</t><t t-else="">How We Use Cookies</t></h2>
+                        <p>
+                            <t t-if="is_ar">نستخدم ملفات تعريف الارتباط بما يتناسب مع الغرض منها وإعداداتك، وتُقرأ هذه السياسة مع سياسة الخصوصية لدى عددكم وبما يتوافق مع الأنظمة المعمول بها في المملكة العربية السعودية، بما في ذلك نظام حماية البيانات الشخصية (PDPL).</t>
+                            <t t-else="">We use cookies according to their purpose and your settings. This policy should be read together with Edadcom's Privacy Policy and in accordance with applicable laws in Saudi Arabia, including the Personal Data Protection Law (PDPL).</t>
+                        </p>
+                    </div>
+
+                    <div class="edadcom-cookie-layout">
+                        <div class="accordion edadcom-cookie-accordion" id="edadcomCookieAccordion">
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse1" aria-expanded="true" aria-controls="cookieCollapse1"><t t-if="is_ar">1. ما هي ملفات تعريف الارتباط؟</t><t t-else="">1. What Are Cookies?</t></button></h2>
+                                <div id="cookieCollapse1" class="accordion-collapse collapse show" aria-labelledby="cookieHeading1" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">ملفات تعريف الارتباط (Cookies) هي ملفات نصية صغيرة تُخزَّن على جهازك عند زيارة موقع إلكتروني. وتساعد الموقع على تذكّر بعض المعلومات بين الصفحات أو الزيارات.</t><t t-else="">Cookies are small text files stored on your device when you visit a website. They help the website remember certain information between pages or visits.</t></p>
+                                    <p><t t-if="is_ar">قد نستخدم أيضًا تقنيات مشابهة تؤدي وظائف قريبة من ملفات تعريف الارتباط. ويشمل مصطلح «ملفات تعريف الارتباط» في هذه السياسة هذه التقنيات متى كان ذلك مناسبًا.</t><t t-else="">We may also use similar technologies that perform comparable functions. References to “cookies” in this policy include those technologies where appropriate.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse2" aria-expanded="false" aria-controls="cookieCollapse2"><t t-if="is_ar">2. لماذا نستخدم ملفات تعريف الارتباط؟</t><t t-else="">2. Why Do We Use Cookies?</t></button></h2>
+                                <div id="cookieCollapse2" class="accordion-collapse collapse" aria-labelledby="cookieHeading2" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <ul>
+                                        <li><t t-if="is_ar">تشغيل الوظائف الأساسية مثل تسجيل الدخول، وإدارة سلة التسوق، وإتمام خطوات الشراء بصورة آمنة.</t><t t-else="">Operate essential functions such as sign-in, shopping cart management, and secure checkout steps.</t></li>
+                                        <li><t t-if="is_ar">حفظ تفضيلاتك مثل اللغة أو الإعدادات المرتبطة بالتصفح.</t><t t-else="">Remember preferences such as language and browsing-related settings.</t></li>
+                                        <li><t t-if="is_ar">فهم استخدام الموقع وأدائه والأخطاء التقنية بهدف تحسين الخدمة.</t><t t-else="">Understand site usage, performance, and technical errors in order to improve the service.</t></li>
+                                        <li><t t-if="is_ar">قياس وتحسين الحملات التسويقية وعرض محتوى أو إعلانات أكثر ملاءمة، عندما تمنح الموافقة المطلوبة.</t><t t-else="">Measure and improve marketing campaigns and show more relevant content or advertising when the required consent has been given.</t></li>
+                                    </ul>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse3" aria-expanded="false" aria-controls="cookieCollapse3"><t t-if="is_ar">3. أنواع ملفات تعريف الارتباط التي نستخدمها</t><t t-else="">3. Types of Cookies We Use</t></button></h2>
+                                <div id="cookieCollapse3" class="accordion-collapse collapse" aria-labelledby="cookieHeading3" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <div class="edadcom-cookie-types">
+                                        <div class="edadcom-cookie-type"><strong><t t-if="is_ar">ملفات أساسية</t><t t-else="">Essential Cookies</t></strong><span><t t-if="is_ar">ضرورية لتشغيل الموقع وتأمينه وتنفيذ الوظائف التي تطلبها، مثل تسجيل الدخول وسلة التسوق.</t><t t-else="">Required to operate and secure the website and provide functions you request, such as sign-in and shopping cart features.</t></span></div>
+                                        <div class="edadcom-cookie-type is-consent"><strong><t t-if="is_ar">ملفات التحليل والأداء</t><t t-else="">Analytics &amp; Performance</t></strong><span><t t-if="is_ar">تساعدنا على فهم كيفية استخدام الموقع وقياس الأداء لتحسين الصفحات والخدمات.</t><t t-else="">Help us understand how the website is used and measure performance so we can improve pages and services.</t></span></div>
+                                        <div class="edadcom-cookie-type is-consent"><strong><t t-if="is_ar">ملفات التفضيلات</t><t t-else="">Preference Cookies</t></strong><span><t t-if="is_ar">تساعد الموقع على تذكّر اختياراتك مثل اللغة أو بعض إعدادات العرض.</t><t t-else="">Help the website remember choices such as language and certain display settings.</t></span></div>
+                                        <div class="edadcom-cookie-type is-consent"><strong><t t-if="is_ar">ملفات التسويق والإعلانات</t><t t-else="">Advertising &amp; Marketing</t></strong><span><t t-if="is_ar">تُستخدم لقياس الحملات أو تخصيص الإعلانات، ولا تُفعّل قبل الحصول على الموافقة المطلوبة.</t><t t-else="">Used to measure campaigns or personalize advertising and are not activated before the required consent is obtained.</t></span></div>
+                                    </div>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse4" aria-expanded="false" aria-controls="cookieCollapse4"><t t-if="is_ar">4. موافقتك واختياراتك</t><t t-else="">4. Your Consent and Choices</t></button></h2>
+                                <div id="cookieCollapse4" class="accordion-collapse collapse" aria-labelledby="cookieHeading4" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">قد تكون بعض ملفات تعريف الارتباط الأساسية ضرورية لتشغيل الموقع أو لتقديم خدمة تطلبها. أما ملفات تعريف الارتباط غير الأساسية، مثل ملفات التسويق والإعلانات، فتُستخدم وفق اختياراتك وبعد الحصول على الموافقة المطلوبة.</t><t t-else="">Some essential cookies may be necessary to operate the website or provide a service you request. Non-essential cookies, such as advertising and marketing cookies, are used according to your choices and after the required consent has been obtained.</t></p>
+                                    <p><t t-if="is_ar">يمكنك تغيير اختياراتك أو سحب موافقتك عندما تتوفر أداة إدارة ملفات الارتباط في الموقع، كما يمكنك إدارة ملفات الارتباط أو حذفها من إعدادات المتصفح.</t><t t-else="">You can change your choices or withdraw consent when the website's cookie-management tool is available, and you can also manage or delete cookies through your browser settings.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse5" aria-expanded="false" aria-controls="cookieCollapse5"><t t-if="is_ar">5. إدارة ملفات تعريف الارتباط من المتصفح</t><t t-else="">5. Managing Cookies in Your Browser</t></button></h2>
+                                <div id="cookieCollapse5" class="accordion-collapse collapse" aria-labelledby="cookieHeading5" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">يمكنك استخدام إعدادات الخصوصية أو ملفات تعريف الارتباط في متصفحك لقبول الملفات أو رفضها أو حذفها. قد تختلف أسماء القوائم باختلاف إصدار المتصفح.</t><t t-else="">You can use your browser's privacy or cookie settings to accept, reject, or delete cookies. Menu names may vary between browser versions.</t></p>
+                                    <ul>
+                                        <li>Google Chrome <t t-if="is_ar">الإعدادات ← الخصوصية والأمان.</t><t t-else="">Settings → Privacy and security.</t></li>
+                                        <li>Mozilla Firefox <t t-if="is_ar">الإعدادات ← الخصوصية والأمان.</t><t t-else="">Settings → Privacy &amp; Security.</t></li>
+                                        <li>Safari <t t-if="is_ar">الإعدادات أو التفضيلات ← الخصوصية.</t><t t-else="">Settings or Preferences → Privacy.</t></li>
+                                        <li>Microsoft Edge <t t-if="is_ar">الإعدادات ← ملفات تعريف الارتباط وأذونات الموقع.</t><t t-else="">Settings → Cookies and site permissions.</t></li>
+                                    </ul>
+                                    <p><t t-if="is_ar">قد يؤدي تعطيل بعض الملفات الأساسية إلى توقف بعض وظائف الموقع عن العمل كما هو متوقع.</t><t t-else="">Disabling certain essential cookies may prevent some website functions from working as expected.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse6" aria-expanded="false" aria-controls="cookieCollapse6"><t t-if="is_ar">6. ملفات تعريف الارتباط الخاصة بالأطراف الثالثة</t><t t-else="">6. Third-Party Cookies</t></button></h2>
+                                <div id="cookieCollapse6" class="accordion-collapse collapse" aria-labelledby="cookieHeading6" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">قد نستخدم خدمات مقدمة من أطراف ثالثة لدعم التحليلات أو تشغيل بعض المزايا أو قياس الحملات. وقد تستخدم هذه الجهات ملفات تعريف ارتباط وفق إعدادات الخدمة واختياراتك.</t><t t-else="">We may use third-party services to support analytics, operate certain features, or measure campaigns. Those providers may use cookies according to the service configuration and your choices.</t></p>
+                                    <p><t t-if="is_ar">عندما نتعامل مع مزودي خدمات لمعالجة بيانات بالنيابة عنا، نطبق الضوابط التعاقدية والتنظيمية المناسبة وفق ما يلزم.</t><t t-else="">Where service providers process data on our behalf, we apply appropriate contractual and organizational safeguards as required.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading7"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse7" aria-expanded="false" aria-controls="cookieCollapse7"><t t-if="is_ar">7. مدة الاحتفاظ بملفات تعريف الارتباط</t><t t-else="">7. Cookie Retention</t></button></h2>
+                                <div id="cookieCollapse7" class="accordion-collapse collapse" aria-labelledby="cookieHeading7" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">تُحذف بعض ملفات تعريف الارتباط عند إغلاق المتصفح، بينما تبقى ملفات أخرى لمدة محددة أو حتى تقوم بحذفها. وتختلف مدة الاحتفاظ بحسب نوع الملف والغرض منه وإعدادات الخدمة المستخدمة.</t><t t-else="">Some cookies are deleted when you close your browser, while others remain for a defined period or until you delete them. Retention varies by cookie type, purpose, and service configuration.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading8"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse8" aria-expanded="false" aria-controls="cookieCollapse8"><t t-if="is_ar">8. إشارات «عدم التتبع» (DNT)</t><t t-else="">8. Do Not Track (DNT)</t></button></h2>
+                                <div id="cookieCollapse8" class="accordion-collapse collapse" aria-labelledby="cookieHeading8" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">لا يستجيب موقعنا حاليًا لإشارات «عدم التتبع» (Do Not Track - DNT) الصادرة من المتصفحات، نظرًا لعدم وجود معيار موحد ومقبول على نطاق واسع لتطبيق هذه الإشارات في الوقت الحالي.</t><t t-else="">Our website currently does not respond to Do Not Track (DNT) signals from browsers, as there is no widely accepted uniform standard for implementing DNT signals at this time.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading9"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse9" aria-expanded="false" aria-controls="cookieCollapse9"><t t-if="is_ar">9. التعديلات على هذه السياسة</t><t t-else="">9. Changes to This Policy</t></button></h2>
+                                <div id="cookieCollapse9" class="accordion-collapse collapse" aria-labelledby="cookieHeading9" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">قد نحدّث هذه السياسة عند تغير ممارساتنا أو خدماتنا أو المتطلبات النظامية. وسيظهر تاريخ آخر تحديث في أعلى الصفحة.</t><t t-else="">We may update this policy when our practices, services, or legal requirements change. The “Last updated” date at the top of this page will show when the policy was most recently revised.</t></p>
+                                </div></div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="cookieHeading10"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookieCollapse10" aria-expanded="false" aria-controls="cookieCollapse10"><t t-if="is_ar">10. التواصل معنا</t><t t-else="">10. Contact Us</t></button></h2>
+                                <div id="cookieCollapse10" class="accordion-collapse collapse" aria-labelledby="cookieHeading10" data-bs-parent="#edadcomCookieAccordion"><div class="accordion-body">
+                                    <p><t t-if="is_ar">إذا كانت لديك استفسارات أو طلبات تتعلق بهذه السياسة، يمكنك التواصل معنا عبر:</t><t t-else="">If you have questions or requests regarding this policy, you can contact us through:</t></p>
+                                    <ul>
+                                        <li><strong><t t-if="is_ar">البريد الإلكتروني:</t><t t-else="">Email:</t></strong> <a href="mailto:privacy@edadcom.com">privacy@edadcom.com</a></li>
+                                        <li><strong><t t-if="is_ar">صفحة التواصل:</t><t t-else="">Contact page:</t></strong> <a href="https://www.edadcom.com/contactus">www.edadcom.com/contactus</a></li>
+                                    </ul>
+                                </div></div>
+                            </div>
+
+                        </div>
+
+                        <aside class="edadcom-cookie-aside" aria-label="Cookie choices">
+                            <h3><t t-if="is_ar">اختياراتك تهمنا</t><t t-else="">Your Choices Matter</t></h3>
+                            <p><t t-if="is_ar">استخدم إعدادات الموافقة في الموقع، متى كانت متاحة، أو إعدادات المتصفح لإدارة ملفات تعريف الارتباط.</t><t t-else="">Use the website's consent controls, when available, or your browser settings to manage cookies.</t></p>
+                            <div class="edadcom-cookie-choice"><i class="fa fa-lock" aria-hidden="true"/><div><strong><t t-if="is_ar">الملفات الأساسية</t><t t-else="">Essential cookies</t></strong><span><t t-if="is_ar">مرتبطة بتشغيل الموقع والوظائف التي تطلبها.</t><t t-else="">Connected to site operation and functions you request.</t></span></div></div>
+                            <div class="edadcom-cookie-choice"><i class="fa fa-bar-chart" aria-hidden="true"/><div><strong><t t-if="is_ar">التحليلات والتفضيلات</t><t t-else="">Analytics &amp; preferences</t></strong><span><t t-if="is_ar">تُستخدم وفق إعدادات الموقع واختياراتك.</t><t t-else="">Used according to site settings and your choices.</t></span></div></div>
+                            <div class="edadcom-cookie-choice"><i class="fa fa-bullhorn" aria-hidden="true"/><div><strong><t t-if="is_ar">التسويق والإعلانات</t><t t-else="">Marketing &amp; advertising</t></strong><span><t t-if="is_ar">لا تُفعّل قبل الموافقة المطلوبة.</t><t t-else="">Not activated before the required consent.</t></span></div></div>
+                            <div class="edadcom-cookie-contact"><t t-if="is_ar">للاستفسارات المتعلقة بالخصوصية:</t><t t-else="">Privacy questions:</t><br/><a href="mailto:privacy@edadcom.com">privacy@edadcom.com</a></div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</t>

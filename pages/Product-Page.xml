@@ -1,0 +1,360 @@
+<t name="Product" track="1" t-name="website_sale.product">
+        <!-- Qweb variable defining the class suffix for navbar items.
+             Change accordingly to the desired visual result (eg. `primary`, `dark`...)-->
+        <!-- Keep Odoo Website Editor metadata explicit. website.layout uses main_object
+             to emit html[data-main-object], required by WebsitePreview/EditInBackendSystray. -->
+        <t t-set="main_object" t-value="product"/>
+        <!-- Keep the standard product cache anchor for Theme Prime inheritance compatibility.
+             The website.layout call stays in the normal cached structure so Website Editor
+             metadata (html[data-main-object]) remains intact. The actual product body is
+             rendered inside t-nocache below because cart/variant/stock-facing HTML is dynamic. -->
+        <t t-cache="pricelist,product,fiscal_position,request.website,request.env.lang">
+        <t t-set="navClass" t-valuef="light"/>
+        <t t-set="edadcom_lang_code" t-value="((request.env.context.get('lang') or request.env.lang or 'en_US')).lower()"/>
+        <t t-set="is_arabic" t-value="edadcom_lang_code.startswith('ar')"/>
+        <!-- Keep first possible combination initialization before website.layout for inherited Theme Prime views. -->
+        <t t-set="combination" t-value="product._get_first_possible_combination()"/>
+        <t t-set="combination_info" t-value="product._get_combination_info(combination, add_qty=add_qty)"/>
+        <t t-set="product_variant" t-value="product.env['product.product'].browse(combination_info['product_id'])"/>
+        <t t-set="edadcom_price_comparison" t-value="request.env.user.has_group('website_sale.group_product_price_comparison')"/>
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="product.name"/>
+            <!-- The page's styles and script are website assets of the module edadcom_product_page
+                 (static/src/css/product_page.css, static/src/js/product_page.js): downloaded once and kept by the
+                 browser, instead of being sent inside every product page. Edit them there. -->
+            <!--
+                Stable cache boundary:
+                - website.layout remains outside t-nocache for Website Editor compatibility.
+                - Everything from #wrap downward is rendered fresh on every HTTP request.
+                - t-nocache only receives root render values, so all page-local combination,
+                  language and price-comparison variables are recomputed inside this block.
+                - No stock state is inferred here; Odoo website_sale_stock stays authoritative.
+            -->
+            <t t-nocache="Fresh product body: cart, variant and stock-facing HTML must never reuse a stale QWeb fragment.">
+                <t t-set="edadcom_lang_code" t-value="((request.env.context.get('lang') or request.env.lang or 'en_US')).lower()"/>
+                <t t-set="is_arabic" t-value="edadcom_lang_code.startswith('ar')"/>
+                <t t-set="combination" t-value="product._get_first_possible_combination()"/>
+                <t t-set="combination_info" t-value="product._get_combination_info(combination, add_qty=add_qty)"/>
+                <t t-set="product_variant" t-value="product.env['product.product'].browse(combination_info['product_id'])"/>
+                <t t-set="edadcom_price_comparison" t-value="request.env.user.has_group('website_sale.group_product_price_comparison')"/>
+                <!-- No custom stock calculation here.
+                     website_sale_stock owns availability, out_of_stock and notification state. -->
+            <div itemscope="itemscope" itemtype="http://schema.org/Product" id="wrap" class="js_sale o_wsale_product_page edadcom-unified-product-page" data-edadcom-price-owner="template" t-att-data-edadcom-lang="'ar' if is_arabic else 'en'" t-att-data-edadcom-editable="'1' if editable else '0'" t-att-data-edadcom-price-comparison="'1' if edadcom_price_comparison else '0'" t-att-lang="'ar' if is_arabic else 'en'" t-att-dir="'rtl' if is_arabic else 'ltr'">
+                <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_website_sale_product_1" data-editor-message="قم بإفلات الكتل الإنشائية هنا لجعلها متاحة لكافة المنتجات"/>
+                <section id="product_detail" t-attf-class="container py-4 oe_website_sale #{'discount' if combination_info['has_discounted_price'] else ''}" t-att-data-view-track="view_track and '1' or '0'" t-att-data-product-tracking-info="'product_tracking_info' in combination_info and json.dumps(combination_info['product_tracking_info'])">
+                    <!-- Compatibility anchor: Theme Prime targets the first direct .row under #product_detail. -->
+                    <div class="row edadcom-prime-compat-row" t-if="False"/>
+                    <!-- Amazon-style category hierarchy only; no product name and no prev/next controls. -->
+                    <t t-set="edadcom_breadcrumb_leaf" t-value="category or (product.public_categ_ids.sorted(key=lambda c: len(c.parent_path or ''))[-1] if product.public_categ_ids else False)"/>
+                    <t t-set="edadcom_breadcrumb_ids" t-value="[int(categ_id) for categ_id in (edadcom_breadcrumb_leaf.parent_path or '').split('/') if categ_id] if edadcom_breadcrumb_leaf else []"/>
+                    <t t-set="edadcom_breadcrumb_categories" t-value="request.env['product.public.category'].browse(edadcom_breadcrumb_ids).exists() if edadcom_breadcrumb_ids else request.env['product.public.category']"/>
+
+                    <nav t-if="edadcom_breadcrumb_categories" class="edadcom-amazon-breadcrumb" t-att-dir="'rtl' if is_arabic else 'ltr'" t-att-aria-label="'مسار تصنيف المنتج' if is_arabic else 'Product category breadcrumb'">
+                        <div class="edadcom-breadcrumb-scroll">
+                            <ol class="edadcom-breadcrumb-list">
+                                <li t-foreach="edadcom_breadcrumb_categories" t-as="breadcrumb_category" class="edadcom-breadcrumb-item">
+                                    <a t-att-href="keep('/shop/category/%s' % slug(breadcrumb_category), category=0)" t-field="breadcrumb_category.name"/>
+                                    <svg t-if="not breadcrumb_category_last and not is_arabic" class="edadcom-breadcrumb-separator" viewBox="0 0 8 12" aria-hidden="true" focusable="false">
+                                        <path d="M2 1.5 L6 6 L2 10.5"/>
+                                    </svg>
+                                    <svg t-if="not breadcrumb_category_last and is_arabic" class="edadcom-breadcrumb-separator" viewBox="0 0 8 12" aria-hidden="true" focusable="false">
+                                        <path d="M6 1.5 L2 6 L6 10.5"/>
+                                    </svg>
+                                </li>
+                            </ol>
+                        </div>
+                    </nav>
+                    <div class="row edadcom-product-main-row" dir="ltr" id="product_detail_main" data-name="Product Page" t-att-data-image_width="website.product_page_image_width" t-att-data-image_layout="website.product_page_image_layout">
+                        <t t-set="image_cols" t-value="website._get_product_page_proportions()"/>
+                        <div t-attf-class="col-lg-#{image_cols[0]} mt-lg-4 o_wsale_product_images position-relative" t-if="website.product_page_image_width != 'none'">
+                            <t t-call="website_sale.shop_product_images"/>
+                        </div>
+                        <div t-attf-class="col-lg-#{image_cols[1]} mt-md-4" id="product_details">
+                            <t t-set="base_url" t-value="website.get_base_url()"/>
+                            <!-- Compatibility guard retained for Odoo/Theme Prime inherited views. -->
+                            <t t-if="False" t-set="base_url" t-value="product.get_base_url()"/>
+                            <t t-set="edadcom_sale_price" t-value="combination_info.get('price') or 0.0"/>
+                            <t t-set="edadcom_compare_price" t-value="(combination_info.get('compare_list_price') or 0.0) if edadcom_price_comparison else 0.0"/>
+                            <t t-set="edadcom_list_price" t-value="combination_info.get('list_price') or 0.0"/>
+                            <t t-set="edadcom_reference_price" t-value="edadcom_compare_price if edadcom_compare_price &gt; edadcom_sale_price else (edadcom_list_price if combination_info.get('has_discounted_price') and edadcom_list_price &gt; edadcom_sale_price else 0.0)"/>
+                            <t t-set="edadcom_discount_percent" t-value="round(((edadcom_reference_price - edadcom_sale_price) / edadcom_reference_price) * 100) if edadcom_reference_price else 0"/>
+                            <t t-set="edadcom_has_discount" t-value="bool(edadcom_reference_price and edadcom_discount_percent &gt; 0)"/>
+                            <!-- Countdown must follow the exact active pricelist and selected variant. -->
+                            <t t-set="edadcom_rule_result" t-value="pricelist._compute_price_rule(product_variant, 1).get(product_variant.id) if pricelist and product_variant else False"/>
+                            <t t-set="edadcom_rule_id" t-value="edadcom_rule_result[1] if edadcom_rule_result and len(edadcom_rule_result) &gt; 1 else False"/>
+                            <t t-set="edadcom_active_price_rule" t-value="request.env['product.pricelist.item'].browse(edadcom_rule_id).exists() if edadcom_rule_id else False"/>
+                            <t t-set="edadcom_offer_end" t-value="edadcom_active_price_rule.date_end if edadcom_active_price_rule and edadcom_active_price_rule.date_end else False"/>
+
+                            <h1 itemprop="name" t-field="product.name" class="edadcom-product-title">اسم المنتج</h1>
+                            <span itemprop="url" style="display:none;" t-esc="base_url + product.website_url"/>
+                            <span itemprop="image" style="display:none;" t-esc="base_url + website.image_url(product, 'image_1920')"/>
+                            <t t-if="is_view_active('website_sale.product_comment')">
+                                <a href="#o_product_page_reviews" t-attf-class="o_product_page_reviews_link text-decoration-none #{'edadcom-no-rating' if not product.rating_count else ''}">
+                                    <t t-call="portal_rating.rating_widget_stars_static">
+                                        <t t-set="rating_avg" t-value="product.rating_avg"/>
+                                        <t t-set="trans_text_plural" t-value="'%s تقييمات' if is_arabic else '%s reviews'"/>
+                                        <t t-set="trans_text_singular" t-value="'%s تقييم' if is_arabic else '%s review'"/>
+                                        <t t-set="rating_count" t-value="(trans_text_plural if product.rating_count &gt; 1 else trans_text_singular) % product.rating_count"/>
+                                    </t>
+                                </a>
+                            </t>
+                            
+                            
+                            <!-- Secondary visual price summary for product evaluation.
+                                 No Offer schema is duplicated; the Buy Box keeps the native Odoo price. -->
+                            <div t-att-hidden="'hidden' if combination_info['prevent_zero_price_sale'] else None" class="edadcom-info-price-summary" id="edadcom_info_price_summary" aria-live="polite">
+                                <div class="edadcom-info-price-mainline">
+                                    <bdi dir="ltr" class="edadcom-info-price-current" id="edadcom_info_price_current">
+                                        <t t-out="edadcom_sale_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                    </bdi>
+                                    <span class="edadcom-info-tax-label">
+                                        <t t-if="is_view_active('website_sale.tax_indication')" t-call="website_sale.tax_indication"/>
+                                    </span>
+                                </div>
+                                <div class="edadcom-info-price-meta" id="edadcom_info_price_meta" t-att-hidden="'hidden' if not edadcom_has_discount else None">
+                                    <del class="edadcom-info-old-price">
+                                        <bdi dir="ltr" id="edadcom_info_old_price">
+                                            <t t-if="edadcom_has_discount" t-out="edadcom_reference_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                        </bdi>
+                                    </del>
+                                    <span class="edadcom-info-discount" id="edadcom_info_discount_badge">
+                                        <t t-if="is_arabic">خصم </t>
+                                        <bdi dir="ltr" id="edadcom_info_discount_value">
+                                            <t t-if="edadcom_has_discount"><t t-out="int(edadcom_discount_percent)"/>%</t>
+                                        </bdi>
+                                        <t t-if="not is_arabic"> OFF</t>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Compact brand row: replaces Theme Prime's oversized legacy brand block. -->
+                            <a t-if="'dr_brand_value_id' in product._fields and product.dr_brand_value_id" class="edadcom-brand-bar" t-att-href="'/shop?attrib=%s-%s' % (product.dr_brand_value_id.attribute_id.id, product.dr_brand_value_id.id)" t-att-aria-label="('تصفح منتجات %s' % product.dr_brand_value_id.name) if is_arabic else ('Shop %s products' % product.dr_brand_value_id.name)">
+                                <div t-if="'dr_image' in product.dr_brand_value_id._fields and product.dr_brand_value_id.dr_image" class="edadcom-brand-logo" t-field="product.with_context(show_attribute=False).dr_brand_value_id.dr_image" t-options="{'widget': 'image'}"/>
+                                <div class="edadcom-brand-copy">
+                                    <span t-if="not ('dr_image' in product.dr_brand_value_id._fields and product.dr_brand_value_id.dr_image)" class="edadcom-brand-name" t-field="product.dr_brand_value_id.name"/>
+                                    <span class="edadcom-brand-action">
+                                        <span>
+                                            <t t-if="is_arabic">تصفح منتجات </t>
+                                            <t t-else="">Browse </t>
+                                            <t t-out="product.dr_brand_value_id.name"/>
+                                        </span>
+                                        <i t-att-class="'fa fa-chevron-left edadcom-brand-arrow edadcom-no-rtl-mirror' if is_arabic else 'fa fa-chevron-right edadcom-brand-arrow edadcom-no-rtl-mirror'" aria-hidden="true"/>
+                                    </span>
+                                </div>
+                            </a>
+
+
+                            <p t-field="product.description_sale" class="text-muted my-2 edadcom-product-short-description" placeholder="وصف قصير سيظهر أيضاً على المستندات."/>
+                            <div t-field="product.description_ecommerce" class="oe_structure edadcom-product-ecommerce-description" placeholder="وصف تفصيلي منسق للترويج عن منتجك على هذه الصفحة. استخدم '/' لاستكشاف المزيد من الخصائص."/>
+                             <form t-if="product._is_add_to_cart_possible()" action="/shop/cart/update" method="POST" class="edadcom-purchase-card" t-att-dir="'rtl' if is_arabic else 'ltr'">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" t-nocache="The csrf token must always be up to date."/>
+                                <div class="js_product js_main_product mb-3">
+                                    <div class="edadcom-price-wrap" t-att-data-initial-sale-price="edadcom_sale_price" t-att-data-initial-reference-price="edadcom_reference_price">
+                                        <t t-call="website_sale.product_price"/>
+
+                                        <div class="edadcom-price-meta-row" id="edadcom_product_price_meta" aria-live="polite" t-att-data-has-discount="'1' if edadcom_has_discount else '0'" t-att-hidden="'hidden' if not edadcom_has_discount else None">
+                                            <span class="edadcom-deal-label"><t t-if="is_arabic">عرض خاص</t><t t-else="">Special offer</t></span>
+                                            <del class="edadcom-display-old-price">
+                                                <span id="edadcom_product_old_price">
+                                                    <t t-if="edadcom_has_discount" t-out="edadcom_reference_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                                </span>
+                                            </del>
+                                            <span class="edadcom-product-discount-badge" id="edadcom_product_discount_badge">
+                                                <span t-if="is_arabic">خصم</span>
+                                                <span class="edadcom-discount-value" id="edadcom_product_discount_value">
+                                                    <t t-if="edadcom_has_discount"><t t-out="int(edadcom_discount_percent)"/>%</t>
+                                                </span>
+                                                <span t-if="not is_arabic">OFF</span>
+                                            </span>
+                                        </div>
+
+                                        <small t-if="'base_unit_price' in combination_info" class="ms-1 text-muted o_base_unit_price_wrapper d-none" groups="website_sale.group_show_uom_price">
+                                            <t t-call="website_sale.base_unit_price"/>
+                                        </small>
+                                    </div>
+
+                                    <div t-if="edadcom_offer_end" class="edadcom-offer-timer-block">
+                                        <div class="edadcom-offer-timer-title">
+                                            <span t-if="edadcom_active_price_rule and edadcom_active_price_rule.dr_offer_msg" t-field="edadcom_active_price_rule.dr_offer_msg"/>
+                                            <t t-else=""><t t-if="is_arabic">ينتهي العرض خلال</t><t t-else="">Offer ends in</t></t>
+                                        </div>
+                                        <div class="row style-4 tp-countdown edadcom-pricelist-countdown g-0" data-countdown-style="s_countdown_4" t-att-data-due-date="edadcom_offer_end.strftime('%Y-%m-%d %H:%M:%S')">
+                                            <!-- Theme Prime removes this class when the timer ends; CSS then hides the whole offer block. -->
+                                            <div class="tp-end-msg-container css_non_editable_mode_hidden" aria-hidden="true"/>
+                                        </div>
+                                    </div>
+
+                                    <t t-placeholder="select">
+                                        <input type="hidden" class="product_id" name="product_id" t-att-value="product_variant.id"/>
+                                        <input type="hidden" class="product_template_id" name="product_template_id" t-att-value="product.id"/>
+                                        <input t-if="product.public_categ_ids.ids" type="hidden" class="product_category_id" name="product_category_id" t-att-value="product.public_categ_ids.ids[0]"/>
+                                        <t t-call="website_sale.variants">
+                                            <t t-set="ul_class" t-valuef="flex-column"/>
+                                            <t t-set="parent_combination" t-value="None"/>
+                                        </t>
+                                    </t>
+
+                                    <!-- Native Odoo CTA hook. Stock state is owned only by website_sale_stock. -->
+                                    <p t-if="True" class="css_not_available_msg alert alert-warning d-none">
+                                        <t t-if="is_arabic">هذه التوليفة غير متوفرة.</t>
+                                        <t t-else="">هذه التركيبة غير موجودة.</t>
+                                    </p>
+                                    <div id="o_wsale_cta_wrapper" aria-live="polite" class="d-flex flex-wrap align-items-center">
+                                        <t t-set="hasQuantities" t-value="false"/>
+                                        <t t-set="hasBuyNow" t-value="false"/>
+                                        <!-- Keep Odoo CTA sizing compatibility variable. -->
+                                        <t t-set="ctaSizeBig" t-value="not hasQuantities or not hasBuyNow"/>
+
+                                        <!-- Option 1 "delivery card": the place (head of the card), then the delivery date and the
+                                             pickup line drawn by edadcom_eta / edadcom_store_pickup, with this free-delivery note
+                                             between them. All in this box so styles can order them (nothing moves after load). -->
+                                        <!-- "Deliver to": the same button as the header (edadcom_website_address.delivery_trigger):
+                                             drawn by the server with the place's name, opens the same picker, and every label on
+                                             the page follows the customer's choice. Without that module, the plain link. -->
+                                        <div class="edadcom-delivery-place">
+                                            <t t-if="'edadcom.spl.service' in request.env" t-call="edadcom_website_address.delivery_trigger"/>
+                                            <a t-else="" href="/shop/cart" class="edadcom-delivery-link" id="edadcom_product_delivery_link">
+                                                <span class="edadcom-delivery-link-main">
+                                                    <img src="/web/image/283908-f0d320c6/marker-pin-01%20%281%29.svg?height=256" alt="" width="21" height="21"/>
+                                                    <span id="edadcom_product_delivery_text">
+                                                        <t t-if="is_arabic">حدد موقع التوصيل</t>
+                                                        <t t-else="">Choose delivery location</t>
+                                                    </span>
+                                                </span>
+                                                <i t-att-class="'fa fa-chevron-left edadcom-direction-chevron edadcom-no-rtl-mirror' if is_arabic else 'fa fa-chevron-right edadcom-direction-chevron edadcom-no-rtl-mirror'" aria-hidden="true"/>
+                                            </a>
+                                        </div>
+                                        <!-- The threshold is the shop's own (delivery methods "Free if order amount is above"),
+                                             so the page never promises another number than the checkout applies. -->
+                                        <t t-set="edadcom_free_over" t-value="website.edadcom_free_delivery_threshold()"/>
+                                        <div t-if="edadcom_free_over" class="edadcom-free-delivery edadcom-free-note">
+                                            <span class="edadcom-free-pill">
+                                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                <t t-if="is_arabic">توصيل مجاني فوق </t><t t-else="">Free delivery over </t>
+                                                <bdi dir="ltr" class="edadcom-number" t-translation="off"><t t-out="int(edadcom_free_over) if edadcom_free_over == int(edadcom_free_over) else edadcom_free_over"/></bdi>
+                                                <t t-if="is_arabic"> ريال</t><t t-else=""> SAR</t>
+                                            </span>
+                                        </div>
+
+                                        <div id="add_to_cart_wrap" t-attf-class="#{'d-none' if combination_info['prevent_zero_price_sale'] else 'd-inline-flex'} align-items-center mb-2 me-auto">
+                                            <a data-animation-selector=".o_wsale_product_images" role="button" id="add_to_cart" t-attf-class="btn btn-primary js_check_product a-submit flex-grow-1" href="#">
+                                                <i class="fa fa-shopping-cart me-2" aria-hidden="true"/>
+                                                <span><t t-if="is_arabic">أضف إلى السلة</t><t t-else="">Add to cart</t></span>
+                                            </a>
+                                        </div>
+                                        <!-- Approved layout "2": under the buy buttons, after the rows of the Edadcom modules (delivery
+                                             date, pickup, warranty), one plain row each, only the icon in colour. -->
+                                        <div class="edadcom-product-benefits">
+                                            <div t-if="'edadcom.warranty.claim' not in request.env" class="edadcom-product-benefit">
+                                                <span class="edadcom-benefit-ico is-green"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                                                <div class="edadcom-benefit-body"><div class="edadcom-benefit-title"><t t-if="is_arabic">الضمان حسب المنتج وشروط الضمان</t><t t-else="">Warranty subject to product terms</t></div></div>
+                                            </div>
+                                            <div class="edadcom-product-benefit edadcom-benefit--returns">
+                                                <span class="edadcom-benefit-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
+                                                <div class="edadcom-benefit-body">
+                                                    <div class="edadcom-benefit-title"><t t-if="is_arabic">إرجاع مجاني</t><t t-else="">Free returns</t></div>
+                                                    <a href="/terms" class="edadcom-benefit-link"><t t-if="is_arabic">تطبق الشروط والأحكام</t><t t-else="">terms and conditions apply</t></a>
+                                                </div>
+                                            </div>
+                                            <div class="edadcom-product-benefit">
+                                                <span class="edadcom-benefit-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                                                <div class="edadcom-benefit-body"><div class="edadcom-benefit-title"><t t-if="is_arabic">مدفوعات آمنة</t><t t-else="">Secure payments</t></div></div>
+                                            </div>
+                                        </div>
+                                        <div id="product_option_block" class="d-flex flex-wrap w-100">
+                                            <!--
+                                                Native dynamic wishlist bridge for this custom product layout.
+                                                Odoo owns the click, variant and wishlist state. Page CSS only
+                                                styles the action and suppresses a duplicate inherited button.
+                                            -->
+                                            <t t-if="is_view_active('website_sale_wishlist.product_add_to_wishlist') and product_variant">
+                                                <t t-set="edadcom_in_wish" t-value="product_variant._is_in_wishlist()"/>
+                                                <button type="button" role="button" t-attf-class="btn btn-link px-0 pe-3 edadcom-wishlist-toggle #{'is-active' if edadcom_in_wish else ''}" t-att-data-product-template-id="product.id" t-att-data-product-product-id="product_variant.id" t-att-aria-pressed="'true' if edadcom_in_wish else 'false'" t-att-data-label-add="'إضافة للمفضلة' if is_arabic else 'Add to wishlist'" t-att-data-label-active="'في المفضلة' if is_arabic else 'In wishlist'" t-att-data-title-add="'إضافة إلى المفضلة' if is_arabic else 'Add to wishlist'" t-att-data-title-remove="'إزالة من المفضلة' if is_arabic else 'Remove from wishlist'" t-att-title="('إزالة من المفضلة' if edadcom_in_wish else 'إضافة إلى المفضلة') if is_arabic else ('Remove from wishlist' if edadcom_in_wish else 'Add to wishlist')">
+                                                    <i t-attf-class="fa #{'fa-heart' if edadcom_in_wish else 'fa-heart-o'}" role="img" aria-hidden="true"/>
+                                                    <span class="edadcom-wishlist-label"><t t-if="edadcom_in_wish"><t t-if="is_arabic">في المفضلة</t><t t-else="">In wishlist</t></t><t t-else=""><t t-if="is_arabic">إضافة للمفضلة</t><t t-else="">Add to wishlist</t></t></span>
+                                                </button>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div id="contact_us_wrapper" t-attf-class="{{'d-flex' if combination_info['prevent_zero_price_sale'] else 'd-none'}} oe_structure oe_structure_solo #{_div_classes}">
+                                        <section class="s_text_block" data-snippet="s_text_block" data-name="Text">
+                                            <div class="container">
+                                                <a t-att-href="website.contact_us_button_url" class="btn btn-primary btn_cta"><t t-if="is_arabic">تواصل معنا</t><t t-else="">تواصل معنا</t></a>
+                                            </div>
+
+                                        </section>
+                                    </div>
+                                    <t t-if="is_view_active('website_sale.product_tags')" t-call="website_sale.product_tags">
+                                        <t t-set="all_product_tags" t-value="product_variant.all_product_tag_ids"/>
+                                    </t>
+
+
+                                </div>
+                            </form>
+
+
+                            <p t-elif="not product.active" class="alert alert-warning edadcom-purchase-state"><t t-if="is_arabic">هذا المنتج لم يعد متاحًا.</t><t t-else="">لم يعد هذا المنتج متوفراً.</t></p>
+                            <p t-else="" class="alert alert-warning edadcom-purchase-state"><t t-if="is_arabic">لا توجد توليفة صالحة لهذا المنتج.</t><t t-else="">لا توجد تركيبة صحيحة لهذا المنتج.</t></p>
+
+                            <div id="product_attributes_simple">
+
+                                <t t-set="single_value_attributes" t-value="product.valid_product_template_attribute_line_ids._prepare_single_value_for_display()"/>
+                                <table t-attf-class="table table-sm text-muted {{'' if single_value_attributes else 'd-none'}}">
+                                    <t t-foreach="single_value_attributes" t-as="attribute">
+                                        <tr>
+
+                                            <td>
+                                                <span t-field="attribute.name"/>:
+                                                <t t-foreach="single_value_attributes[attribute]" t-as="ptal">
+                                                    <span t-field="ptal.product_template_value_ids._only_active().name"/><t t-if="not ptal_last">, </t>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+                            <t t-set="product_documents" t-value="product.sudo().product_document_ids.filtered(lambda doc: doc.shown_on_product_page)"/>
+
+                            <div id="product_documents" class="my-2" t-if="product_documents">
+                                <h5><t t-if="is_arabic">المستندات</t><t t-else="">المستندات</t></h5>
+
+                                <t t-foreach="product_documents" t-as="document_sudo">
+
+                                    <t t-set="attachment_sudo" t-value="document_sudo.ir_attachment_id"/>
+                                    <t t-set="target" t-value="attachment_sudo.type == 'url' and '_blank' or '_self'"/>
+                                    <t t-set="icon" t-value="attachment_sudo.type == 'url' and 'fa-link' or 'fa-download'"/>
+                                    <div>
+                                        <a t-att-href="'/shop/' + slug(product) + '/document/' + str(document_sudo.id)" t-att-target="target" t-att-rel="'noopener noreferrer' if target == '_blank' else None">
+                                            <i t-att-class="'fa ' + icon" aria-hidden="true"/>
+                                            <t t-out="attachment_sudo.name"/>
+
+                                        </a>
+                                    </div>
+                                </t>
+                            </div>
+                            <div id="o_product_terms_and_share" class="mb-3">
+                                <div t-if="is_view_active('website_sale.product_share_buttons')" class="edadcom-share-row">
+                                    <span class="edadcom-share-label">
+                                        <t t-if="is_arabic">مشاركة:</t>
+                                        <t t-else="">Share:</t>
+                                    </span>
+                                    <t t-snippet-call="website.s_share">
+                                        <!-- Odoo 17 website.s_share includes WhatsApp unless it is excluded. -->
+                                        <t t-set="_exclude_share_links" t-value="['linkedin']"/>
+                                        <t t-set="_no_title" t-value="True"/>
+                                        <t t-set="_classes" t-valuef="d-inline-flex align-items-center flex-wrap"/>
+                                        <t t-set="_link_classes" t-valuef="mx-1 my-0"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div itemprop="description" t-field="product.website_description" class="oe_structure oe_empty mt16" id="product_full_description"/>
+                <div class="oe_structure oe_empty oe_structure_not_nearest mt16" id="oe_structure_website_sale_product_2" data-editor-message="قم بإفلات الكتل الإنشائية هنا لجعلها متاحة لكافة المنتجات"/>
+            </div>
+            </t>
+        </t>
+        </t>
+    </t>

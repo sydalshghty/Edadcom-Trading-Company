@@ -1,0 +1,986 @@
+<data inherit_id="website.layout" name="Header Style - 4" active="True">
+
+    <xpath expr="//header" position="attributes">
+        <attribute name="t-attf-class" add="tp-custom-header" separator=" "/>
+    </xpath>
+
+    <xpath expr="//header//nav" position="replace">
+        <t t-set="is_arabic" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+
+        <style id="edadcom_header_production_styles">
+                        /* ==============================================================
+                           EDADCOM DESKTOP HEADER V17
+                           - Brand colors come from the tokens defined once in
+                             theme_prime.template_header_mobile (#wrapwrap --edc-*),
+                             with the same values as fallbacks.
+                           - Inline SVG icons (same set as mobile), no /web/image links.
+                           - Every user-dependent part is inside t-nocache.
+                           - "Deliver to" (button, label, picker, styles) belongs to the
+                             edadcom_website_address module; this view only places it.
+                           Mobile is owned by theme_prime.template_header_mobile.
+                           ============================================================== */
+                        #wrapwrap &gt; header.tp-custom-header {
+                            --eh-orange: var(--edc-orange, #F26426);
+                            --eh-orange-dark: var(--edc-orange-dark, #D9531A);
+                            --eh-orange-soft: var(--edc-orange-soft, #FEEEE7);
+                            --eh-focus: rgba(242, 100, 38, .14);
+                            --eh-text: var(--edc-ink, #1E232B);
+                            --eh-muted: #6B7280;
+                            --eh-subtle: #8B929A;
+                            --eh-border: #E5E7EB;
+                            --eh-border-strong: #C8CDD2;
+                            --eh-white: #FFFFFF;
+                            --eh-surface: #F7F8FA;
+                            --eh-nav-border: #E5E7EB;
+
+                            position: sticky;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            z-index: 1030;
+                            background: var(--eh-white);
+                            border-bottom: 1px solid var(--eh-border);
+                            box-shadow: 0 2px 9px rgba(15, 17, 21, .055);
+                        }
+
+                        @media (min-width: 992px) {
+                            /* Match the 1600px shop/footer visual system. */
+                            #wrapwrap &gt; header.tp-custom-header .tp-header-box &gt; .container,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-desktop-nav-wrap &gt; .navbar &gt; .container,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-desktop-nav-wrap &gt; .navbar #o_main_nav {
+                                width: min(1600px, calc(100% - 48px)) !important;
+                                max-width: 1600px !important;
+                                margin-inline: auto !important;
+                                padding-inline: 0 !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .tp-header-box {
+                                background: var(--eh-white);
+                                border-bottom: 1px solid #F0F1F2;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-main-row {
+                                min-height: 72px;
+                                column-gap: 16px;
+                                flex-wrap: nowrap;
+                            }
+
+                            /* Brand */
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-logo-col {
+                                display: flex;
+                                align-items: center;
+                                flex: 0 0 auto;
+                                min-width: 0;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-logo-col .navbar-brand,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-logo-col .o_header_logo {
+                                margin: 0 !important;
+                                padding: 0 !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-logo-col img {
+                                display: block;
+                                width: auto !important;
+                                max-width: 174px !important;
+                                max-height: 52px !important;
+                                object-fit: contain;
+                            }
+
+                            /* Delivery location */
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-location-col {
+                                flex: 0 0 auto;
+                                min-width: 0;
+                            }
+
+                            /* Search: the primary shopping action. Odoo search logic unchanged. */
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-col {
+                                flex: 1 1 620px;
+                                min-width: 320px;
+                                padding-inline: 2px;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell {
+                                width: 100%;
+                                height: 48px;
+                                display: flex;
+                                align-items: stretch;
+                                direction: inherit;
+                                overflow: visible;
+                                background: var(--eh-white);
+                                border: 1px solid #C9CED5;
+                                border-radius: 12px;
+                                box-shadow: none;
+                                transition: border-color .18s ease, box-shadow .18s ease;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell:hover {
+                                border-color: #AAB1BA;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell:focus-within {
+                                border-color: var(--eh-orange);
+                                box-shadow: 0 0 0 3px var(--eh-focus);
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form {
+                                flex: 1 1 auto;
+                                min-width: 0;
+                                width: auto !important;
+                                max-width: none !important;
+                                height: 46px !important;
+                                margin: 0 !important;
+                                border: 0 !important;
+                                border-radius: 0 !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form .input-group {
+                                width: 100%;
+                                height: 46px;
+                                overflow: hidden;
+                                background: var(--eh-white);
+                                border: 0 !important;
+                                border-radius: 11px !important;
+                                box-shadow: none !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form input {
+                                height: 46px;
+                                min-width: 0;
+                                padding-inline: 16px !important;
+                                color: var(--eh-text) !important;
+                                background: transparent !important;
+                                border: 0 !important;
+                                border-radius: 0 !important;
+                                box-shadow: none !important;
+                                font-size: 15.5px;
+                                font-weight: 400;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form input::placeholder {
+                                color: #8A9098;
+                                opacity: 1;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form button {
+                                width: 50px;
+                                min-width: 50px;
+                                height: 46px;
+                                padding: 0 !important;
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                color: var(--eh-orange) !important;
+                                background: var(--eh-white) !important;
+                                border: 0 !important;
+                                border-inline-start: 1px solid var(--eh-border) !important;
+                                border-radius: 0 !important;
+                                box-shadow: none !important;
+                                transition: color .18s ease, background .18s ease;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form button:hover,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form button:focus-visible {
+                                color: var(--eh-orange-dark) !important;
+                                background: var(--eh-orange-soft) !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-search-shell .o_searchbar_form button i {
+                                color: currentColor !important;
+                                font-size: 18px;
+                            }
+
+                            /* Language / pricelist */
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-language-col {
+                                flex: 0 0 auto;
+                                display: flex;
+                                align-items: center;
+                                min-height: 44px;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-language-col .js_language_selector a,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-language-col .dropdown-toggle {
+                                color: #50555B !important;
+                                font-size: 15px !important;
+                                font-weight: 600 !important;
+                                text-decoration: none !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-language-col a:hover,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-language-col a:focus-visible {
+                                color: var(--eh-orange-dark) !important;
+                            }
+
+                            /* Account actions: icon over label. */
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-actions-col {
+                                flex: 0 0 auto;
+                                min-width: 0;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-actions-list {
+                                display: flex !important;
+                                flex-wrap: nowrap !important;
+                                align-items: center !important;
+                                justify-content: flex-end !important;
+                                gap: 20px !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-action-item {
+                                flex: 0 0 auto;
+                                min-width: 0;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-action {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                min-height: 58px;
+                                margin: 0;
+                                padding: 0;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-main {
+                                display: inline-flex !important;
+                                flex-direction: column !important;
+                                align-items: center !important;
+                                justify-content: center !important;
+                                gap: 3px !important;
+                                min-width: 52px;
+                                min-height: 58px;
+                                margin: 0 !important;
+                                padding: 2px 0 !important;
+                                color: var(--eh-text) !important;
+                                text-decoration: none !important;
+                                white-space: nowrap;
+                                transition: color .18s ease;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-main:hover,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-main:focus-visible {
+                                color: var(--eh-orange-dark) !important;
+                                text-decoration: none !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-icon-box {
+                                position: relative;
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                flex: 0 0 30px;
+                                width: 30px;
+                                height: 30px;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-icon-box svg {
+                                display: block;
+                                width: 26px;
+                                height: 26px;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-label {
+                                display: block;
+                                min-width: 0;
+                                max-width: 104px;
+                                overflow: hidden;
+                                color: #3F454D !important;
+                                font-size: 12.75px;
+                                font-weight: 600;
+                                line-height: 16px;
+                                text-align: center;
+                                text-overflow: ellipsis;
+                                white-space: nowrap;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-main:hover .edadcom-header-action-label,
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-main:focus-visible .edadcom-header-action-label {
+                                color: var(--eh-orange-dark) !important;
+                            }
+
+                            /* Badge anchored to the icon in both RTL and LTR (same look as mobile). */
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-icon-box &gt; sup {
+                                position: absolute !important;
+                                top: -6px !important;
+                                inset-inline-end: -8px !important;
+                                inset-inline-start: auto !important;
+                                width: auto !important;
+                                min-width: 18px !important;
+                                height: 18px !important;
+                                margin: 0 !important;
+                                padding: 0 4px !important;
+                                display: inline-flex !important;
+                                align-items: center !important;
+                                justify-content: center !important;
+                                color: #FFFFFF !important;
+                                -webkit-text-fill-color: #FFFFFF !important;
+                                background: var(--eh-orange) !important;
+                                border: 2px solid #FFFFFF !important;
+                                border-radius: 999px !important;
+                                font-size: 10px !important;
+                                font-weight: 700 !important;
+                                line-height: 14px !important;
+                                transform: none !important;
+                                z-index: 4;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-header-icon-box &gt; sup.d-none {
+                                display: none !important;
+                            }
+
+                            @media (max-width: 1199.98px) {
+                                #wrapwrap &gt; header.tp-custom-header .edadcom-actions-list {
+                                    gap: 12px !important;
+                                }
+
+                                #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-main {
+                                    min-width: 38px;
+                                }
+
+                                #wrapwrap &gt; header.tp-custom-header .edadcom-header-action-label {
+                                    display: none;
+                                }
+                            }
+
+                            /* Secondary navigation: collapses smoothly behind the sticky primary row. */
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-desktop-nav-wrap {
+                                display: block !important;
+                                width: 100%;
+                                height: 44px;
+                                max-height: 44px;
+                                opacity: 1;
+                                transform: translateY(0);
+                                visibility: visible;
+                                overflow: visible;
+                                transition:
+                                    height .30s cubic-bezier(.4, 0, .2, 1),
+                                    max-height .30s cubic-bezier(.4, 0, .2, 1),
+                                    opacity .20s ease,
+                                    transform .30s cubic-bezier(.4, 0, .2, 1),
+                                    visibility 0s linear 0s;
+                                will-change: height, opacity, transform;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header .edadcom-desktop-nav-wrap &gt; .navbar {
+                                min-height: 44px;
+                                padding: 0 !important;
+                                background: var(--eh-white);
+                                border-top: 1px solid #F2F3F5;
+                                border-bottom: 1px solid var(--eh-nav-border);
+                                box-shadow: none !important;
+                                transform: translateY(0);
+                                opacity: 1;
+                                transition: transform .30s cubic-bezier(.4, 0, .2, 1), opacity .20s ease;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav {
+                                min-height: 44px;
+                                display: flex;
+                                align-items: center;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #top_menu {
+                                width: 100%;
+                                min-height: 44px;
+                                align-items: center;
+                                justify-content: flex-start;
+                                gap: 10px;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link {
+                                min-height: 40px;
+                                padding: 10px 16px !important;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 6px;
+                                color: var(--eh-text) !important;
+                                background: transparent !important;
+                                border-radius: 0;
+                                box-shadow: inset 0 0 0 transparent;
+                                font-size: 15px !important;
+                                font-weight: 600 !important;
+                                line-height: 20px;
+                                text-decoration: none !important;
+                                white-space: nowrap;
+                                transition: color .18s ease, box-shadow .18s ease;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link span,
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link i,
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link::after {
+                                color: currentColor !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link:hover,
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link:focus-visible,
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link.active {
+                                color: var(--eh-text) !important;
+                                background: transparent !important;
+                                box-shadow: inset 0 -2px 0 #D8DCE1;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .nav-item &gt; .nav-link.active {
+                                font-weight: 700 !important;
+                            }
+
+                            /* The categories/highlight item is the only always-orange menu entry. */
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .tp-highlight-menu &gt; .nav-link {
+                                color: var(--eh-orange) !important;
+                                background: transparent !important;
+                                box-shadow: inset 0 -2px 0 var(--eh-orange);
+                                font-weight: 700 !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .tp-highlight-menu &gt; .nav-link:hover,
+                            #wrapwrap &gt; header.tp-custom-header #top_menu &gt; .tp-highlight-menu &gt; .nav-link:focus-visible {
+                                color: var(--eh-orange-dark) !important;
+                                background: transparent !important;
+                                box-shadow: inset 0 -2px 0 var(--eh-orange-dark);
+                            }
+
+                            /* Mega menu: visual only. Interaction stays with Theme Prime / Bootstrap. */
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .dropdown-menu.o_mega_menu {
+                                position: absolute !important;
+                                top: 100% !important;
+                                left: 50% !important;
+                                right: auto !important;
+                                width: min(1600px, calc(100vw - 48px)) !important;
+                                max-width: 1600px !important;
+                                max-height: calc(100vh - 165px) !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                transform: translateX(-50%) !important;
+                                overflow-x: hidden !important;
+                                overflow-y: auto !important;
+                                background: #FFF !important;
+                                border: 1px solid var(--eh-border) !important;
+                                border-top: 0 !important;
+                                border-radius: 0 0 12px 12px !important;
+                                box-shadow: 0 16px 38px rgba(15, 17, 21, .14) !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_category_tabs_snippet,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_category_tabs_snippet &gt; .row,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper &gt; .row {
+                                width: 100% !important;
+                                max-width: none !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_category_tabs_snippet &gt; .row {
+                                display: flex !important;
+                                align-items: stretch !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-tab-container {
+                                display: block !important;
+                                flex: 0 0 292px !important;
+                                width: 292px !important;
+                                min-width: 292px !important;
+                                max-width: 292px !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                background: #FFF !important;
+                                border-inline-end: 1px solid var(--eh-border) !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-tab-container &gt; .tp-menu-category-tab {
+                                position: relative;
+                                width: 100% !important;
+                                min-height: 50px !important;
+                                margin: 0 !important;
+                                padding: 8px 13px !important;
+                                display: flex !important;
+                                flex-wrap: nowrap !important;
+                                align-items: center !important;
+                                justify-content: flex-start !important;
+                                gap: 10px !important;
+                                background: #FFF !important;
+                                border: 0 !important;
+                                border-bottom: 1px solid #ECEDEF !important;
+                                border-inline-start: 3px solid transparent !important;
+                                border-radius: 0 !important;
+                                cursor: pointer !important;
+                                transition: background .18s ease, border-color .18s ease;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-tab-container &gt; .tp-menu-category-tab &gt; span {
+                                display: flex !important;
+                                flex: 1 1 auto !important;
+                                min-width: 0 !important;
+                                align-items: center !important;
+                                gap: 10px !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab &gt; img,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab &gt; span &gt; img {
+                                display: block !important;
+                                flex: 0 0 30px !important;
+                                width: 30px !important;
+                                height: 30px !important;
+                                min-width: 30px !important;
+                                max-width: 30px !important;
+                                max-height: 30px !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                object-fit: contain !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab &gt; h6,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab &gt; span &gt; h6 {
+                                flex: 1 1 auto !important;
+                                min-width: 0 !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                overflow: hidden !important;
+                                color: #28313C !important;
+                                font-size: 14px !important;
+                                font-weight: 600 !important;
+                                line-height: 20px !important;
+                                white-space: nowrap !important;
+                                text-overflow: ellipsis !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab small,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper .col-9 &gt; .h6 &gt; small {
+                                display: none !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab &gt; i {
+                                display: none !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab::after {
+                                content: "›";
+                                flex: 0 0 16px;
+                                width: 16px;
+                                margin-inline-start: auto;
+                                color: #7A828B;
+                                font-family: Arial, sans-serif;
+                                font-size: 18px;
+                                font-weight: 400;
+                                line-height: 1;
+                                text-align: center;
+                            }
+
+                            html[lang^="ar"] #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab::after {
+                                content: "‹";
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab:hover,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab.tp-active-category {
+                                background: #FAFAFB !important;
+                                border-inline-start-color: var(--eh-orange) !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab:hover h6,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab.tp-active-category h6,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab:hover::after,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-menu-category-tab.tp-active-category::after {
+                                color: var(--eh-orange-dark) !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-submenu-container {
+                                display: block !important;
+                                flex: 1 1 0 !important;
+                                width: auto !important;
+                                max-width: none !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                background: #FFF !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-category-submenu,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .d_body_tmpl_default {
+                                height: auto !important;
+                                min-height: 0 !important;
+                                max-height: none !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .tp-submenu-container img.o_image_64_contain {
+                                display: block !important;
+                                width: 74px !important;
+                                height: 74px !important;
+                                min-width: 74px !important;
+                                max-width: 74px !important;
+                                max-height: 74px !important;
+                                margin: 0 auto !important;
+                                padding: 2px !important;
+                                object-fit: contain !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper .row &gt; .col-3 {
+                                display: flex !important;
+                                flex: 0 0 90px !important;
+                                width: 90px !important;
+                                max-width: 90px !important;
+                                align-items: center !important;
+                                justify-content: center !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper .row &gt; .col-9 {
+                                display: flex !important;
+                                flex: 1 1 auto !important;
+                                width: auto !important;
+                                max-width: none !important;
+                                align-items: center !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper .col-9 &gt; .h6,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper .col-9 &gt; .h6 &gt; a {
+                                color: #253044 !important;
+                                font-size: 15px !important;
+                                font-weight: 700 !important;
+                                line-height: 21px !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper .row.mt-3 h6,
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper .row.mt-3 h6 a {
+                                color: #59616B !important;
+                                font-size: 13px !important;
+                                line-height: 19px !important;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header #o_main_nav .o_mega_menu .s_tp_mega_menu_category_snippet_wrapper a:hover {
+                                color: var(--eh-orange-dark) !important;
+                            }
+
+                            /* Scroll state: primary row stays identical, only the secondary nav folds away. */
+                            #wrapwrap &gt; header.tp-custom-header.edadcom-header-compact .edadcom-desktop-nav-wrap {
+                                display: block !important;
+                                height: 0 !important;
+                                min-height: 0 !important;
+                                max-height: 0 !important;
+                                margin: 0 !important;
+                                padding: 0 !important;
+                                opacity: 0;
+                                transform: translateY(-9px);
+                                overflow: hidden !important;
+                                visibility: hidden;
+                                pointer-events: none;
+                                transition:
+                                    height .30s cubic-bezier(.4, 0, .2, 1),
+                                    max-height .30s cubic-bezier(.4, 0, .2, 1),
+                                    opacity .20s ease,
+                                    transform .30s cubic-bezier(.4, 0, .2, 1),
+                                    visibility 0s linear .30s;
+                            }
+
+                            #wrapwrap &gt; header.tp-custom-header.edadcom-header-compact .edadcom-desktop-nav-wrap &gt; .navbar {
+                                opacity: 0;
+                                transform: translateY(-10px);
+                            }
+                        }
+
+                        /* Search autocomplete */
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete {
+                            overflow: hidden;
+                            border: 1px solid var(--eh-border);
+                            border-radius: 12px;
+                            box-shadow: 0 14px 34px rgba(15, 17, 21, .12);
+                        }
+
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .dropdown-item {
+                            padding: 0 !important;
+                        }
+
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .o_search_result_item {
+                            border-bottom: 1px solid #ECEDEF !important;
+                            border-radius: 0 !important;
+                        }
+
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .dropdown-item:last-child .o_search_result_item {
+                            border-bottom: 0 !important;
+                        }
+
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .o_search_result_item:hover {
+                            background: #FAFAFB !important;
+                        }
+
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .o_search_result_item .h6,
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .o_search_result_item b {
+                            color: var(--eh-text) !important;
+                            font-size: 13px !important;
+                        }
+
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .o_search_result_item p,
+                        #wrapwrap &gt; header.tp-custom-header .dr_search_autocomplete .o_search_result_item .btn-link {
+                            display: none !important;
+                        }
+
+                        /* Account sidebar (may render outside the header, so tokens need fallbacks). */
+                        .tp-account-info-sidebar div:first-child {
+                            min-height: 60px !important;
+                        }
+
+                        .tp-account-info-sidebar div:first-child div i {
+                            color: var(--edc-orange, #F26426) !important;
+                            background: var(--edc-orange-soft, #FEEEE7) !important;
+                            font-size: 22px !important;
+                            font-weight: 600;
+                        }
+
+                        .tp-account-info-sidebar div:first-child div h5 {
+                            color: var(--edc-ink, #1E232B);
+                            font-size: 16px;
+                            font-weight: 700;
+                        }
+
+                        .tp-account-info-sidebar div:first-child button {
+                            color: #8A8C8F !important;
+                            font-size: 24px !important;
+                            font-weight: 700 !important;
+                        }
+
+                        .tp-account-info-sidebar div:first-child span {
+                            display: none !important;
+                        }
+
+                        .tp-account-info-sidebar .tp-scrollable-y ul {
+                            border-radius: 0 !important;
+                        }
+
+                        .tp-account-info-sidebar .tp-scrollable-y ul a {
+                            min-height: 56px !important;
+                            background: #FFF !important;
+                            border: 0 !important;
+                            border-bottom: 1px solid #E7E9EC !important;
+                        }
+
+                        .tp-account-info-sidebar .tp-scrollable-y ul a:last-child {
+                            border-bottom: 0 !important;
+                        }
+
+                        .tp-account-info-sidebar .tp-scrollable-y ul a div svg,
+                        .tp-account-info-sidebar .tp-scrollable-y ul a div i {
+                            color: #57595B !important;
+                            font-size: 21px;
+                        }
+
+                        .tp-account-info-sidebar .tp-scrollable-y ul a div h6 {
+                            color: var(--edc-ink, #1E232B);
+                            font-size: 14px;
+                            font-weight: 600;
+                        }
+
+                        .tp-account-info-sidebar .tp-scrollable-y ul a:hover h6,
+                        .tp-account-info-sidebar .tp-scrollable-y ul a:hover i,
+                        .tp-account-info-sidebar .tp-scrollable-y ul a:hover svg {
+                            color: var(--edc-orange, #F26426) !important;
+                        }
+
+                        #wrapwrap &gt; header.tp-custom-header a:focus-visible,
+                        #wrapwrap &gt; header.tp-custom-header button:focus-visible {
+                            outline: 3px solid rgba(242, 100, 38, .25);
+                            outline-offset: 2px;
+                        }
+        </style>
+
+        <!-- Desktop / tablet landscape header. Mobile: theme_prime.template_header_mobile. -->
+        <div class="tp-header-box d-none d-lg-block o_colored_level o_cc">
+            <div class="container">
+                <div class="row align-items-center g-0 edadcom-header-main-row">
+
+                    <div class="col-auto edadcom-logo-col">
+                        <t t-call="website.placeholder_header_brand">
+                            <t t-set="_link_class" t-valuef="d-inline-flex align-items-center"/>
+                        </t>
+                    </div>
+
+                    <div class="col-auto o_not_editable edadcom-location-col">
+                        <!-- "Deliver to": owned by edadcom_website_address (label, picker, styles) -->
+                        <t t-call="edadcom_website_address.delivery_trigger"/>
+                    </div>
+
+                    <div class="col edadcom-search-col">
+                        <div class="edadcom-search-shell">
+                            <t t-call="website.website_search_box_input" t-nocache="The searchbox should not cache previous searches.">
+                                <t t-set="_form_classes" t-valuef="w-100 o_wsale_products_searchbar_form o_not_editable"/>
+                                <t t-set="search_type" t-valuef="products"/>
+                                <t t-set="action" t-value="'/shop'"/>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="col-auto edadcom-language-col">
+                        <t t-call="theme_prime.component_language_pricelist_selector"/>
+                    </div>
+
+                    <div class="col-auto o_not_editable edadcom-actions-col">
+                        <div class="tp-account-info edadcom-actions-list">
+
+                            <!-- Account -->
+                            <t t-nocache="The account entry depends on the user.">
+                                <t t-set="act_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+                                <t t-set="act_public" t-value="request.env.user._is_public()"/>
+                                <div class="edadcom-action-item" t-if="not act_public or request.website.viewref('portal.user_sign_in').active">
+                                    <div class="edadcom-header-action">
+                                        <a t-att-href="'/web/login' if act_public else '/my'" class="tp-account-info-sidebar-action edadcom-header-action-main" t-att-aria-label="'حسابي' if act_ar else 'My account'">
+                                            <span class="edadcom-header-icon-box">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <circle cx="12" cy="8" r="4"/>
+                                                    <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+                                                </svg>
+                                            </span>
+                                            <span class="edadcom-header-action-label edadcom-account-label">
+                                                <t t-if="not act_public" t-out="request.env.user.name"/>
+                                                <t t-elif="act_ar">تسجيل الدخول</t>
+                                                <t t-else="">Login</t>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Wishlist -->
+                            <div class="edadcom-action-item">
+                                <div class="edadcom-header-action">
+                                    <t t-nocache="The wishlist may vary and depends on the user.">
+                                        <t t-set="wish_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+                                        <t t-set="wishcount" t-value="len(request.env['product.wishlist'].current())"/>
+                                        <div class="o_not_editable position-relative o_wsale_my_wish">
+                                            <a href="/shop/wishlist" class="edadcom-header-action-main" t-att-aria-label="'المفضلة' if wish_ar else 'Wishlist'">
+                                                <span class="edadcom-header-icon-box">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>
+                                                    </svg>
+                                                    <sup t-out="wishcount" class="my_wish_quantity o_animate_blink badge text-bg-primary"/>
+                                                </span>
+                                                <span class="edadcom-header-action-label">
+                                                    <t t-if="wish_ar">المفضلة</t>
+                                                    <t t-else="">Wishlist</t>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- Cart -->
+                            <div class="edadcom-action-item">
+                                <div class="edadcom-header-action">
+                                    <t t-nocache="The number of products is dynamic, this rendering cannot be cached.">
+                                        <t t-set="cart_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+                                        <t t-set="website_sale_cart_quantity" t-value="request.session['website_sale_cart_quantity'] if 'website_sale_cart_quantity' in request.session else request.website.sale_get_order().cart_quantity or 0"/>
+                                        <div class="o_not_editable position-relative o_wsale_my_cart tp-cart-sidebar-action">
+                                            <a href="/shop/cart" class="edadcom-header-action-main" t-att-aria-label="'سلة التسوق' if cart_ar else 'Shopping cart'">
+                                                <span class="edadcom-header-icon-box">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L20 7.5H6"/>
+                                                        <circle cx="9.5" cy="19.5" r="1.3"/>
+                                                        <circle cx="17" cy="19.5" r="1.3"/>
+                                                    </svg>
+                                                    <sup t-attf-class="my_cart_quantity badge text-bg-primary #{'' if website_sale_cart_quantity else 'd-none'}" t-out="website_sale_cart_quantity" t-att-data-order-id="request.session.get('sale_order_id', '')"/>
+                                                </span>
+                                                <span class="edadcom-header-action-label">
+                                                    <t t-if="cart_ar">السلة</t>
+                                                    <t t-else="">Cart</t>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="edadcom-desktop-nav-wrap d-none d-lg-block">
+            <t t-call="website.navbar">
+                <t t-set="_navbar_classes" t-valuef="edadcom-secondary-navbar"/>
+                <div id="o_main_nav" class="container">
+                    <t t-call="website.navbar_nav">
+                        <t t-set="_nav_class" t-value="'flex-grow-1'"/>
+                        <t t-foreach="website.menu_id.child_id" t-as="submenu">
+                            <t t-call="website.submenu">
+                                <t t-set="item_class" t-value="'nav-item'"/>
+                                <t t-set="link_class" t-value="'nav-link'"/>
+                            </t>
+                        </t>
+                    </t>
+                </div>
+            </t>
+        </div>
+
+        <!-- Mobile header (logo row, sticky search, "Deliver to", sidebar) -->
+        <t t-call="theme_prime.template_header_mobile"/>
+
+        <!-- Desktop-only compact header behavior. Robust for window or #wrapwrap scrolling. -->
+        <script id="edadcom_header_scroll_behavior" type="text/javascript">
+            (() =&gt; {
+                "use strict";
+
+                const initEdadcomHeaderScroll = () =&gt; {
+                    const header = document.querySelector("#wrapwrap &gt; header.tp-custom-header");
+                    const wrap = document.getElementById("wrapwrap");
+                    if (!header || header.dataset.edadcomScrollReady === "1") return;
+
+                    header.dataset.edadcomScrollReady = "1";
+
+                    const desktopQuery = window.matchMedia("(min-width: 992px)");
+                    let frameId = 0;
+                    let compact = false;
+
+                    const getScrollTop = () =&gt; Math.max(
+                        window.pageYOffset || 0,
+                        window.scrollY || 0,
+                        document.documentElement ? document.documentElement.scrollTop || 0 : 0,
+                        document.body ? document.body.scrollTop || 0 : 0,
+                        wrap ? wrap.scrollTop || 0 : 0
+                    );
+
+                    const syncHeader = () =&gt; {
+                        frameId = 0;
+                        const scrollTop = getScrollTop();
+
+                        if (!desktopQuery.matches) {
+                            compact = false;
+                        } else if (!compact &amp;&amp; scrollTop &gt; 88) {
+                            compact = true;
+                        } else if (compact &amp;&amp; scrollTop &lt; 36) {
+                            compact = false;
+                        }
+
+                        header.classList.toggle("edadcom-header-compact", compact);
+                    };
+
+                    const requestSync = () =&gt; {
+                        if (frameId) return;
+                        frameId = window.requestAnimationFrame(syncHeader);
+                    };
+
+                    window.addEventListener("scroll", requestSync, { passive: true });
+                    document.addEventListener("scroll", requestSync, { passive: true, capture: true });
+                    if (wrap) wrap.addEventListener("scroll", requestSync, { passive: true });
+                    window.addEventListener("resize", requestSync);
+                    window.addEventListener("pageshow", requestSync);
+
+                    if (typeof desktopQuery.addEventListener === "function") {
+                        desktopQuery.addEventListener("change", requestSync);
+                    } else if (typeof desktopQuery.addListener === "function") {
+                        desktopQuery.addListener(requestSync);
+                    }
+
+                    syncHeader();
+                };
+
+                if (document.readyState === "loading") {
+                    document.addEventListener("DOMContentLoaded", initEdadcomHeaderScroll, { once: true });
+                } else {
+                    initEdadcomHeaderScroll();
+                }
+            })();
+        </script>
+
+    </xpath>
+
+</data>

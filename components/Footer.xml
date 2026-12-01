@@ -1,0 +1,667 @@
+<data inherit_id="website.layout" name="Footer Style - 7" active="False">
+    <xpath expr="//div[@id='footer']" position="replace">
+        <div id="footer" class="oe_structure edadcom-footer" t-if="not no_footer">
+            <style id="edadcom_footer_v4_styles">
+                #footer.edadcom-footer,
+                #footer.edadcom-footer * {
+                    box-sizing: border-box;
+                }
+
+                #footer.edadcom-footer {
+                    --ef-bg: #0F1115;
+                    --ef-bg-deep: #0B0D10;
+                    --ef-text: #F5F5F5;
+                    --ef-muted: #BFC3CA;
+                    --ef-subtle: #8F969F;
+                    --ef-border: rgba(191, 195, 202, .18);
+                    --ef-orange: #F68B1F;
+                    background: var(--ef-bg);
+                    color: var(--ef-text);
+                    border-top: 1px solid rgba(246, 139, 31, .48);
+                    overflow-x: clip;
+                }
+
+                html[dir="rtl"] #footer.edadcom-footer {
+                    direction: rtl;
+                    text-align: right;
+                }
+
+                html[dir="ltr"] #footer.edadcom-footer {
+                    direction: ltr;
+                    text-align: left;
+                }
+
+                #footer .edadcom-ar {
+                    display: none !important;
+                }
+
+                #footer .edadcom-en {
+                    display: inline;
+                }
+
+                html[lang^="ar"] #footer .edadcom-ar {
+                    display: inline !important;
+                }
+
+                html[lang^="ar"] #footer .edadcom-en {
+                    display: none !important;
+                }
+
+                #footer .edadcom-auth-ar {
+                    display: none !important;
+                }
+
+                #footer .edadcom-auth-en {
+                    display: block;
+                }
+
+                html[lang^="ar"] #footer .edadcom-auth-ar {
+                    display: block !important;
+                }
+
+                html[lang^="ar"] #footer .edadcom-auth-en {
+                    display: none !important;
+                }
+
+                #footer .edadcom-footer-section {
+                    padding: 0;
+                    margin: 0;
+                    background: transparent;
+                }
+
+                #footer .edadcom-footer-shell {
+                    width: min(1600px, calc(100% - 48px));
+                    margin: 0 auto;
+                    padding: 48px 0 24px;
+                }
+
+                #footer .edadcom-footer-grid {
+                    display: grid;
+                    grid-template-columns: 1.25fr 1fr .9fr 1.25fr;
+                    gap: 44px;
+                    align-items: start;
+                }
+
+                #footer .edadcom-footer-brand,
+                #footer .edadcom-footer-column {
+                    min-width: 0;
+                }
+
+                #footer .edadcom-footer-logo-link {
+                    display: inline-flex;
+                    align-items: center;
+                    text-decoration: none !important;
+                }
+
+                #footer .edadcom-footer-logo {
+                    width: 188px;
+                    max-width: 100%;
+                    height: auto;
+                    display: block;
+                }
+
+                #footer .edadcom-footer-intro {
+                    margin: 18px 0 20px;
+                    max-width: 340px;
+                    color: var(--ef-muted);
+                    font-size: 14px;
+                    line-height: 1.9;
+                }
+
+                #footer .edadcom-footer-title,
+                #footer .edadcom-footer-app-title {
+                    margin: 0 0 14px;
+                    color: #FFFFFF;
+                    font-size: 17px;
+                    line-height: 1.4;
+                    font-weight: 700;
+                }
+
+                #footer .edadcom-footer-apps {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 9px;
+                    align-items: center;
+                }
+
+                #footer .edadcom-footer-app-badge {
+                    width: 145px;
+                    height: 44px;
+                    object-fit: contain;
+                    display: block;
+                }
+
+                #footer .edadcom-footer-links {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    display: grid;
+                    gap: 9px;
+                }
+
+                #footer .edadcom-footer-links li {
+                    padding: 0;
+                    margin: 0;
+                }
+
+                #footer .edadcom-footer-links a,
+                #footer .edadcom-contact-value {
+                    color: var(--ef-muted) !important;
+                    font-size: 14px;
+                    line-height: 1.65;
+                    text-decoration: none !important;
+                    transition: color .18s ease;
+                }
+
+                #footer .edadcom-footer-links a:hover,
+                #footer .edadcom-footer-links a:focus-visible,
+                #footer .edadcom-contact-value:hover,
+                #footer .edadcom-contact-value:focus-visible {
+                    color: #FFFFFF !important;
+                    text-decoration: none !important;
+                }
+
+                #footer .edadcom-contact-list {
+                    display: grid;
+                    gap: 12px;
+                }
+
+                #footer .edadcom-contact-row {
+                    display: grid;
+                    grid-template-columns: 34px minmax(0, 1fr);
+                    gap: 10px;
+                    align-items: center;
+                }
+
+                #footer .edadcom-contact-icon {
+                    width: 34px;
+                    height: 34px;
+                    border: 1px solid var(--ef-border);
+                    border-radius: 10px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--ef-orange);
+                    background: rgba(255, 255, 255, .025);
+                    font-size: 15px;
+                    flex: 0 0 auto;
+                }
+
+                #footer .edadcom-contact-copy {
+                    min-width: 0;
+                }
+
+                #footer .edadcom-contact-label {
+                    display: block;
+                    margin-bottom: 2px;
+                    color: var(--ef-subtle);
+                    font-size: 11px;
+                    line-height: 1.4;
+                }
+
+                #footer .edadcom-contact-value {
+                    display: inline-block;
+                    overflow-wrap: anywhere;
+                }
+
+                #footer .edadcom-hours-days,
+                #footer .edadcom-hours-time {
+                    display: block;
+                }
+
+                #footer .edadcom-hours-time {
+                    margin-top: 2px;
+                    white-space: nowrap;
+                }
+
+                #footer .edadcom-ltr {
+                    direction: ltr;
+                    unicode-bidi: isolate;
+                    text-align: left;
+                }
+
+                #footer .edadcom-footer-meta {
+                    margin-top: 30px;
+                    padding-top: 22px;
+                    border-top: 1px solid var(--ef-border);
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 22px;
+                    flex-wrap: wrap;
+                }
+
+                #footer .edadcom-social-wrap {
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    flex-wrap: wrap;
+                }
+
+                #footer .edadcom-social-label {
+                    color: #FFFFFF;
+                    font-size: 14px;
+                    font-weight: 700;
+                }
+
+                #footer .edadcom-social-links {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+
+                #footer .edadcom-social-link {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 10px;
+                    border: 1px solid var(--ef-border);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: rgba(255, 255, 255, .025);
+                    text-decoration: none !important;
+                    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+                }
+
+                #footer .edadcom-social-link:hover,
+                #footer .edadcom-social-link:focus-visible {
+                    border-color: rgba(246, 139, 31, .75);
+                    background: rgba(246, 139, 31, .08);
+                    transform: translateY(-1px);
+                }
+
+                #footer .edadcom-social-link img {
+                    width: 18px;
+                    height: 18px;
+                    object-fit: contain;
+                    display: block;
+                }
+
+                #footer .edadcom-verification {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 150px;
+                    max-width: 100%;
+                    border-radius: 6px;
+                    overflow: hidden;
+                    text-decoration: none !important;
+                    line-height: 0;
+                    transition: transform .18s ease, opacity .18s ease;
+                }
+
+                #footer .edadcom-verification:hover,
+                #footer .edadcom-verification:focus-visible {
+                    transform: translateY(-1px);
+                    opacity: .95;
+                    text-decoration: none !important;
+                }
+
+                #footer .edadcom-verification img {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                    object-fit: contain;
+                }
+
+                #footer .edadcom-footer-bottom {
+                    margin-top: 24px;
+                    background: var(--ef-bg-deep);
+                    border-top: 1px solid var(--ef-border);
+                }
+
+                #footer .edadcom-footer-bottom-inner {
+                    width: min(1600px, calc(100% - 48px));
+                    min-height: 68px;
+                    margin: 0 auto;
+                    padding: 15px 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px 28px;
+                    flex-wrap: wrap;
+                    font-size: 12px;
+                    line-height: 1.8;
+                }
+
+                #footer .edadcom-footer-copyright {
+                    color: #D9D9D9;
+                }
+
+                #footer .edadcom-footer-legal {
+                    color: #9DA3AB;
+                }
+
+                /* Arabic optical balance: Arabic glyphs render visually smaller than Latin. */
+                html[lang^="ar"] #footer .edadcom-footer-title,
+                html[lang^="ar"] #footer .edadcom-footer-app-title {
+                    font-size: 18px;
+                    line-height: 1.6;
+                }
+
+                html[lang^="ar"] #footer .edadcom-footer-intro {
+                    font-size: 15px;
+                    line-height: 2;
+                }
+
+                html[lang^="ar"] #footer .edadcom-footer-links a,
+                html[lang^="ar"] #footer .edadcom-contact-value {
+                    font-size: 15px;
+                    line-height: 1.8;
+                }
+
+                html[lang^="ar"] #footer .edadcom-contact-label {
+                    font-size: 12px;
+                    line-height: 1.5;
+                }
+
+                html[dir="rtl"] #footer .edadcom-contact-copy {
+                    text-align: right;
+                }
+
+                /* Keep LTR values correctly ordered, but visually aligned with the RTL column. */
+                #footer .edadcom-contact-value.edadcom-ltr {
+                    display: block;
+                    width: max-content;
+                    max-width: 100%;
+                }
+
+                html[dir="rtl"] #footer .edadcom-contact-value.edadcom-ltr {
+                    text-align: right;
+                    margin-left: auto;
+                    margin-right: 0;
+                }
+
+                html[dir="ltr"] #footer .edadcom-contact-value.edadcom-ltr {
+                    text-align: left;
+                    margin-left: 0;
+                    margin-right: auto;
+                }
+
+                html[lang^="ar"] #footer .edadcom-social-label {
+                    font-size: 15px;
+                }
+
+                @media (max-width: 1100px) {
+                    #footer .edadcom-footer-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 34px 42px;
+                    }
+                }
+
+                @media (max-width: 767.98px) {
+                    #footer .edadcom-footer-shell,
+                    #footer .edadcom-footer-bottom-inner {
+                        width: min(100% - 32px, 1320px);
+                    }
+
+                    #footer .edadcom-footer-shell {
+                        padding: 34px 0 20px;
+                    }
+
+                    #footer .edadcom-footer-grid {
+                        grid-template-columns: 1fr;
+                        gap: 0;
+                    }
+
+                    #footer .edadcom-footer-brand,
+                    #footer .edadcom-footer-column {
+                        padding: 0 0 24px;
+                        margin: 0 0 24px;
+                        border-bottom: 1px solid var(--ef-border);
+                    }
+
+                    #footer .edadcom-footer-intro {
+                        max-width: none;
+                    }
+
+                    #footer .edadcom-footer-meta {
+                        margin-top: 0;
+                        padding-top: 0;
+                        border-top: 0;
+                        align-items: center;
+                    }
+
+                    #footer .edadcom-social-wrap {
+                        width: auto;
+                    }
+
+                    #footer .edadcom-verification {
+                        width: 135px;
+                    }
+
+                    #footer .edadcom-footer-bottom {
+                        margin-top: 22px;
+                    }
+
+                    #footer .edadcom-footer-bottom-inner {
+                        min-height: 0;
+                        padding: 16px 0 calc(18px + env(safe-area-inset-bottom, 0px));
+                        display: grid;
+                        gap: 6px;
+                        justify-items: center;
+                        text-align: center;
+                    }
+                }
+
+                @media (max-width: 420px) {
+                    #footer .edadcom-footer-apps {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                    }
+
+                    #footer .edadcom-footer-app-badge {
+                        width: 100%;
+                        height: 42px;
+                    }
+
+                    #footer .edadcom-footer-meta {
+                        align-items: flex-start;
+                    }
+
+                    #footer .edadcom-social-wrap {
+                        width: 100%;
+                        justify-content: space-between;
+                    }
+
+                    #footer .edadcom-verification {
+                        width: 130px;
+                    }
+                }
+                
+                /*footer updates*/
+                #footer .edadcom-footer-meta{
+                    border-top: none !important;
+                }
+                #footer .edadcom-contact-icon{
+                    border: none !important;
+                    color: white !important;
+                }
+                
+                
+                
+            </style>
+
+            <section class="s_text_block o_colored_level edadcom-footer-section" data-snippet="s_text_block" data-name="Edadcom Footer" style="background-image: none;">
+                <div class="edadcom-footer-shell">
+                    <div class="edadcom-footer-grid">
+                        <div class="edadcom-footer-brand o_colored_level">
+                            <a href="/" class="edadcom-footer-logo-link" aria-label="Edadcom home">
+                                <img class="edadcom-footer-logo" src="https://www.edadcom.com/web/image/284751-077122b5/image%2092.png?height=256" alt="Edadcom Trading Company" loading="lazy"/>
+                            </a>
+
+                            <p class="edadcom-footer-intro">
+                                <span class="edadcom-ar">عدد ومعدات صناعية للأفراد والأعمال عبر فروع عددكم والمتجر الإلكتروني.</span>
+                                <span class="edadcom-en">Professional tools and industrial equipment for individuals and businesses through Edadcom branches and online store.</span>
+                            </p>
+
+                            <p class="edadcom-footer-app-title">
+                                <span class="edadcom-ar">حمّل تطبيق عددكم</span>
+                                <span class="edadcom-en">Download the Edadcom App</span>
+                            </p>
+
+                            <div class="edadcom-footer-apps">
+                                <a href="https://play.google.com/store/apps/details?id=com.edadcom.app" target="_blank"><img class="edadcom-footer-app-badge" src="https://www.edadcom.com/web/image/284754-beb2696d/GetItOnGooglePlay_Badge_Web_color_English%202.svg?height=256" alt="Get it on Google Play" loading="lazy" data-mimetype="image/svg+xml" data-original-id="284754" data-original-src="/web/image/284754-beb2696d/GetItOnGooglePlay_Badge_Web_color_English%202.svg" data-mimetype-before-conversion="image/svg+xml"/></a>
+                                <img class="edadcom-footer-app-badge" src="https://www.edadcom.com/web/image/284755-7251c110/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917%202.svg?height=256" alt="Download on the App Store" loading="lazy"/>
+                            </div>
+                        </div>
+
+                        <nav class="edadcom-footer-column o_colored_level" aria-label="Company links">
+                            <h2 class="edadcom-footer-title">
+                                <span class="edadcom-ar">روابط مهمة</span>
+                                <span class="edadcom-en">Company</span>
+                            </h2>
+                            <ul class="edadcom-footer-links">
+                                <li><a href="/aboutus"><span class="edadcom-ar">من نحن</span><span class="edadcom-en">About Us</span></a></li>
+                                <li><a href="/contactus"><span class="edadcom-ar">تواصل معنا</span><span class="edadcom-en">Contact Us</span></a></li>
+                                <li><a href="/corporate-sales"><span class="edadcom-ar">مبيعات الشركات</span><span class="edadcom-en">Corporate Sales</span></a></li>
+                                <li><a href="/privacypolicy"><span class="edadcom-ar">سياسة الخصوصية</span><span class="edadcom-en">Privacy Policy</span></a></li>
+                                <li><a href="/cookie-policy"><span class="edadcom-ar">سياسة ملفات الارتباط</span><span class="edadcom-en">Cookie Policy</span></a></li>
+                                <li><a href="/terms"><span class="edadcom-ar">الشروط والأحكام</span><span class="edadcom-en">Terms &amp;amp; Conditions</span></a></li>
+                                <li><a href="/shipping-delivery-policy"><span class="edadcom-ar">سياسة الشحن والتوصيل</span><span class="edadcom-en">Shipping &amp;amp; Delivery Policy</span></a>
+                                <li><a href="/our-stores"><span class="edadcom-ar">فروعنا</span><span class="edadcom-en">Our Stores</span></a></li></li>
+                            </ul>
+                        </nav>
+
+                        <nav class="edadcom-footer-column o_colored_level" aria-label="Shop links">
+                            <h2 class="edadcom-footer-title">
+                                <span class="edadcom-ar">التسوق</span>
+                                <span class="edadcom-en">Shop</span>
+                            </h2>
+                            <ul class="edadcom-footer-links">
+                                <li><a href="/shop/category/power-tools-10"><span class="edadcom-ar">العدد الكهربائية</span><span class="edadcom-en">Power Tools</span></a></li>
+                                <li><a href="/shop/category/hand-tools-6"><span class="edadcom-ar">العدد اليدوية</span><span class="edadcom-en">Hand Tools</span></a></li>
+                                <li><a href="/shop/category/power-tools-drills-and-drivers-11"><span class="edadcom-ar">المثاقب ومفكات الربط</span><span class="edadcom-en">Drills &amp;amp; Drivers</span></a></li>
+                                <li><a href="/shop/category/power-tools-drills-and-drivers-sds-drills-2"><span class="edadcom-ar">مثاقب SDS</span><span class="edadcom-en">SDS Drills</span></a></li>
+                            </ul>
+                        </nav>
+
+                        <div class="edadcom-footer-column o_colored_level">
+                            <h2 class="edadcom-footer-title">
+                                <span class="edadcom-ar">خدمة العملاء</span>
+                                <span class="edadcom-en">Customer Care</span>
+                            </h2>
+
+                            <div class="edadcom-contact-list">
+                                <div class="edadcom-contact-row">
+                                    <span class="edadcom-contact-icon" aria-hidden="true"><i class="fa fa-envelope-o"/></span>
+                                    <div class="edadcom-contact-copy">
+                                        <span class="edadcom-contact-label"><span class="edadcom-ar">البريد الإلكتروني</span><span class="edadcom-en">Email</span></span>
+                                        <a class="edadcom-contact-value edadcom-ltr" href="mailto:support@edadcom.com">support@edadcom.com</a>
+                                    </div>
+                                </div>
+
+                                <div class="edadcom-contact-row">
+                                    <span class="edadcom-contact-icon" aria-hidden="true"><i class="fa fa-phone"/></span>
+                                    <div class="edadcom-contact-copy">
+                                        <span class="edadcom-contact-label"><span class="edadcom-ar">الهاتف</span><span class="edadcom-en">Phone</span></span>
+                                        <a class="edadcom-contact-value edadcom-ltr" href="tel:+966920011599">+966 9200 11599</a>
+                                    </div>
+                                </div>
+
+                                <div class="edadcom-contact-row">
+                                    <span class="edadcom-contact-icon" aria-hidden="true"><i class="fa fa-whatsapp"/></span>
+                                    <div class="edadcom-contact-copy">
+                                        <span class="edadcom-contact-label"><span class="edadcom-ar">واتساب</span><span class="edadcom-en">WhatsApp</span></span>
+                                        <a class="edadcom-contact-value edadcom-ltr" href="https://wa.me/966920011599" target="_blank" rel="noopener noreferrer">+966 9200 11599</a>
+                                    </div>
+                                </div>
+
+                                <div class="edadcom-contact-row">
+                                    <span class="edadcom-contact-icon" aria-hidden="true"><i class="fa fa-clock-o"/></span>
+                                    <div class="edadcom-contact-copy">
+                                        <span class="edadcom-contact-label"><span class="edadcom-ar">ساعات العمل</span><span class="edadcom-en">Working Hours</span></span>
+                                        <span class="edadcom-contact-value">
+                                            <span class="edadcom-ar"><span class="edadcom-hours-days">السبت - الخميس</span><span class="edadcom-hours-time"><bdi class="edadcom-ltr">8:00</bdi> صباحًا - <bdi class="edadcom-ltr">5:00</bdi> مساءً</span></span><span class="edadcom-en"><span class="edadcom-hours-days">Saturday - Thursday</span><span class="edadcom-hours-time"><bdi class="edadcom-ltr">8:00 AM - 5:00 PM</bdi></span></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="edadcom-footer-meta o_colored_level">
+                        <div class="edadcom-social-wrap">
+                            <span class="edadcom-social-label"><span class="edadcom-ar">تابعنا</span><span class="edadcom-en">Follow us</span></span>
+                            <div class="edadcom-social-links">
+                                <a class="edadcom-social-link" href="/website/social/facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                    <img src="https://www.edadcom.com/web/image/285510-c02e12c1/ri_facebook-fill.svg?height=256" alt="" loading="lazy"/>
+                                </a>
+                                <a class="edadcom-social-link" href="/website/social/twitter" target="_blank" rel="noopener noreferrer" aria-label="X">
+                                    <img src="https://www.edadcom.com/web/image/285518-d0f05fa3/ri_twitter-x-fill.svg?height=256" alt="" loading="lazy"/>
+                                </a>
+                                <a class="edadcom-social-link" href="/website/social/linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                    <img src="https://www.edadcom.com/web/image/285527-9b1cf880/flowbite_linkedin-solid.svg?height=256" alt="" loading="lazy"/>
+                                </a>
+                                <a class="edadcom-social-link" href="/website/social/instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                    <img src="https://www.edadcom.com/web/image/285538-e44932d7/line-md_instagram.svg?height=256" alt="" loading="lazy"/>
+                                </a>
+                            </div>
+                            
+                           
+                           
+                        
+                        </div>
+                       
+                       <div class="we-accept-paymant flex items-center gap-2">
+                              <h1>طرق الدفع المقبولة:</h1>
+                              <div class="all-paymant">
+                                  <img src="https://www.edadcom.com/web/image/364349-ab975fe7/image%204%20%283%29.svg?height=256" alt="visa" loading="lazy"/>
+                                  <img src="https://www.edadcom.com/web/image/364347-a46dae4b/image%203%20%283%29.svg?height=256" alt="mada" loading="lazy"/>
+                                  <img src="https://www.edadcom.com/web/image/364346-4073a770/image%206%20%283%29.svg?height=256" alt="mastercard" loading="lazy"/>
+                                  <img src="https://www.edadcom.com/web/image/364352-5373b0f0/image%2010%20%284%29.svg?height=256" alt="tamara" loading="lazy"/>
+                              </div>
+                          </div> 
+
+                        <a class="edadcom-verification" href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000325290?vt=1.WGT.1789273025.-8X3ELBRbZmm.BEq6NiSvQwNNw4GOmivcmQ_Q-E7a0YGaCe6UnOOwU7I" target="_blank" rel="noopener noreferrer" aria-label="Saudi Business Center store authentication" title="Saudi Business Center store authentication">
+                            <img class="edadcom-auth-en" src="https://www.edadcom.com/web/image/326728-6446cb39/auth-img-en.png?height=256" alt="Authenticated by Saudi Business Center" loading="lazy"/>
+                            <img class="edadcom-auth-ar" src="https://www.edadcom.com/web/image/326735-b7d632c9/auth-img-ar.webp" alt="موثق من المركز السعودي للأعمال" loading="lazy"/>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="edadcom-footer-bottom o_colored_level">
+                    <div class="edadcom-footer-bottom-inner">
+                        <div class="edadcom-footer-copyright">
+                            <span class="edadcom-ar">© 2026 شركة عددكم التجارية. جميع الحقوق محفوظة.</span>
+                            <span class="edadcom-en">© 2026 Edadcom Trading Company. All rights reserved.</span>
+                        </div>
+                        <div class="edadcom-footer-legal">
+                            <span class="edadcom-ar">السجل التجاري: </span><span class="edadcom-en">CR: </span><bdi class="edadcom-ltr">7023153039</bdi>
+                            <span aria-hidden="true"> | </span>
+                            <span class="edadcom-ar">الرقم الضريبي: </span><span class="edadcom-en">VAT: </span><bdi class="edadcom-ltr">310916821400003</bdi>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        
+        <style>
+        #footer .we-accept-paymant {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    
+        #footer .we-accept-paymant h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        #footer .we-accept-paymant .all-paymant{
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+        #footer .edadcom-social-wrap{
+        justify-content: space-between !important;
+    }
+    @media (max-width: 520px){
+        #footer .we-accept-paymant{
+            flex-direction: column;
+        }
+    }
+</style>
+    </xpath>
+</data>

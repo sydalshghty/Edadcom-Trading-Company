@@ -1,0 +1,413 @@
+<t t-name="website.home-page">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty"><section class="s_edc_hero edc-block o_colored_level o_snippet_invisible edc-ratio-wide edc-space-s o_conditional_hidden" data-snippet="s_edc_hero" data-name="Edadcom · Main Slider" data-edc-type="hero" data-edc-autoplay="4" data-edc-show="both" data-edc-lang="en" style="background-image: none;" data-edc-key="whf0p8jf2lvo" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-id="lang_o_1">
+            <div class="edc-wrap">
+                <div class="edc-hero__track">
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/hand-tools-6" data-bs-original-title="" title="">
+                            <img src="/web/image/341658-64f77853/2%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="324105" data-original-src="/web/image/324105-8e9bc4ed/2%20%281%29.png" data-mimetype-before-conversion="image/png" data-resize-width="1920" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/hand-tools-6" data-bs-original-title="" title="">
+                            <img src="/web/image/324365-48260c41/%D9%85%D9%88%D8%B2%D8%B9%D9%8A%D9%86%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D9%8A%D9%86.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="324364" data-original-src="/web/image/324364-13dafc83/%D9%85%D9%88%D8%B2%D8%B9%D9%8A%D9%86%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D9%8A%D9%86.png" data-mimetype-before-conversion="image/png" data-resize-width="1240" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341672-b780cd43/%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84.jpg%20e.jpg%20%289%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="324329" data-original-src="/web/image/324329-2d879fb7/%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84.jpg%20e.jpg%20%289%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1920" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341685-46c777f8/5.jpg%20%285%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="324373" data-original-src="/web/image/324373-927cec20/5.jpg%20%285%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1920" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    
+                </div>
+                <div class="edc-hero__dots o_not_editable" aria-hidden="true" contenteditable="false"/>
+            </div>
+        </section><section class="s_edc_hero edc-block o_colored_level edc-ratio-wide o_snippet_invisible edc-space-s o_conditional_hidden" data-snippet="s_edc_hero" data-name="Edadcom · Main Slider" data-edc-type="hero" data-edc-autoplay="4" data-edc-show="both" data-edc-lang="ar" style="background-image: none;" data-edc-key="wi34uv4uajpr" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-id="lang_o_3">
+            <div class="edc-wrap">
+                <div class="edc-hero__track">
+                    <div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/hand-tools-6" data-bs-original-title="" title="">
+                            <img src="/web/image/341693-250c86e6/2%20%D8%B9%D8%B1%D8%A8%D9%8A.jpg.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="321979" data-original-src="/web/image/321979-dc8052dd/2%20%D8%B9%D8%B1%D8%A8%D9%8A.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1920" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop/category/hand-tools-6" data-bs-original-title="" title="">
+                            <img src="/web/image/324369-b9611fbf/%D9%85%D9%88%D8%B2%D8%B9%D9%8A%D9%86%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D9%8A%D9%86.jpg%20%D8%B9%D8%B1%D8%A8%D9%8A.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="324368" data-original-src="/web/image/324368-acec0343/%D9%85%D9%88%D8%B2%D8%B9%D9%8A%D9%86%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D9%8A%D9%86.jpg%20%D8%B9%D8%B1%D8%A8%D9%8A.png" data-mimetype-before-conversion="image/png" data-resize-width="1240" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341694-f7d3775e/%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="324324" data-original-src="/web/image/324324-b4a35a1e/%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1920" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div><div class="edc-item edc-slide">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341695-67ee9fe4/5.jpg%20%D8%B9%D8%B1%D8%A8%D9%8A.jpg%20%281%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="324375" data-original-src="/web/image/324375-b3e1fca0/5.jpg%20%D8%B9%D8%B1%D8%A8%D9%8A.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1920" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/slide_mobile.svg" alt="عرض" width="800" height="1000" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    
+                </div>
+                <div class="edc-hero__dots o_not_editable" aria-hidden="true" contenteditable="false"/>
+            </div>
+        </section><section class="s_edc_categories edc-block o_colored_level edc-no-all edc-chip-circle edc-csize-l edc-space-s o_snippet_invisible o_conditional_hidden" data-snippet="s_edc_categories" data-name="Edadcom · Categories" data-edc-type="categories" data-edc-limit="12" data-edc-layout="row" data-edc-show="both" data-edc-lang="all" style="background-image: none;" data-edc-key="wielndot2hcl" data-visibility="conditional">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title o_default_snippet_text">تسوّق حسب القسم</h2>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/shop">All categories</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-body o_not_editable" contenteditable="false">
+                    <div class="edc-skeleton edc-skeleton--round"/>
+                </div>
+            </div>
+        </section><section class="s_edc_banners edc-block edc-ratio-card o_colored_level o_snippet_invisible edc-space-s o_conditional_hidden" data-snippet="s_edc_banners" data-name="Edadcom · Banners" data-edc-type="banners" data-edc-cols="3" data-edc-mobile="swipe" data-edc-show="both" data-edc-lang="en" style="background-image: none;" data-edc-key="wiffg7k4w1r7" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-id="lang_o_1">
+            <div class="edc-wrap">
+                <div class="edc-banners__grid">
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/safety-equipment-29" data-bs-original-title="" title="">
+                            <img src="/web/image/296287-19b15037/Frame%201410102198.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="296281" data-original-src="/web/image/296281-10b119ff/Frame%201410102198.png" data-mimetype-before-conversion="image/png" data-resize-width="403" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/hand-tools-6" data-bs-original-title="" title="">
+                            <img src="/web/image/296288-a1ff1c4d/image%20114.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="296285" data-original-src="/web/image/296285-4e8b9e6b/image%20114.png" data-mimetype-before-conversion="image/png" data-resize-width="403" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/power-tools-10" data-bs-original-title="" title="">
+                            <img src="/web/image/296289-832e99cb/Frame%201410102200.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="296286" data-original-src="/web/image/296286-546bc4cb/Frame%201410102200.png" data-mimetype-before-conversion="image/png" data-resize-width="403" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_banners edc-block edc-ratio-card o_colored_level o_snippet_invisible edc-space-s o_conditional_hidden" data-snippet="s_edc_banners" data-name="Edadcom · Banners" data-edc-type="banners" data-edc-cols="3" data-edc-mobile="swipe" data-edc-show="both" data-edc-lang="ar" style="background-image: none;" data-edc-key="wiih19ndzffh" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-id="lang_o_3">
+            <div class="edc-wrap">
+                <div class="edc-banners__grid">
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/safety-equipment-29" data-bs-original-title="" title="">
+                            <img src="/web/image/300564-78c80ec5/4.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="300563" data-original-src="/web/image/300563-a611e00a/4.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/hand-tools-6" data-bs-original-title="" title="">
+                            <img src="/web/image/300565-80d03ecf/11-02.jpg.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="300562" data-original-src="/web/image/300562-fc573849/11-02.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop/category/power-tools-10" data-bs-original-title="" title="">
+                            <img src="/web/image/300566-14602f06/3.jpg%20%282%29.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="300561" data-original-src="/web/image/300561-f23b582b/3.jpg%20%282%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_brands edc-block o_colored_level edc-bsize-m edc-space-s" data-snippet="s_edc_brands" data-name="Edadcom · Brands" data-edc-type="brands" data-edc-limit="16" data-edc-show="both" data-edc-lang="all" style="background-image: none;" data-edc-key="wiur7c58wlgz">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title o_default_snippet_text">أشهر الماركات</h2>
+                    </div>
+                    
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-body o_not_editable" contenteditable="false">
+                    <div class="edc-skeleton edc-skeleton--wide"/>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block o_colored_level edc-no-all edc-space-s" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="new" data-edc-limit="12" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-image: none;" data-edc-key="wiyz6zyhdt16" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h2 class="edc-title">وصل حديثاً</h2></div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/shop">View all</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_banners bosh-cat-banners edc-block o_colored_level o_snippet_invisible edc-ratio-card edc-space-s o_conditional_hidden" data-snippet="s_edc_banners" data-name="Edadcom · Banners" data-edc-type="banners" data-edc-cols="2" data-edc-mobile="swipe" data-edc-show="both" data-edc-lang="en" style="background-image: none;" data-edc-key="wje52c0nx41c" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-id="lang_o_1">
+            <div class="edc-wrap">
+                <div class="edc-banners__grid">
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341735-4634ddbc/Frame%201410102201.png" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/png" data-original-id="297202" data-original-src="/web/image/297202-4634ddbc/Frame%201410102201.png" data-mimetype-before-conversion="image/png" data-resize-width="612" loading="lazy"/>
+                            <img class="edc-img edc-img--m bosh-banner" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341736-849fd021/Frame%201410102202.png" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/png" data-original-id="297204" data-original-src="/web/image/297204-849fd021/Frame%201410102202.png" data-mimetype-before-conversion="image/png" data-resize-width="612" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section><section class="s_edc_banners bosh-cat-banners edc-block o_colored_level edc-ratio-card o_snippet_invisible edc-space-s o_conditional_hidden" data-snippet="s_edc_banners" data-name="Edadcom · Banners" data-edc-type="banners" data-edc-cols="2" data-edc-mobile="swipe" data-edc-show="both" data-edc-lang="ar" style="background-image: none;" data-edc-key="wjk7ubuzc3k8" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-id="lang_o_3">
+            <div class="edc-wrap">
+                <div class="edc-banners__grid">
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341731-12b17c21/bosch.jpg.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="300585" data-original-src="/web/image/300585-4d8b8a59/bosch.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1046" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/341732-bb4a8c8f/cat.jpg.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="300686" data-original-src="/web/image/300686-47314c26/cat.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1046" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section><section class="s_edc_banners bosh-cat-banners edc-block o_colored_level edc-ratio-card edc-space-s o_snippet_invisible o_conditional_hidden" data-snippet="s_edc_banners" data-name="Edadcom · Banners" data-edc-type="banners" data-edc-cols="2" data-edc-mobile="swipe" data-edc-show="both" data-edc-lang="ar" style="background-image: none;" data-edc-key="njut8mp36m28" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-id="lang_o_1">
+            <div class="edc-wrap">
+                <div class="edc-banners__grid">
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/297205-65f6d7a9/Frame%201410102201.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="297202" data-original-src="/web/image/297202-4634ddbc/Frame%201410102201.png" data-mimetype-before-conversion="image/png" data-resize-width="612" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-item edc-tile">
+                        <a class="edc-item__link" href="/shop" data-bs-original-title="" title="">
+                            <img src="/web/image/297206-aee796e0/Frame%201410102202.webp" alt="" class="edc-img edc-img--d img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="297204" data-original-src="/web/image/297204-849fd021/Frame%201410102202.png" data-mimetype-before-conversion="image/png" data-resize-width="612" loading="lazy"/>
+                            <img class="edc-img edc-img--m" src="/edadcom_home_blocks/static/src/img/tile.svg" alt="عرض" width="800" height="500" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block o_colored_level edc-no-all edc-space-s" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="recent" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-image: none;" data-edc-key="wjlvu96eeel5">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h4><strong>الأكثر طلباً</strong></h4><p>
+
+</p></div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/shop">View all</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_heading edc-block edc-space-s o_colored_level o_snippet_invisible o_conditional_hidden" data-snippet="s_edc_heading" data-name="Edadcom · Title" data-edc-type="heading" data-edc-show="both" data-edc-lang="en" style="background-image: none;" data-edc-key="wjodsfa9f1kp" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:1,&quot;name&quot;:&quot;English (US)&quot;,&quot;display_name&quot;:&quot;English (US)&quot;,&quot;code&quot;:&quot;en_US&quot;}]" data-visibility-selectors="html:not([lang=&quot;en-US&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_1&quot;]" data-visibility-id="lang_o_1">
+            <div class="edc-wrap">
+                <h2 class="edc-title"><img src="/web/image/341733-752d53bc/1240-200.jpg.jpeg" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/jpeg" data-original-id="296242" data-original-src="/web/image/296242-a1533148/1240-200.jpg.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1240" loading="lazy"/></h2>
+                <p class="edc-sub o_default_snippet_text"><br/></p>
+            </div>
+        </section><section class="s_edc_heading edc-block edc-space-s o_colored_level o_snippet_invisible o_conditional_hidden" data-snippet="s_edc_heading" data-name="Edadcom · Title" data-edc-type="heading" data-edc-show="both" data-edc-lang="ar" style="background-image: none;" data-edc-key="wjpvxoucn0aj" data-visibility="conditional" data-visibility-value-lang="[{&quot;id&quot;:3,&quot;name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;display_name&quot;:&quot;Arabic / الْعَرَبيّة&quot;,&quot;code&quot;:&quot;ar_001&quot;}]" data-visibility-selectors="html:not([lang=&quot;ar-001&quot;]) body:not(.editor_enable) [data-visibility-id=&quot;lang_o_3&quot;]" data-visibility-id="lang_o_3">
+            <div class="edc-wrap">
+                <h2 class="edc-title"><img src="/web/image/341734-073dc39e/01.jpg%20%D8%B9%D8%B1%D8%A8%D9%8A.jpg%20%281%29.jpeg" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/jpeg" data-original-id="324091" data-original-src="/web/image/324091-8f1a62e7/01.jpg%20%D8%B9%D8%B1%D8%A8%D9%8A.jpg%20%281%29.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1240" loading="lazy"/></h2>
+                <p class="edc-sub o_default_snippet_text"><br/></p>
+            </div>
+        </section><section class="s_edc_products edc-block o_colored_level edc-space-s edc-no-all" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="offers" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-image: none;" data-edc-key="wjrocndskuan">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h4><strong>عروض عددكم</strong></h4><p>
+
+</p></div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/shop">View all</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_products edc-block o_colored_level edc-no-all edc-space-s" data-snippet="s_edc_products" data-name="Edadcom · Products" data-edc-type="products" data-edc-source="for_you" data-edc-limit="24" data-edc-layout="row" data-edc-size="m" data-edc-show="both" data-edc-lang="all" style="--edc-panel: #FFF1E6; background-image: none;" data-edc-key="wjtdb43anavl" data-edc-instock="1">
+            <div class="edc-wrap">
+                <div class="edc-head">
+                    <div class="edc-head__text">
+                        <h4><strong>مقترحة لك</strong></h4></div>
+                    <div class="edc-timer o_not_editable" contenteditable="false">
+                        <span class="edc-timer__label o_default_snippet_text">ينتهي خلال</span>
+                        <span class="edc-timer__clock" dir="ltr"/>
+                    </div>
+                    <a class="edc-all o_default_snippet_text" href="/shop">View all</a>
+                    <div class="edc-nav o_not_editable" contenteditable="false">
+                        <button type="button" class="edc-nav__btn edc-nav__prev" aria-label="السابق"><i class="fa fa-angle-left" aria-hidden="true"/></button>
+                        <button type="button" class="edc-nav__btn edc-nav__next" aria-label="التالي"><i class="fa fa-angle-right" aria-hidden="true"/></button>
+                    </div>
+                </div>
+                <div class="edc-deal">
+                    <div class="edc-side">
+                        <a class="edc-item__link" href="/shop">
+                            <img class="edc-img edc-img--d" src="/edadcom_home_blocks/static/src/img/side.svg" alt="عرض" width="480" height="640" loading="lazy" decoding="async"/>
+                        </a>
+                    </div>
+                    <div class="edc-body o_not_editable" contenteditable="false">
+                        <div class="edc-skeleton"/>
+                    </div>
+                </div>
+            </div>
+        </section><section class="s_edc_features free-delivery-section edc-block o_colored_level edc-space-m" data-snippet="s_edc_features" data-name="Edadcom · Features" data-edc-type="features" data-edc-show="web" data-edc-lang="all" style="background-color: rgb(242, 242, 243); background-image: none;" data-edc-key="wjvbrpw15gvc">
+            <div class="edc-wrap">
+                <div class="edc-features__grid">
+                    <div class="edc-item edc-feature col">
+                        <img src="https://www.edadcom.com/web/image/353947-353f50af/free-delivery-icon.svg?height=256" class="icon" alt="free-delivery-icon" loading="lazy"/>
+                        <div><strong class="edc-feature__title">Fast delivery​​</strong><p class="edc-feature__text">Across the Kingdom<font style="background-color: rgb(242, 242, 243);">​</font></p></div>
+                    </div>
+                    <div class="edc-item edc-feature col">
+                        <i class="fa fa-shield edc-feature__icon icon" aria-hidden="true"/>
+                        <div><strong class="edc-feature__title o_default_snippet_text">ضمان رسمي</strong><p class="edc-feature__text o_default_snippet_text">على كل منتج</p></div>
+                    </div>
+                    <div class="edc-item edc-feature col">
+                        <img src="https://www.edadcom.com/web/image/353972-9db098b7/return-money-icon.svg?height=256" class="icon" alt="return-icon" loading="lazy"/>
+                        <div><strong class="edc-feature__title">Easy returns<font style="background-color: rgb(242, 242, 243);">​</font></strong><p class="edc-feature__text o_default_snippet_text">خلال مدة الإرجاع</p></div>
+                    </div>
+                    <div class="edc-item edc-feature col">
+                        <img src="https://www.edadcom.com/web/image/353971-31bc0c08/secure-icon.svg?height=256" class="icon" alt="secure-icon" loading="lazy"/>
+                        <div><strong class="edc-feature__title o_default_snippet_text">دفع آمن</strong><p class="edc-feature__text o_default_snippet_text">البطاقات وApple Pay وغيرها</p></div>
+                    </div>
+                </div>
+            </div>
+        </section></div>
+        
+        <style>
+        /*Shop By Category*/
+        .s_edc_categories .eb-cats .eb-cat  .eb-cat__img{
+            height: fit-content !important;
+        }
+        .s_edc_categories .eb-cats .eb-cat  .eb-cat__img img{
+            width: 85% !important;
+            height: 85% !important;
+            margin: auto;
+        }
+        .s_edc_categories .eb-cats .eb-cat span{
+            box-shadow: none !important;
+        }
+        
+        /*Top-Brands*/
+        .s_edc_brands .eb-brand__logo img{
+            inset: initial !important;
+        }
+        .eb-brands .eb-brand img{
+            inset: initial !important;
+        }
+        
+        .s_edc_brands .eb-brand__logo img{
+            max-width: 80% !important;
+        }  
+        /*card-Product*/
+        .eb-card:hover{
+            box-shadow: none !important;
+        }
+        .eb-card:hover{
+            box-shadow: none !important;
+        }
+        
+        /*bosh-cat-banner*/
+        .s_edc_banners .edc-img{
+            aspect-ratio: unset !important;
+        }
+        
+        .s_edc_banners .edc-img{
+            aspect-ratio: unset !important;
+        }
+        
+         /*error arrow btns slider on all home-page sections*/
+        html:lang(ar) .edc-block.edc-ready .edc-nav {
+            flex-direction: row-reverse !important;
+        }
+        @media (max-width: 992px){
+            .edc-block.edc-ready .edc-nav{
+                display: block !important; 
+            }
+        }
+        
+        /*Start Update Free-delivery-Section*/
+        .free-delivery-section{
+            background-color: #F2F2F3 !important;
+            border-top: 1px solid #D8D9DA;
+            border-bottom: 1px solid #D8D9DA;
+            margin-bottom: 20px !important;
+        }
+        .free-delivery-section .col{
+            padding: 0px !important;
+            background: none !important;
+        }
+        .free-delivery-section .col .icon{
+            width: fit-content !important;
+            height: fit-content !important;
+            place-items: start !important;
+            background: none !important;
+        }
+        
+        
+        
+        
+        </style>
+        
+        <script>
+           
+            
+            
+        </script>
+    </t>
+</t>

@@ -1,0 +1,229 @@
+<t t-name="website.shipping-delivery-policy">
+    <t t-call="website.layout">
+        <t t-set="is_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+        <t t-set="additional_title" t-value="'سياسة الشحن والتوصيل' if is_ar else 'Shipping &amp; Delivery Policy'"/>
+
+        <div id="wrap" class="oe_structure oe_empty edadcom-shipping-policy">
+            <style>
+                .edadcom-shipping-policy{--o:#F26426;--od:#D95720;--os:#FFF3ED;--ink:#151719;--text:#34383C;--muted:#6C7278;--line:#E5E7E9;--soft:#F7F8F9;--shell:1450px;background:#fff;color:var(--text)}
+                .edadcom-shipping-policy *{box-sizing:border-box}
+                .edadcom-shipping-policy .shell{width:min(var(--shell),calc(100% - 40px));margin-inline:auto}
+                html[lang^="ar"] .edadcom-shipping-policy,html[dir="rtl"] .edadcom-shipping-policy{direction:rtl!important;font-family:"Tajawal","Noto Sans Arabic",Arial,sans-serif!important}
+                html[lang^="en"] .edadcom-shipping-policy{direction:ltr!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+                .edadcom-shipping-policy .ltr{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block}
+
+                .edadcom-shipping-policy .hero{padding:56px 0 42px;background:linear-gradient(180deg,#fff 0%,#FCFCFC 100%);border-bottom:1px solid #ECEDEF}
+                .edadcom-shipping-policy .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(42px,6vw,90px);align-items:center}
+                .edadcom-shipping-policy .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--od);font-size:13px;font-weight:900;letter-spacing:.01em}
+                .edadcom-shipping-policy .eyebrow:before{content:"";width:28px;height:2px;border-radius:99px;background:var(--o)}
+                .edadcom-shipping-policy h1{margin:0;color:var(--ink);font-size:clamp(34px,3.3vw,50px);font-weight:850;line-height:1.25;letter-spacing:-.02em}
+                .edadcom-shipping-policy .hero-sub{margin:12px 0 0;color:#3D4247;font-size:18px;font-weight:700;line-height:1.65}
+                .edadcom-shipping-policy .hero-lead{max-width:800px;margin:20px 0 0;color:var(--muted);font-size:16px;line-height:1.9}
+                .edadcom-shipping-policy .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+                .edadcom-shipping-policy .meta-pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 13px;border:1px solid #E3E6E8;border-radius:999px;background:#fff;color:#555B60;font-size:13px;font-weight:700}
+                .edadcom-shipping-policy .meta-pill i{color:var(--o)}
+                .edadcom-shipping-policy .hero-card{padding:28px;border:1px solid #E4E7E9;border-radius:18px;background:#fff;box-shadow:0 16px 42px rgba(17,20,22,.06)}
+                .edadcom-shipping-policy .hero-card h2{margin:0 0 18px;color:var(--ink);font-size:20px;font-weight:850}
+                .edadcom-shipping-policy .quick-list{display:grid;gap:14px}
+                .edadcom-shipping-policy .quick-item{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+                .edadcom-shipping-policy .quick-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--os);color:var(--od);font-size:15px}
+                .edadcom-shipping-policy .quick-item strong{display:block;margin:1px 0 3px;color:#24282C;font-size:14px;font-weight:800}
+                .edadcom-shipping-policy .quick-item span{display:block;color:var(--muted);font-size:13px;line-height:1.65}
+
+                .edadcom-shipping-policy .company-strip{padding:18px 0;background:#fff;border-bottom:1px solid #ECEDEF}
+                .edadcom-shipping-policy .company-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+                .edadcom-shipping-policy .company-item{padding:15px 18px;min-width:0}
+                .edadcom-shipping-policy .company-item+.company-item{border-inline-start:1px solid var(--line)}
+                .edadcom-shipping-policy .company-item small{display:block;margin-bottom:4px;color:#81878C;font-size:11px;font-weight:800}
+                .edadcom-shipping-policy .company-item strong,.edadcom-shipping-policy .company-item a{color:#25292D!important;font-size:13.5px;font-weight:800;text-decoration:none!important;word-break:break-word}
+                .edadcom-shipping-policy .company-item a:hover{color:var(--od)!important}
+
+                .edadcom-shipping-policy .content{padding:52px 0 64px;background:#fff}
+                .edadcom-shipping-policy .content-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:46px;align-items:start}
+                .edadcom-shipping-policy .intro{margin:0 0 26px;padding:0 0 24px;border-bottom:1px solid var(--line);color:#555B60;font-size:15px;line-height:1.9}
+                .edadcom-shipping-policy .accordion{--bs-accordion-border-color:transparent;--bs-accordion-border-width:0;--bs-accordion-btn-focus-box-shadow:none}
+                .edadcom-shipping-policy .accordion-item{margin-bottom:12px;border:1px solid #E1E4E7!important;border-radius:12px!important;overflow:hidden;background:#fff}
+                .edadcom-shipping-policy .accordion-button{min-height:64px;padding:17px 20px;background:#fff!important;color:#222629!important;font-size:15.5px;font-weight:850;box-shadow:none!important;text-align:start}
+                .edadcom-shipping-policy .accordion-button:not(.collapsed){background:#FFF9F6!important;color:#1F2326!important;border-bottom:1px solid #F0E2DB}
+                .edadcom-shipping-policy .accordion-button::after{width:16px;height:16px;background-size:16px}
+                html[lang^="ar"] .edadcom-shipping-policy .accordion-button::after,html[dir="rtl"] .edadcom-shipping-policy .accordion-button::after{margin-left:0;margin-right:auto}
+                .edadcom-shipping-policy .section-number{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;margin-inline-end:12px;border-radius:9px;background:var(--os);color:var(--od);font-size:12px;font-weight:900}
+                .edadcom-shipping-policy .accordion-body{padding:20px 22px 23px;color:#50565B;font-size:14.5px;line-height:1.85}
+                .edadcom-shipping-policy .accordion-body p{margin:0 0 12px}
+                .edadcom-shipping-policy .accordion-body p:last-child{margin-bottom:0}
+                .edadcom-shipping-policy .accordion-body ul{margin:10px 0 0;padding-inline-start:22px}
+                .edadcom-shipping-policy .accordion-body li{margin:7px 0}
+                .edadcom-shipping-policy .policy-note{margin-top:16px;padding:14px 16px;border-radius:10px;background:#FAFAFA;border:1px solid #E8EAEC;color:#5A6065;font-size:13.5px;line-height:1.75}
+                .edadcom-shipping-policy .policy-note strong{color:#24282C}
+
+                .edadcom-shipping-policy .side{position:sticky;top:110px}
+                .edadcom-shipping-policy .side-card{padding:22px;border:1px solid #E1E4E7;border-radius:14px;background:#FAFBFC}
+                .edadcom-shipping-policy .side-card h3{margin:0 0 14px;color:var(--ink);font-size:17px;font-weight:850}
+                .edadcom-shipping-policy .side-links{display:grid;gap:8px}
+                .edadcom-shipping-policy .side-links a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;color:#555B60!important;text-decoration:none!important;font-size:13px;font-weight:700}
+                .edadcom-shipping-policy .side-links a:hover{background:#fff;color:var(--od)!important}
+                .edadcom-shipping-policy .side-links i{width:18px;color:var(--o);text-align:center}
+                .edadcom-shipping-policy .side-divider{height:1px;margin:18px 0;background:#E1E4E7}
+                .edadcom-shipping-policy .support-box{color:#60666B;font-size:13px;line-height:1.75}
+                .edadcom-shipping-policy .support-box strong{display:block;margin-bottom:6px;color:#24282C;font-size:13px}
+                .edadcom-shipping-policy .support-box a{color:var(--od)!important;text-decoration:none!important;font-weight:800}
+
+                .edadcom-shipping-policy .contact{padding:0 0 54px;background:#fff}
+                .edadcom-shipping-policy .contact-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border:1px solid #E2E5E7;border-radius:14px;background:#FAFBFC}
+                .edadcom-shipping-policy .contact-copy h3{margin:0 0 5px;color:var(--ink);font-size:18px;font-weight:850}
+                .edadcom-shipping-policy .contact-copy p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+                .edadcom-shipping-policy .contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+                .edadcom-shipping-policy .contact-btn{min-height:42px;padding:0 16px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none!important;font-size:13px;font-weight:850}
+                .edadcom-shipping-policy .contact-primary{background:var(--o);border:1px solid var(--o);color:#fff!important}
+                .edadcom-shipping-policy .contact-secondary{background:#fff;border:1px solid #D5D9DC;color:#2E3337!important}
+
+                @media(max-width:1050px){.edadcom-shipping-policy .hero-grid{grid-template-columns:1fr}.edadcom-shipping-policy .content-grid{grid-template-columns:1fr}.edadcom-shipping-policy .side{position:static}.edadcom-shipping-policy .company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.edadcom-shipping-policy .company-item:nth-child(3){border-inline-start:0;border-top:1px solid var(--line)}.edadcom-shipping-policy .company-item:nth-child(4){border-top:1px solid var(--line)}}
+                @media(max-width:700px){.edadcom-shipping-policy .shell{width:calc(100% - 24px)}.edadcom-shipping-policy .hero{padding:38px 0 30px}.edadcom-shipping-policy h1{font-size:30px}.edadcom-shipping-policy .hero-sub{font-size:16px}.edadcom-shipping-policy .hero-card{padding:20px}.edadcom-shipping-policy .company-grid{grid-template-columns:1fr}.edadcom-shipping-policy .company-item,.edadcom-shipping-policy .company-item+.company-item,.edadcom-shipping-policy .company-item:nth-child(3),.edadcom-shipping-policy .company-item:nth-child(4){border-inline-start:0;border-top:1px solid var(--line)}.edadcom-shipping-policy .company-item:first-child{border-top:0}.edadcom-shipping-policy .content{padding:38px 0 46px}.edadcom-shipping-policy .accordion-button{padding:15px 14px;font-size:14px}.edadcom-shipping-policy .accordion-body{padding:17px 16px 20px}.edadcom-shipping-policy .contact-card{align-items:flex-start;flex-direction:column;padding:20px}.edadcom-shipping-policy .contact-actions,.edadcom-shipping-policy .contact-btn{width:100%}}
+            </style>
+
+            <section class="hero" aria-labelledby="shipping-policy-title">
+                <div class="shell">
+                    <div class="hero-grid">
+                        <div>
+                            <div class="eyebrow"><t t-if="is_ar">السياسات القانونية</t><t t-else="">Legal Policies</t></div>
+                            <h1 id="shipping-policy-title"><t t-if="is_ar">سياسة الشحن والتوصيل</t><t t-else="">Shipping &amp; Delivery Policy</t></h1>
+                            <p class="hero-sub"><t t-if="is_ar">حقوق ومسؤوليات العميل عند تجهيز وشحن وتسليم الطلبات</t><t t-else="">Customer rights and responsibilities for order preparation, shipping, and delivery</t></p>
+                            <p class="hero-lead"><t t-if="is_ar">توضح هذه السياسة آلية تجهيز وشحن وتسليم الطلبات في متجر عددكم، وتكمل الشروط والأحكام العامة في الحالات التي تنطبق فيها على المبيعات الإلكترونية.</t><t t-else="">This Policy explains how Edadcom prepares, ships, and delivers orders and sets out customer rights and responsibilities relating to delivery. It supplements the General Terms and Conditions where applicable to electronic sales.</t></p>
+                            <div class="meta-row">
+                                <span class="meta-pill"><i class="fa fa-calendar-o"/><t t-if="is_ar">آخر تحديث: 8 سبتمبر 2026</t><t t-else="">Last updated: 8 September 2026</t></span>
+                                <span class="meta-pill"><i class="fa fa-map-marker"/><t t-if="is_ar">المملكة العربية السعودية</t><t t-else="">Saudi Arabia</t></span>
+                            </div>
+                        </div>
+                        <aside class="hero-card" aria-label="Shipping policy summary">
+                            <h2><t t-if="is_ar">الشحن باختصار</t><t t-else="">Shipping at a Glance</t></h2>
+                            <div class="quick-list">
+                                <div class="quick-item"><span class="quick-icon"><i class="fa fa-map-marker"/></span><div><strong><t t-if="is_ar">نطاق التوصيل</t><t t-else="">Delivery Coverage</t></strong><span><t t-if="is_ar">تظهر المدن والمناطق المتاحة أثناء إتمام الطلب.</t><t t-else="">Available locations are shown during checkout.</t></span></div></div>
+                                <div class="quick-item"><span class="quick-icon"><i class="fa fa-clock-o"/></span><div><strong><t t-if="is_ar">مدة التوصيل</t><t t-else="">Delivery Time</t></strong><span><t t-if="is_ar">المدة المعروضة تقديرية ما لم يتم الاتفاق على موعد محدد.</t><t t-else="">Displayed delivery times are estimates unless a specific date is agreed.</t></span></div></div>
+                                <div class="quick-item"><span class="quick-icon"><i class="fa fa-cubes"/></span><div><strong><t t-if="is_ar">أكثر من مستودع</t><t t-else="">Multiple Warehouses</t></strong><span><t t-if="is_ar">قد يصل الطلب في أكثر من شحنة بحسب توفر المخزون.</t><t t-else="">Orders may arrive in separate shipments depending on inventory availability.</t></span></div></div>
+                                <div class="quick-item"><span class="quick-icon"><i class="fa fa-location-arrow"/></span><div><strong><t t-if="is_ar">التتبع</t><t t-else="">Tracking</t></strong><span><t t-if="is_ar">نوفر بيانات التتبع متى كانت شركة الشحن تدعم ذلك.</t><t t-else="">Tracking details are provided where supported by the carrier.</t></span></div></div>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section class="company-strip" aria-label="Company information">
+                <div class="shell">
+                    <div class="company-grid">
+                        <div class="company-item"><small><t t-if="is_ar">الشركة</t><t t-else="">Company</t></small><strong><t t-if="is_ar">شركة عددكم التجارية</t><t t-else="">Edadcom Trading Company</t></strong></div>
+                        <div class="company-item"><small><t t-if="is_ar">السجل التجاري</t><t t-else="">Commercial Registration</t></small><strong class="ltr">1010701348</strong></div>
+                        <div class="company-item"><small><t t-if="is_ar">الرقم الضريبي</t><t t-else="">VAT Number</t></small><strong class="ltr">310916821400003</strong></div>
+                        <div class="company-item"><small><t t-if="is_ar">الموقع الإلكتروني</t><t t-else="">Website</t></small><a href="https://www.edadcom.com" class="ltr">www.edadcom.com</a></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content">
+                <div class="shell">
+                    <div class="content-grid">
+                        <main>
+                            <p class="intro"><t t-if="is_ar">تنطبق الأحكام التالية على الطلبات التي يتم شحنها أو توصيلها من خلال قنوات عددكم الإلكترونية، وذلك بما لا يتعارض مع الأنظمة واللوائح المعمول بها في المملكة العربية السعودية.</t><t t-else="">The following provisions apply to orders shipped or delivered through Edadcom's electronic channels, subject to the laws and regulations in force in the Kingdom of Saudi Arabia.</t></p>
+
+                            <div class="accordion" id="shippingPolicyAccordion">
+                                <div class="accordion-item" id="delivery-coverage">
+                                    <h2 class="accordion-header" id="spHeading1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse1" aria-expanded="true" aria-controls="spCollapse1"><span class="section-number">1</span><t t-if="is_ar">نطاق التوصيل</t><t t-else="">Delivery Coverage</t></button></h2>
+                                    <div id="spCollapse1" class="accordion-collapse collapse show" aria-labelledby="spHeading1" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">تتوفر خدمات الشحن والتوصيل إلى المناطق التي تظهر كمتاحة أثناء إتمام الطلب. وقد تختلف شركة الشحن وطريقة التوصيل بحسب المدينة والمنطقة، ونوع المنتج، وحجم ووزن الشحنة، وموقع توفر المخزون، وطبيعة المنتج، والخدمات المتاحة من شركات الشحن.</t><t t-else="">Shipping and delivery are available to locations shown as available during checkout. The carrier and delivery method may vary depending on the city or region, product type, shipment size and weight, inventory location, nature of the product, and available carrier services.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="delivery-time">
+                                    <h2 class="accordion-header" id="spHeading2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse2" aria-expanded="false" aria-controls="spCollapse2"><span class="section-number">2</span><t t-if="is_ar">مدة التوصيل</t><t t-else="">Delivery Time</t></button></h2>
+                                    <div id="spCollapse2" class="accordion-collapse collapse" aria-labelledby="spHeading2" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">يتم عرض مدة التوصيل المتوقعة، متى توفرت، في صفحة المنتج أو السلة أو أثناء إتمام الطلب. وتُعد مدة التوصيل المعروضة تقديرية ما لم يتم الاتفاق صراحة على موعد محدد للتسليم.</t><t t-else="">An estimated delivery period will be displayed, where available, on the product page, in the cart, or during checkout. Displayed delivery periods are estimates unless a specific delivery date has expressly been agreed.</t></p><p><t t-if="is_ar">قد تختلف مدة التوصيل بين المنتجات الموجودة في الطلب نفسه إذا تم تنفيذها من مواقع أو مستودعات مختلفة.</t><t t-else="">Products in the same order may have different delivery periods when they are fulfilled from different locations or warehouses.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="shipping-charges">
+                                    <h2 class="accordion-header" id="spHeading3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse3" aria-expanded="false" aria-controls="spCollapse3"><span class="section-number">3</span><t t-if="is_ar">رسوم الشحن</t><t t-else="">Shipping Charges</t></button></h2>
+                                    <div id="spCollapse3" class="accordion-collapse collapse" aria-labelledby="spHeading3" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">تظهر رسوم الشحن المستحقة قبل تأكيد الطلب متى كانت قابلة للتحديد. وقد تختلف الرسوم حسب المدينة والوزن وحجم الشحنة ونوع المنتج ونوع خدمة التوصيل.</t><t t-else="">Applicable shipping charges will be shown before order confirmation where they can be determined. Charges may vary according to city, weight, shipment size, product type, and delivery service.</t></p><p><t t-if="is_ar">لا يتم فرض رسوم شحن إضافية غير معلنة لمجرد قرار الشركة تقسيم الطلب إلى عدة شحنات.</t><t t-else="">The customer will not be charged an undisclosed additional shipping fee solely because the Company chooses to divide an order into separate shipments.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="order-processing">
+                                    <h2 class="accordion-header" id="spHeading4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse4" aria-expanded="false" aria-controls="spCollapse4"><span class="section-number">4</span><t t-if="is_ar">تجهيز الطلب</t><t t-else="">Order Processing</t></button></h2>
+                                    <div id="spCollapse4" class="accordion-collapse collapse" aria-labelledby="spHeading4" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">تبدأ معالجة الطلب بعد تأكيده ونجاح عملية الدفع متى كان الدفع المسبق مطلوبًا. وقد تتطلب بعض المنتجات وقت تجهيز إضافيًا بسبب طبيعتها أو حجمها أو موقع توفرها.</t><t t-else="">Order processing begins after confirmation and successful payment where advance payment is required. Certain products may require additional preparation time because of their nature, size, or inventory location.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="shipment-tracking">
+                                    <h2 class="accordion-header" id="spHeading5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse5" aria-expanded="false" aria-controls="spCollapse5"><span class="section-number">5</span><t t-if="is_ar">تتبع الطلب</t><t t-else="">Shipment Tracking</t></button></h2>
+                                    <div id="spCollapse5" class="accordion-collapse collapse" aria-labelledby="spHeading5" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">عند تسليم الشحنة إلى شركة نقل تدعم التتبع، يتم توفير معلومات التتبع المتاحة للعميل، وقد تشمل:</t><t t-else="">Where the carrier supports tracking, available shipment information will be provided and may include:</t></p><ul><li><t t-if="is_ar">اسم شركة الشحن.</t><t t-else="">Carrier name.</t></li><li><t t-if="is_ar">رقم التتبع.</t><t t-else="">Tracking number.</t></li><li><t t-if="is_ar">رابط التتبع.</t><t t-else="">Tracking link.</t></li></ul></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="multiple-warehouses">
+                                    <h2 class="accordion-header" id="spHeading6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse6" aria-expanded="false" aria-controls="spCollapse6"><span class="section-number">6</span><t t-if="is_ar">الشحن من أكثر من مستودع</t><t t-else="">Multiple-Warehouse Shipments</t></button></h2>
+                                    <div id="spCollapse6" class="accordion-collapse collapse" aria-labelledby="spHeading6" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">قد يتم تنفيذ الطلب على أكثر من شحنة إذا كانت المنتجات متوفرة في مستودعات أو مواقع مختلفة أو إذا اقتضت طبيعة الطلب ذلك. وقد يكون لكل شحنة رقم تتبع مستقل بحسب شركة الشحن المستخدمة.</t><t t-else="">An order may be fulfilled in multiple shipments where products are available from different warehouses or locations, or where the nature of the order requires separate fulfillment. Each shipment may have its own tracking number depending on the carrier.</t></p><p><t t-if="is_ar">لا يتحمل العميل رسومًا إضافية غير معلنة نتيجة تقسيم الطلب الذي تقرره الشركة.</t><t t-else="">The customer will not bear an undisclosed additional charge resulting solely from the Company's decision to split an order.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="customer-responsibilities">
+                                    <h2 class="accordion-header" id="spHeading7"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse7" aria-expanded="false" aria-controls="spCollapse7"><span class="section-number">7</span><t t-if="is_ar">مسؤوليات العميل</t><t t-else="">Customer Responsibilities</t></button></h2>
+                                    <div id="spCollapse7" class="accordion-collapse collapse" aria-labelledby="spHeading7" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">يلتزم العميل بما يلي:</t><t t-else="">Customers must:</t></p><ul><li><t t-if="is_ar">إدخال الاسم بصورة صحيحة.</t><t t-else="">Provide their name accurately.</t></li><li><t t-if="is_ar">إدخال رقم جوال صالح وقابل للتواصل.</t><t t-else="">Provide a valid and reachable mobile number.</t></li><li><t t-if="is_ar">إدخال عنوان توصيل صحيح وكامل.</t><t t-else="">Provide a correct and complete delivery address.</t></li><li><t t-if="is_ar">التأكد من اختيار المدينة والمنطقة بصورة صحيحة.</t><t t-else="">Select the correct city and region.</t></li><li><t t-if="is_ar">توفير أي معلومات إضافية لازمة للوصول إلى موقع التسليم.</t><t t-else="">Provide any additional information reasonably required to locate the delivery address.</t></li><li><t t-if="is_ar">الرد على اتصالات شركة الشحن عند الحاجة.</t><t t-else="">Respond to carrier communications where necessary.</t></li><li><t t-if="is_ar">مراجعة بيانات الطلب قبل إتمامه.</t><t t-else="">Review order details before completion.</t></li></ul></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="failed-delivery">
+                                    <h2 class="accordion-header" id="spHeading8"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse8" aria-expanded="false" aria-controls="spCollapse8"><span class="section-number">8</span><t t-if="is_ar">العنوان غير الصحيح أو تعذر التسليم</t><t t-else="">Incorrect Address or Failed Delivery</t></button></h2>
+                                    <div id="spCollapse8" class="accordion-collapse collapse" aria-labelledby="spHeading8" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">إذا تعذر التسليم بسبب عنوان غير صحيح أو بيانات ناقصة قدمها العميل، أو عدم إمكانية التواصل معه، أو رفض الاستلام دون سبب نظامي، فقد تتم إعادة محاولة التسليم أو إعادة الشحنة إلى الشركة.</t><t t-else="">Where delivery cannot be completed because of an incorrect address, incomplete information supplied by the customer, inability to contact the customer, or refusal to accept delivery without a lawful reason, another delivery attempt may be made or the shipment may be returned to the Company.</t></p><p><t t-if="is_ar">قد يتحمل العميل تكلفة إعادة الشحن الفعلية إذا نتجت الحاجة إليها عن خطأ أو تقصير من جانبه، وذلك في الحدود التي تسمح بها الأنظمة.</t><t t-else="">The customer may bear the actual cost of re-delivery where it results from the customer's error or omission, to the extent permitted by law.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="delivery-delays">
+                                    <h2 class="accordion-header" id="spHeading9"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse9" aria-expanded="false" aria-controls="spCollapse9"><span class="section-number">9</span><t t-if="is_ar">التأخير في التوصيل</t><t t-else="">Delivery Delays</t></button></h2>
+                                    <div id="spCollapse9" class="accordion-collapse collapse" aria-labelledby="spHeading9" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">تعمل شركة عددكم على تسليم الطلب خلال الموعد الموضح أو المتفق عليه. وإذا كان هناك تأخير متوقع أو صعوبة لها تأثير جوهري على التسليم، يتم إبلاغ العميل متى أمكن.</t><t t-else="">Edadcom seeks to deliver orders within the displayed or agreed timeframe. Where a material delay or difficulty affecting delivery is expected, the customer will be informed where reasonably possible.</t></p><p><t t-if="is_ar">ما لم يتم الاتفاق على مدة أخرى، يحق للمستهلك ممارسة حقوقه النظامية إذا تأخر التسليم أو التنفيذ مدة تزيد على 15 يومًا من تاريخ إبرام العقد أو تجاوز الموعد المتفق عليه، بما في ذلك فسخ العقد واسترداد المبالغ والتكاليف المستحقة المرتبطة بهذا التأخير متى انطبقت الشروط النظامية، ما لم يكن التأخير بسبب قوة قاهرة.</t><t t-else="">Unless another period has been agreed, if delivery or performance is delayed by more than 15 days from the date the contract was concluded or beyond the agreed delivery date, the customer may exercise the rights available under applicable Saudi law, including rescinding the contract and recovering amounts and applicable costs resulting from the delay where the statutory requirements are satisfied, unless the delay was caused by force majeure.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="force-majeure">
+                                    <h2 class="accordion-header" id="spHeading10"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse10" aria-expanded="false" aria-controls="spCollapse10"><span class="section-number">10</span><t t-if="is_ar">القوة القاهرة</t><t t-else="">Force Majeure</t></button></h2>
+                                    <div id="spCollapse10" class="accordion-collapse collapse" aria-labelledby="spHeading10" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">قد تتأثر عمليات التوصيل بأحداث خارجة عن السيطرة المعقولة للشركة، مثل الكوارث الطبيعية والظروف الجوية الاستثنائية والحالات الطارئة والقيود أو القرارات الرسمية والاضطرابات التي تؤثر على عمليات النقل وغيرها من الأحداث التي تعد قوة قاهرة وفق الأنظمة.</t><t t-else="">Delivery may be affected by circumstances outside the Company's reasonable control, including natural disasters, exceptional weather, emergencies, government restrictions or decisions, transportation disruptions, and other events constituting force majeure under applicable law.</t></p><p><t t-if="is_ar">يتم التعامل مع هذه الحالات بما لا ينتقص من الحقوق النظامية الإلزامية للمستهلك.</t><t t-else="">Such circumstances will be handled without prejudice to mandatory statutory consumer rights.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="receiving-shipment">
+                                    <h2 class="accordion-header" id="spHeading11"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse11" aria-expanded="false" aria-controls="spCollapse11"><span class="section-number">11</span><t t-if="is_ar">استلام الشحنة</t><t t-else="">Receiving a Shipment</t></button></h2>
+                                    <div id="spCollapse11" class="accordion-collapse collapse" aria-labelledby="spHeading11" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">يُفضّل أن يتحقق العميل عند الاستلام، متى كان ذلك ممكنًا، من الحالة الخارجية للشحنة وأن يبلغ عن أي تلف ظاهر في أقرب وقت ممكن.</t><t t-else="">Where reasonably possible, customers are encouraged to inspect the external condition of the shipment upon delivery and report any visible damage as soon as reasonably possible.</t></p><p><t t-if="is_ar">إذا اكتشف العميل بعد فتح الشحنة وجود تلف أو منتج خاطئ أو نقص أو عيب، فيمكنه التواصل مع خدمة العملاء، وتطبق أحكام سياسة الإرجاع والاستبدال والضمان.</t><t t-else="">Where damage, an incorrect product, a shortage, or a defect is discovered after opening the shipment, the customer may contact Customer Service and the Returns, Exchanges and Warranty provisions will apply.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="large-heavy-products">
+                                    <h2 class="accordion-header" id="spHeading12"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse12" aria-expanded="false" aria-controls="spCollapse12"><span class="section-number">12</span><t t-if="is_ar">المنتجات الكبيرة أو الثقيلة</t><t t-else="">Large or Heavy Products</t></button></h2>
+                                    <div id="spCollapse12" class="accordion-collapse collapse" aria-labelledby="spHeading12" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">قد تحتاج بعض المعدات أو المنتجات الكبيرة أو الثقيلة إلى ترتيبات توصيل خاصة. ويتم توضيح الرسوم والشروط الخاصة، متى وجدت، قبل تأكيد الطلب أو بالتواصل مع العميل قبل التنفيذ.</t><t t-else="">Certain machinery, equipment, or large and heavy products may require special delivery arrangements. Any applicable special charges or conditions will be communicated before order confirmation or before fulfillment where necessary.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="express-delivery">
+                                    <h2 class="accordion-header" id="spHeading13"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse13" aria-expanded="false" aria-controls="spCollapse13"><span class="section-number">13</span><t t-if="is_ar">التوصيل في نفس اليوم أو التوصيل السريع</t><t t-else="">Same-Day or Express Delivery</t></button></h2>
+                                    <div id="spCollapse13" class="accordion-collapse collapse" aria-labelledby="spHeading13" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">قد تتوفر خدمات توصيل سريع أو توصيل في نفس اليوم لبعض المنتجات والمدن وفق توفر المنتج، ووقت إنشاء الطلب، وموقع المخزون، وقدرة شركة الشحن، وشروط الخدمة المعروضة وقت الطلب.</t><t t-else="">Same-day or express delivery may be available for selected products and locations depending on product availability, the time at which the order is placed, inventory location, carrier capacity, and the terms displayed at the time of ordering.</t></p><p><t t-if="is_ar">يعتمد توفر هذه الخدمة على الطلب المحدد، ولا يعد ظهورها في حالات أخرى التزامًا بتوفيرها للطلبات التي لا تظهر لها الخدمة صراحة.</t><t t-else="">Availability depends on the specific order and does not constitute a commitment for orders for which the service is not expressly shown.</t></p></div></div>
+                                </div>
+
+                                <div class="accordion-item" id="shipping-enquiries">
+                                    <h2 class="accordion-header" id="spHeading14"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spCollapse14" aria-expanded="false" aria-controls="spCollapse14"><span class="section-number">14</span><t t-if="is_ar">التواصل بشأن الشحن</t><t t-else="">Shipping Enquiries</t></button></h2>
+                                    <div id="spCollapse14" class="accordion-collapse collapse" aria-labelledby="spHeading14" data-bs-parent="#shippingPolicyAccordion"><div class="accordion-body"><p><t t-if="is_ar">للاستفسار عن حالة طلب أو شحنة، يمكن التواصل مع فريق الدعم عبر البريد الإلكتروني أو الرقم الموحد الموضحين أدناه.</t><t t-else="">For order or shipment enquiries, contact our support team using the email address or unified number shown below.</t></p><div class="policy-note"><strong><t t-if="is_ar">ملاحظة:</t><t t-else="">Note:</t></strong> <t t-if="is_ar">تطبق هذه السياسة مع الشروط والأحكام العامة وسياسة الإرجاع والاستبدال والضمان بحسب طبيعة الحالة.</t><t t-else="">This Policy applies together with the General Terms and Conditions and the Returns, Exchanges and Warranty Policy, as relevant to the circumstances.</t></div></div></div>
+                                </div>
+                            </div>
+                        </main>
+
+                        <aside class="side" aria-label="Policy navigation">
+                            <div class="side-card">
+                                <h3><t t-if="is_ar">الوصول السريع</t><t t-else="">Quick Access</t></h3>
+                                <div class="side-links">
+                                    <a href="#delivery-time"><i class="fa fa-clock-o"/><t t-if="is_ar">مدة التوصيل</t><t t-else="">Delivery Time</t></a>
+                                    <a href="#shipping-charges"><i class="fa fa-money"/><t t-if="is_ar">رسوم الشحن</t><t t-else="">Shipping Charges</t></a>
+                                    <a href="#shipment-tracking"><i class="fa fa-location-arrow"/><t t-if="is_ar">تتبع الشحنة</t><t t-else="">Shipment Tracking</t></a>
+                                    <a href="#multiple-warehouses"><i class="fa fa-cubes"/><t t-if="is_ar">تعدد المستودعات</t><t t-else="">Multiple Warehouses</t></a>
+                                    <a href="#delivery-delays"><i class="fa fa-exclamation-circle"/><t t-if="is_ar">تأخر التوصيل</t><t t-else="">Delivery Delays</t></a>
+                                    <a href="#shipping-enquiries"><i class="fa fa-headphones"/><t t-if="is_ar">التواصل</t><t t-else="">Contact</t></a>
+                                </div>
+                                <div class="side-divider"/>
+                                <div class="support-box"><strong><t t-if="is_ar">خدمة العملاء</t><t t-else="">Customer Support</t></strong><a href="mailto:support@edadcom.com" class="ltr">support@edadcom.com</a><br/><span class="ltr">920011599</span></div>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact" aria-label="Shipping support contact">
+                <div class="shell">
+                    <div class="contact-card">
+                        <div class="contact-copy"><h3><t t-if="is_ar">تحتاج مساعدة بخصوص شحنتك؟</t><t t-else="">Need Help With Your Shipment?</t></h3><p><t t-if="is_ar">تواصل مع فريق الدعم مع ذكر رقم الطلب لتسهيل المتابعة.</t><t t-else="">Contact our support team and include your order number to help us follow up faster.</t></p></div>
+                        <div class="contact-actions"><a class="contact-btn contact-primary" href="mailto:support@edadcom.com"><i class="fa fa-envelope-o"/><span class="ltr">support@edadcom.com</span></a><a class="contact-btn contact-secondary" href="tel:920011599"><i class="fa fa-phone"/><span class="ltr">920011599</span></a></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</t>

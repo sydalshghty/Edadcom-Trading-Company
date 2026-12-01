@@ -1,0 +1,266 @@
+<t name="Terms &amp; Conditions" t-name="account.account_terms_conditions_page">
+  <t t-call="web.frontend_layout"><t t-set="o_portal_fullwidth_alert" groups="account.group_account_manager"><t t-call="account.account_terms_conditions_setting_banner"><t t-set="backend_url" t-value="'/web#action=account.action_open_settings&amp;model=res.config.settings'"/></t></t><div class="oe_structure" id="oe_structure_terms_conditions"/><t t-set="is_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+
+            <div t-att-class="'edadcom-terms-page is-rtl' if is_ar else 'edadcom-terms-page is-ltr'" t-att-dir="'rtl' if is_ar else 'ltr'">
+                <style>
+                    .edadcom-terms-page{--et-orange:#F26426;--et-orange-dark:#D95720;--et-orange-soft:#FFF3ED;--et-ink:#111315;--et-text:#34393E;--et-muted:#6B7279;--et-line:#E2E5E8;--et-soft:#F7F8F9;--et-white:#fff;background:#fff;color:var(--et-text)}
+                    .edadcom-terms-page,.edadcom-terms-page *{box-sizing:border-box}
+                    .edadcom-terms-page.is-rtl{font-family:"Tajawal","Noto Sans Arabic",Arial,sans-serif}
+                    .edadcom-terms-page.is-ltr{font-family:Inter,"Segoe UI",Arial,sans-serif}
+                    .edadcom-terms-shell{width:min(1260px,calc(100% - 48px));margin-inline:auto}
+                    .edadcom-terms-page a{color:var(--et-orange-dark)!important;text-decoration:none!important}
+                    .edadcom-terms-page a:hover{text-decoration:underline!important}
+
+                    .edadcom-terms-hero{position:relative;padding:62px 0 58px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#FFFDFC 100%);border-bottom:1px solid #ECEEEF}
+                    .edadcom-terms-hero:before{content:"";position:absolute;width:470px;height:470px;inset-inline-end:-170px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(242,100,38,.09),rgba(242,100,38,0) 70%);pointer-events:none}
+                    .edadcom-terms-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:clamp(48px,7vw,96px);align-items:center}
+                    .edadcom-terms-hero-copy{max-width:830px;text-align:start}
+                    .edadcom-terms-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--et-orange-dark);font-size:13px;font-weight:850}
+                    .edadcom-terms-eyebrow:before{content:"";width:30px;height:2px;border-radius:999px;background:var(--et-orange)}
+                    .edadcom-terms-hero h1{margin:0;color:var(--et-ink);font-size:clamp(36px,3.7vw,54px);font-weight:850;line-height:1.18;letter-spacing:-.025em}
+                    .edadcom-terms-company{margin:10px 0 0;color:#262A2E;font-size:17px;font-weight:750}
+                    .edadcom-terms-lead{max-width:820px;margin:20px 0 0;color:#555C62;font-size:16px;line-height:1.95}
+                    .edadcom-terms-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:24px;color:var(--et-muted);font-size:13px}
+                    .edadcom-terms-meta strong{color:var(--et-ink)}
+                    .edadcom-terms-badge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid #F0D2C4;border-radius:999px;background:var(--et-orange-soft);color:var(--et-orange-dark);font-weight:800}
+                    .edadcom-terms-ltr{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block}
+
+                    .edadcom-terms-glance{position:relative;padding:27px 28px;border:1px solid #DFE3E6;border-radius:16px;background:#fff;box-shadow:0 16px 42px rgba(17,20,22,.07);text-align:start}
+                    .edadcom-terms-glance:before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--et-orange);border-radius:16px 16px 0 0}
+                    .edadcom-terms-glance-head{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #ECEEEF}
+                    .edadcom-terms-glance-icon{width:44px;height:44px;flex:0 0 44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--et-orange-soft);color:var(--et-orange-dark);font-size:18px}
+                    .edadcom-terms-glance-head strong{display:block;color:var(--et-ink);font-size:17px;font-weight:850}
+                    .edadcom-terms-glance-head span{display:block;margin-top:3px;color:var(--et-muted);font-size:12.5px;line-height:1.55}
+                    .edadcom-terms-glance-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid #ECEEEF;color:#555C62;font-size:13px;line-height:1.65}
+                    .edadcom-terms-glance-row:last-child{border-bottom:0;padding-bottom:0}
+                    .edadcom-terms-glance-row i{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#FFF8F4;color:var(--et-orange-dark);font-size:12px}
+                    .edadcom-terms-glance-row strong{display:block;color:#2C3034;font-weight:850}
+                    .edadcom-terms-glance-note{margin-top:14px;padding-top:14px;border-top:1px solid #ECEEEF;color:var(--et-muted);font-size:11.5px;line-height:1.6}
+
+                    .edadcom-terms-content{padding:54px 0 74px;background:#fff}
+                    .edadcom-terms-intro{max-width:930px;margin-bottom:30px;text-align:start}
+                    .edadcom-terms-intro h2{margin:0;color:var(--et-ink);font-size:clamp(27px,2.5vw,36px);font-weight:850;line-height:1.32}
+                    .edadcom-terms-intro p{margin:10px 0 0;color:var(--et-muted);font-size:15px;line-height:1.9}
+                    .edadcom-terms-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:38px;align-items:start}
+                    .edadcom-terms-main{display:grid;gap:12px;min-width:0}
+
+                    .edadcom-terms-group{border:1px solid #DFE3E6;border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 3px 12px rgba(17,20,22,.025);scroll-margin-top:100px}
+                    .edadcom-terms-group summary{min-height:70px;padding:16px 20px;display:grid;grid-template-columns:34px minmax(0,1fr) 24px;gap:12px;align-items:center;cursor:pointer;list-style:none;color:var(--et-ink);font-size:16px;font-weight:850;line-height:1.5;text-align:start;background:#fff}
+                    .edadcom-terms-group summary::-webkit-details-marker{display:none}
+                    .edadcom-terms-group[open] summary{background:#FFFDFC;color:var(--et-orange-dark);border-bottom:1px solid #F1E7E2}
+                    .edadcom-group-index{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--et-orange-soft);color:var(--et-orange-dark);font-size:12px;font-weight:900}
+                    .edadcom-terms-group summary i{justify-self:end;color:#8A9095;transition:transform .18s ease}
+                    .edadcom-terms-group[open] summary i{transform:rotate(180deg)}
+                    .edadcom-group-body{padding:24px 24px 10px}
+                    .edadcom-terms-section{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid #ECEEEF;text-align:start}
+                    .edadcom-terms-section:last-child{border-bottom:0;margin-bottom:0}
+                    .edadcom-terms-section h3{margin:0 0 12px;display:flex;align-items:flex-start;gap:10px;color:var(--et-ink);font-size:17px;font-weight:850;line-height:1.55}
+                    .edadcom-term-number{width:30px;height:30px;flex:0 0 30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#F5F6F7;color:var(--et-orange-dark);font-size:12px;font-weight:900}
+                    .edadcom-terms-section p{margin:0 0 12px;color:#4D545A;font-size:14.5px;line-height:1.92}
+                    .edadcom-terms-section p:last-child{margin-bottom:0}
+                    .edadcom-terms-section ul{margin:6px 0 0;padding-inline-start:22px;color:#4D545A;font-size:14px;line-height:1.8}
+                    .edadcom-terms-section li{margin:6px 0}
+
+                    .edadcom-terms-aside{position:sticky;top:100px;padding:24px;border:1px solid #DFE3E6;border-radius:14px;background:var(--et-soft);text-align:start}
+                    .edadcom-terms-aside h3{margin:0;color:var(--et-ink);font-size:19px;font-weight:850;line-height:1.4}
+                    .edadcom-terms-aside&gt;p{margin:8px 0 20px;color:var(--et-muted);font-size:13px;line-height:1.75}
+                    .edadcom-terms-nav{display:grid;gap:0}
+                    .edadcom-terms-nav a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;align-items:center;padding:12px 0;border-top:1px solid #E0E3E5;color:#3D4348!important;font-size:13px;font-weight:750;text-decoration:none!important}
+                    .edadcom-terms-nav a:first-child{border-top:0;padding-top:0}
+                    .edadcom-terms-nav a span{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E5D8D1;border-radius:50%;background:#fff;color:var(--et-orange-dark);font-size:11px;font-weight:900}
+                    .edadcom-terms-aside-contact{margin-top:18px;padding-top:18px;border-top:1px solid #E0E3E5;color:var(--et-muted);font-size:12.5px;line-height:1.7}
+                    .edadcom-terms-aside-contact strong{display:block;color:var(--et-ink);font-size:13.5px;margin-bottom:4px}
+
+                    .edadcom-terms-contact{margin-top:34px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #E2E5E8;border-radius:14px;background:#FAFBFC;text-align:start}
+                    .edadcom-terms-contact h3{margin:0;color:var(--et-ink);font-size:20px;font-weight:850}
+                    .edadcom-terms-contact p{margin:7px 0 0;color:var(--et-muted);font-size:13.5px;line-height:1.7}
+                    .edadcom-terms-contact-actions{display:flex;flex-wrap:wrap;gap:9px}
+                    .edadcom-terms-btn{min-height:42px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-size:13px;font-weight:850;text-decoration:none!important;white-space:nowrap}
+                    .edadcom-terms-btn.primary{background:var(--et-orange);border:1px solid var(--et-orange);color:#fff!important}
+                    .edadcom-terms-btn.secondary{background:#fff;border:1px solid #CED2D5;color:var(--et-ink)!important}
+
+                    @media(max-width:980px){.edadcom-terms-hero-grid{grid-template-columns:1fr;gap:32px}.edadcom-terms-glance{max-width:760px}.edadcom-terms-layout{grid-template-columns:1fr}.edadcom-terms-aside{position:static}}
+                    @media(max-width:640px){.edadcom-terms-shell{width:calc(100% - 24px)}.edadcom-terms-hero{padding:42px 0}.edadcom-terms-hero h1{font-size:31px}.edadcom-terms-lead{font-size:15px;line-height:1.85}.edadcom-terms-glance{padding:22px 18px}.edadcom-terms-content{padding:42px 0 54px}.edadcom-terms-group summary{padding:15px 14px;grid-template-columns:32px minmax(0,1fr) 20px;font-size:14.5px}.edadcom-group-body{padding:20px 15px 4px}.edadcom-terms-section h3{font-size:16px}.edadcom-terms-section p{font-size:14px}.edadcom-terms-contact{padding:22px 18px;display:block}.edadcom-terms-contact-actions{margin-top:16px}.edadcom-terms-btn{width:100%}}
+                </style>
+
+                <section class="edadcom-terms-hero" aria-labelledby="edadcom-terms-title">
+                    <div class="edadcom-terms-shell">
+                        <div class="edadcom-terms-hero-grid">
+                            <div class="edadcom-terms-hero-copy">
+                                <div class="edadcom-terms-eyebrow"><t t-if="is_ar">الشروط والسياسات التجارية</t><t t-else="">Commercial Terms &amp; Policies</t></div>
+                                <h1 id="edadcom-terms-title"><t t-if="is_ar">الشروط والأحكام العامة للبيع والإرجاع والاستبدال والضمان</t><t t-else="">General Terms of Sale, Returns, Exchanges &amp; Warranty</t></h1>
+                                <p class="edadcom-terms-company"><t t-if="is_ar">شركة عددكم التجارية</t><t t-else="">Edadcom Trading Company</t></p>
+                                <p class="edadcom-terms-lead"><t t-if="is_ar">توضح هذه الشروط الأحكام العامة التي تنظم مبيعات وخدمات عددكم بحسب طبيعة المعاملة وقناة البيع، مع بقاء أي حقوق نظامية إلزامية للعميل سارية في جميع الأحوال.</t><t t-else="">These Terms set out the general conditions governing Edadcom sales and services according to the nature of the transaction and sales channel, while preserving all mandatory statutory Customer rights.</t></p>
+                                <div class="edadcom-terms-meta">
+                                    <span class="edadcom-terms-badge"><i class="fa fa-calendar-o"/> <t t-if="is_ar">آخر تحديث: 8 سبتمبر 2026</t><t t-else="">Last updated: 8 September 2026</t></span>
+                                    <span><strong><t t-if="is_ar">السجل التجاري:</t><t t-else="">Commercial Registration:</t></strong> <span class="edadcom-terms-ltr">7023153039</span></span>
+                                    <span><strong><t t-if="is_ar">الرقم الضريبي:</t><t t-else="">VAT No.:</t></strong> <span class="edadcom-terms-ltr">310916821400003</span></span>
+                                </div>
+                            </div>
+
+                            <aside class="edadcom-terms-glance" aria-label="Terms summary">
+                                <div class="edadcom-terms-glance-head">
+                                    <span class="edadcom-terms-glance-icon"><i class="fa fa-file-text-o"/></span>
+                                    <div><strong><t t-if="is_ar">أهم النقاط باختصار</t><t t-else="">Key Points at a Glance</t></strong><span><t t-if="is_ar">ملخص سريع ولا يحل محل النص الكامل أدناه.</t><t t-else="">A quick summary; the full Terms below prevail.</t></span></div>
+                                </div>
+                                <div class="edadcom-terms-glance-row"><i class="fa fa-refresh"/><div><strong><t t-if="is_ar">حتى 7 أيام</t><t t-else="">Up to 7 days</t></strong><t t-if="is_ar">للإرجاع أو الاستبدال وفق الشروط والحقوق النظامية المطبقة.</t><t t-else="">for returns or exchanges, subject to the applicable conditions and statutory rights.</t></div></div>
+                                <div class="edadcom-terms-glance-row"><i class="fa fa-credit-card"/><div><strong><t t-if="is_ar">حتى 14 يوم عمل</t><t t-else="">Up to 14 business days</t></strong><t t-if="is_ar">لمعالجة المبلغ المستحق بعد قبول الإرجاع.</t><t t-else="">to process amounts due after an approved return.</t></div></div>
+                                <div class="edadcom-terms-glance-row"><i class="fa fa-shield"/><div><strong><t t-if="is_ar">ضمان سنتين على الأقل</t><t t-else="">At least 2 years</t></strong><t t-if="is_ar">للأجهزة الكهربائية والإلكترونية التي تنطبق عليها المتطلبات ذات العلاقة.</t><t t-else="">for applicable electrical and electronic appliances subject to the relevant requirements.</t></div></div>
+                                <div class="edadcom-terms-glance-row"><i class="fa fa-gavel"/><div><strong><t t-if="is_ar">الأنظمة السعودية</t><t t-else="">Saudi law</t></strong><t t-if="is_ar">تطبق الأحكام والحقوق الإلزامية المعمول بها في المملكة.</t><t t-else="">Applicable mandatory laws and rights in the Kingdom apply.</t></div></div>
+                            </aside>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="edadcom-terms-content">
+                    <div class="edadcom-terms-shell">
+                        <div class="edadcom-terms-intro">
+                            <h2><t t-if="is_ar">الشروط الكاملة</t><t t-else="">Full Terms</t></h2>
+                            <p><t t-if="is_ar">تطبق هذه الشروط على مبيعات وخدمات شركة عددكم التجارية بحسب طبيعة المعاملة وقناة البيع المستخدمة. وقد تخضع بعض المعاملات لشروط خاصة متفق عليها مع العميل، وتطبق تلك الشروط على المعاملة ذات العلاقة في حدود ما تسمح به الأنظمة. وإذا تعارض أي حكم مع حكم نظامي إلزامي، فيطبق الحكم النظامي الإلزامي.</t><t t-else="">These Terms and Conditions apply to the sales and services of Edadcom Trading Company according to the nature of the transaction and the sales channel used. Certain transactions or orders may be subject to specific terms agreed with the Customer; those specific terms apply to the relevant transaction to the extent permitted by law. If any provision conflicts with a mandatory statutory requirement, the mandatory requirement prevails.</t></p>
+                        </div>
+
+                        <div class="edadcom-terms-layout">
+                            <main class="edadcom-terms-main">
+                                <details id="terms-group-1" class="edadcom-terms-group" open="open">
+        <summary><span class="edadcom-group-index">1</span><span><t t-if="is_ar">الشراء والإرجاع والاستبدال</t><t t-else="">Purchases, Returns &amp; Exchanges</t></span><i class="fa fa-chevron-down" aria-hidden="true"/></summary>
+        <div class="edadcom-group-body"><section class="edadcom-terms-section" id="term-1">
+        <h3><span class="edadcom-term-number">1</span><t t-if="is_ar">إثبات الشراء</t><t t-else="">Proof of Purchase</t></h3>
+        <p><t t-if="is_ar">يجب تقديم الفاتورة أو رقم الطلب أو أي إثبات شراء معتمد للاستفادة من خدمات الإرجاع أو الاستبدال أو الضمان. ويجوز للشركة التحقق من عملية الشراء من أنظمتها عند توفر البيانات اللازمة لذلك.</t><t t-else="">An invoice, order number, or other accepted proof of purchase must be provided when requesting a return, exchange, or warranty service. The Company may verify the purchase through its systems where sufficient information is available.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-2">
+        <h3><span class="edadcom-term-number">2</span><t t-if="is_ar">سياسة الإرجاع</t><t t-else="">Returns</t></h3>
+        <p><t t-if="is_ar">تتيح شركة عددكم إرجاع المنتجات خلال مدة لا تتجاوز 7 أيام وفق الشروط الواردة في هذه السياسة. بالنسبة للمبيعات الإلكترونية، تُحسب المدة النظامية من تاريخ استلام العميل للمنتج وفق الأحكام المطبقة على التجارة الإلكترونية. وبالنسبة للمبيعات الأخرى، تطبق سياسة الشركة اعتبارًا من تاريخ الفاتورة أو استلام المنتج بحسب طبيعة المعاملة، مع عدم الإخلال بأي حق إلزامي يقرره النظام.</t><t t-else="">Edadcom permits products to be returned within 7 days, subject to these Terms. For electronic sales, the applicable statutory period is calculated from the date the Customer receives the Product in accordance with applicable e-commerce provisions. For other sales, the Company return policy applies from the invoice or receipt date, depending on the nature of the transaction, without limiting any mandatory statutory right.</t></p><p><t t-if="is_ar">يشترط لقبول الإرجاع الاختياري أن يكون المنتج مستوفيًا للشروط التالية:</t><t t-else="">For a discretionary return to be accepted, the Product must generally meet the following conditions:</t></p><ul><li><t t-if="is_ar">غير مستخدم ولم يُنتفع به.</t><t t-else="">Unused and not otherwise used or benefited from.</t></li><li><t t-if="is_ar">بحالته الأصلية والسليمة.</t><t t-else="">In its original and sound condition.</t></li><li><t t-if="is_ar">خاليًا من التلف أو الخدوش أو آثار التركيب أو التشغيل الناتجة عن العميل.</t><t t-else="">Free from damage, scratches, or signs of installation or operation caused by the Customer.</t></li><li><t t-if="is_ar">مستكملًا للأجزاء والملحقات والكتيبات المرفقة به.</t><t t-else="">Complete with all included parts, accessories, and manuals.</t></li><li><t t-if="is_ar">مع التغليف الأصلي متى كان ذلك ممكنًا ومناسبًا لطبيعة المنتج.</t><t t-else="">Accompanied by the original packaging where reasonably possible and appropriate to the nature of the Product.</t></li><li><t t-if="is_ar">ولا يطبق أي شرط بطريقة تؤدي إلى إسقاط حق نظامي إلزامي للعميل.</t><t t-else="">No condition will be applied in a manner that unlawfully removes a mandatory Customer right.</t></li></ul>
+    </section>
+<section class="edadcom-terms-section" id="term-3">
+        <h3><span class="edadcom-term-number">3</span><t t-if="is_ar">سياسة الاستبدال</t><t t-else="">Exchanges</t></h3>
+        <p><t t-if="is_ar">يمكن طلب استبدال المنتج خلال مدة لا تتجاوز 7 أيام، وفق ذات الشروط الأساسية المطبقة على الإرجاع وبحسب توفر المنتج البديل. وإذا لم يكن المنتج البديل متوفرًا، فيجوز - بحسب الحالة - الانتظار حتى توفره أو معالجة الطلب كإرجاع متى انطبقت شروط الإرجاع.</t><t t-else="">A Product may be exchanged within 7 days, subject to the same basic conditions applicable to returns and to the availability of the replacement Product. If the replacement Product is unavailable, the Customer may, depending on the circumstances, wait for availability or request a return where the applicable return conditions are satisfied.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-4">
+        <h3><span class="edadcom-term-number">4</span><t t-if="is_ar">المنتجات المستخدمة أو المركبة</t><t t-else="">Used or Installed Products</t></h3>
+        <p><t t-if="is_ar">يجوز رفض الإرجاع أو الاستبدال الاختياري إذا تم استخدام المنتج أو تشغيله أو تركيبه أو الانتفاع به بصورة تؤثر على حالته، وذلك ما لم يكن سبب الطلب عيبًا في المنتج أو عدم مطابقته للمواصفات أو وجود حق نظامي آخر واجب التطبيق.</t><t t-else="">A discretionary return or exchange may be declined where the Product has been used, operated, installed, or otherwise used in a manner that affects its condition, unless the request arises from a defect, non-conformity, or another mandatory statutory right.</t></p><p><t t-if="is_ar">ولا يعد مجرد فتح العبوة وحده سببًا لإسقاط حق نظامي متى كان فتحها ضروريًا للتحقق من المنتج وطبيعته، وذلك بحسب الحالة.</t><t t-else="">Opening the packaging alone does not automatically remove a statutory right where opening was reasonably necessary to inspect the Product, depending on the circumstances.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-5">
+        <h3><span class="edadcom-term-number">5</span><t t-if="is_ar">المنتجات المعيبة أو التالفة أو غير المطابقة</t><t t-else="">Defective, Damaged or Non-Conforming Products</t></h3>
+        <p><t t-if="is_ar">إذا ثبت أن المنتج يندرج ضمن إحدى الحالات التالية، فتتم معالجة الحالة وفق طبيعة العيب والحقوق النظامية المطبقة، وقد تشمل الإصلاح أو الاستبدال أو الإرجاع أو استرداد المبلغ المستحق.</t><t t-else="">Where a Product is verified to fall within one of the following cases, the matter will be handled according to the nature of the issue and applicable statutory rights, and may include repair, replacement, return, or refund of amounts due.</t></p><ul><li><t t-if="is_ar">المنتج معيب.</t><t t-else="">The Product is defective.</t></li><li><t t-if="is_ar">المنتج غير مطابق للمواصفات المتفق عليها.</t><t t-else="">The Product does not conform to the agreed specifications.</t></li><li><t t-if="is_ar">المنتج مختلف عن المنتج المطلوب.</t><t t-else="">The Product is different from the Product ordered.</t></li><li><t t-if="is_ar">المنتج ناقص نقصًا جوهريًا.</t><t t-else="">The Product is materially incomplete.</t></li><li><t t-if="is_ar">تعرض المنتج للتلف نتيجة خطأ في التجهيز أو الشحن تتحمل الشركة مسؤوليته.</t><t t-else="">The Product was damaged due to a fulfillment or shipping error for which the Company is responsible.</t></li><li><t t-if="is_ar">لا يتحمل العميل تكلفة الإرجاع الناتجة عن خطأ ثابت تتحمل الشركة مسؤوليته.</t><t t-else="">The Customer will not bear return costs arising from a verified error for which the Company is responsible.</t></li><li><t t-if="is_ar">يجوز للشركة طلب فحص المنتج أو تقرير فني عندما يكون ذلك ضروريًا لتحديد سبب العطل أو التلف.</t><t t-else="">The Company may require inspection or a technical report where reasonably necessary to determine the cause of a fault or damage.</t></li></ul>
+    </section>
+<section class="edadcom-terms-section" id="term-6">
+        <h3><span class="edadcom-term-number">6</span><t t-if="is_ar">الاستثناءات</t><t t-else="">Exceptions</t></h3>
+        <p><t t-if="is_ar">تطبق الاستثناءات المقررة نظامًا بحسب طبيعة المنتج والمعاملة. ومن ذلك - متى انطبق نظامًا - المنتجات التي تم تصنيعها أو تجهيزها خصيصًا بناءً على طلب العميل أو وفق مواصفات حددها العميل، ما لم تكن معيبة أو غير مطابقة للمواصفات المتفق عليها.</t><t t-else="">Statutory exceptions apply according to the nature of the Product and transaction. These may include, where legally applicable, Products manufactured or prepared specifically at the Customer's request or according to specifications determined by the Customer, unless the Product is defective or does not conform to the agreed specifications.</t></p><p><t t-if="is_ar">كما لا يشمل حق الإرجاع الاختياري المنتجات التي تعرضت للتلف نتيجة سوء الحيازة أو الاستخدام أو التركيب من جانب العميل. ولا يفسر أي استثناء على نحو ينتقص من الحقوق النظامية الإلزامية.</t><t t-else="">A discretionary return may also be declined where damage results from the Customer's misuse, improper possession, installation, or handling. No exception shall be interpreted in a manner that removes a mandatory statutory right.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-7">
+        <h3><span class="edadcom-term-number">7</span><t t-if="is_ar">فحص المنتجات المرتجعة</t><t t-else="">Inspection of Returned Products</t></h3>
+        <p><t t-if="is_ar">تخضع المنتجات المرتجعة أو المستبدلة للفحص قبل القبول النهائي، للتحقق من حالتها وسبب الطلب ووجود استخدام أو تركيب أو تلف أو نقص واكتمال الأجزاء والملحقات وسبب العطل عند وجود مطالبة فنية.</t><t t-else="">Returned or exchanged Products may be inspected before final approval to verify the Product condition, the reason for the request, any use or installation, damage or missing components, completeness of parts and accessories, and the cause of a technical fault where relevant.</t></p><p><t t-if="is_ar">ولا يعتبر استلام الشركة للمنتج المرتجع قبولًا نهائيًا لطلب الإرجاع قبل استكمال الفحص. وإذا أظهر الفحص أن التلف أو العيب نتج عن سوء استخدام أو تركيب أو تخزين أو إهمال من العميل، فيجوز رفض الطلب في الحدود المسموح بها نظامًا.</t><t t-else="">Receipt of a returned Product by the Company does not constitute final approval of the return before inspection has been completed. Where inspection establishes that damage or a fault resulted from misuse, incorrect installation, improper storage, or Customer negligence, the request may be declined to the extent permitted by law.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-8">
+        <h3><span class="edadcom-term-number">8</span><t t-if="is_ar">تكاليف الإرجاع</t><t t-else="">Return Costs</t></h3>
+        <p><t t-if="is_ar">إذا كان الإرجاع بسبب عيب أو خطأ ثابت تتحمل الشركة مسؤوليته، تتحمل الشركة تكاليف الإرجاع المرتبطة بذلك. أما إذا كان الإرجاع بناءً على رغبة العميل دون وجود عيب أو خطأ من الشركة، فقد يتحمل العميل التكاليف المباشرة لإعادة المنتج في الحدود التي تسمح بها الأنظمة.</t><t t-else="">Where a return results from a verified defect or error for which the Company is responsible, the Company will bear the related return cost. Where the Customer elects to return a Product without a defect or Company error, the Customer may bear the direct cost of returning the Product to the extent permitted by applicable law.</t></p><p><t t-if="is_ar">ولا يتم فرض رسوم إدارية غير معلنة أو غير مسموح بها نظامًا.</t><t t-else="">No undisclosed or unlawful administrative fee will be imposed.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-9">
+        <h3><span class="edadcom-term-number">9</span><t t-if="is_ar">استرداد المبالغ</t><t t-else="">Refunds</t></h3>
+        <p><t t-if="is_ar">بعد قبول الإرجاع، تتم معالجة المبالغ المستحقة خلال مدة تصل إلى 14 يوم عمل. ويتم رد المبلغ إلى وسيلة الدفع الأصلية متى كان ذلك ممكنًا، أو بالطريقة النظامية المناسبة بحسب وسيلة الدفع وطبيعة المعاملة.</t><t t-else="">Once a return is approved, amounts due will be processed within up to 14 business days. Where possible, the refund will be made to the original payment method or through another legally appropriate method according to the payment method and nature of the transaction.</t></p><p><t t-if="is_ar">قد تحتاج البنوك أو شركات البطاقات أو مزودو خدمات الدفع إلى مدة إضافية لإظهار المبلغ في حساب العميل بعد تنفيذ الشركة لعملية الاسترداد. ويتم إصدار المستندات المحاسبية أو الضريبية اللازمة للإرجاع وفق الأنظمة المعمول بها.</t><t t-else="">Banks, card issuers, and payment service providers may require additional time to reflect the amount after Edadcom has processed the refund. Required accounting and tax documents relating to a return will be issued in accordance with applicable requirements.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-10">
+        <h3><span class="edadcom-term-number">10</span><t t-if="is_ar">العروض والتخفيضات</t><t t-else="">Discounts and Promotions</t></h3>
+        <p><t t-if="is_ar">تخضع المنتجات المباعة ضمن العروض والتخفيضات لشروط العرض المعلنة، على ألا تؤدي تلك الشروط إلى إسقاط أي حق نظامي إلزامي للعميل. ولا يعد مجرد بيع المنتج بسعر مخفض سببًا عامًا لإلغاء الحقوق النظامية المتعلقة بالمنتج.</t><t t-else="">Products sold under discounts or promotions are subject to the disclosed terms of the relevant promotion, provided that those terms do not remove any mandatory statutory Customer rights. The fact that a Product was discounted does not by itself remove applicable statutory rights.</t></p>
+    </section></div>
+    </details>
+<details id="terms-group-2" class="edadcom-terms-group">
+        <summary><span class="edadcom-group-index">2</span><span><t t-if="is_ar">الضمان والصيانة</t><t t-else="">Warranty &amp; Service</t></span><i class="fa fa-chevron-down" aria-hidden="true"/></summary>
+        <div class="edadcom-group-body"><section class="edadcom-terms-section" id="term-11">
+        <h3><span class="edadcom-term-number">11</span><t t-if="is_ar">الضمان</t><t t-else="">Warranty</t></h3>
+        <p><t t-if="is_ar">تخضع المنتجات للضمانات النظامية ولشروط ضمان الشركة المصنعة أو الوكيل أو المورد بحسب نوع المنتج وطبيعته.</t><t t-else="">Products are subject to applicable statutory warranties and the warranty terms of the manufacturer, authorized agent, or supplier according to the type and nature of the Product.</t></p><p><t t-if="is_ar">وبالنسبة للأجهزة الكهربائية والإلكترونية التي تنطبق عليها المتطلبات النظامية ذات العلاقة، تكون مدة الضمان سنتين على الأقل، ما لم تكن هناك مدة أطول مقررة نظامًا أو مقدمة من المصنع أو الوكيل.</t><t t-else="">For electrical and electronic appliances subject to the applicable Saudi requirements, the warranty period shall be at least two years, unless a longer statutory, manufacturer, or authorized-agent warranty applies.</t></p><p><t t-if="is_ar">تختلف تفاصيل الضمان لبعض المنتجات بحسب العلامة التجارية وطبيعة المنتج والشركة المصنعة أو الوكيل ومدة الضمان المبينة في الفاتورة أو بطاقة المنتج أو مستندات الضمان. وتبقى الحقوق النظامية للعميل سارية في جميع الأحوال.</t><t t-else="">Warranty details may differ according to the brand, nature of the Product, manufacturer or authorized agent, and the warranty period shown on the invoice, Product information, or warranty documentation. Mandatory Customer rights remain unaffected.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-12">
+        <h3><span class="edadcom-term-number">12</span><t t-if="is_ar">حالات لا يغطيها الضمان</t><t t-else="">Warranty Exclusions</t></h3>
+        <p><t t-if="is_ar">في الحدود التي تسمح بها الأنظمة، لا يشمل الضمان الأعطال أو الأضرار الناتجة عن الأسباب التالية متى كانت هي سبب العطل:</t><t t-else="">To the extent permitted by law, warranty coverage may not extend to faults or damage caused by the following where they are the cause of the fault:</t></p><ul><li><t t-if="is_ar">سوء الاستخدام.</t><t t-else="">Misuse.</t></li><li><t t-if="is_ar">الإهمال أو سوء التخزين.</t><t t-else="">Negligence or improper storage.</t></li><li><t t-if="is_ar">الحوادث أو الصدمات الخارجية.</t><t t-else="">Accidents or external impact.</t></li><li><t t-if="is_ar">الاستخدام المخالف لتعليمات الشركة المصنعة.</t><t t-else="">Failure to follow manufacturer instructions.</t></li><li><t t-if="is_ar">التشغيل بمصدر كهربائي غير مناسب.</t><t t-else="">Incorrect electrical supply.</t></li><li><t t-if="is_ar">التركيب غير الصحيح.</t><t t-else="">Improper installation.</t></li><li><t t-if="is_ar">استخدام ملحقات أو قطع غير مناسبة.</t><t t-else="">Use of unsuitable parts or accessories.</t></li><li><t t-if="is_ar">العبث بالمنتج أو تعديله.</t><t t-else="">Tampering with or modifying the Product.</t></li><li><t t-if="is_ar">أعمال إصلاح أو صيانة غير معتمدة.</t><t t-else="">Unauthorized repairs or maintenance.</t></li><li><t t-if="is_ar">الاستهلاك الطبيعي للأجزاء الاستهلاكية بحسب طبيعتها، ما لم يوجد عيب مصنعي.</t><t t-else="">Normal consumption of consumable parts according to their nature, unless a manufacturing defect exists.</t></li><li><t t-if="is_ar">يتم تحديد سبب العطل عند الحاجة من خلال الفحص الفني.</t><t t-else="">A technical inspection may be used to establish the cause of a fault where necessary.</t></li></ul>
+    </section>
+<section class="edadcom-terms-section" id="term-13">
+        <h3><span class="edadcom-term-number">13</span><t t-if="is_ar">تقديم مطالبة الضمان</t><t t-else="">Warranty Claims</t></h3>
+        <p><t t-if="is_ar">للاستفادة من خدمات الضمان يجب تقديم إثبات الشراء والمنتج والمعلومات اللازمة لفحص الحالة. ويجوز إحالة المنتج إلى الشركة المصنعة أو الوكيل أو مركز الخدمة المعتمد متى تطلبت طبيعة الضمان ذلك.</t><t t-else="">Proof of purchase and the Product must be provided together with information reasonably required to inspect the claim. A Product may be referred to the manufacturer, authorized agent, or authorized service center where required by the nature of the warranty.</t></p><p><t t-if="is_ar">وتحتسب وتمدد مدد الضمان والصيانة في الحالات التي تقررها الأنظمة المعمول بها.</t><t t-else="">Warranty and maintenance periods will be calculated and extended where required by applicable law.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-14">
+        <h3><span class="edadcom-term-number">14</span><t t-if="is_ar">المنتجات المسلمة للصيانة أو الفحص</t><t t-else="">Products Submitted for Service or Inspection</t></h3>
+        <p><t t-if="is_ar">عند انتهاء أعمال الفحص أو الصيانة، يتم إشعار العميل باستخدام بيانات التواصل المسجلة لدى الشركة. ويلتزم العميل باستلام المنتج خلال مدة معقولة من تاريخ إشعاره.</t><t t-else="">Once inspection or maintenance is completed, the Customer will be notified using the contact information recorded with the Company. The Customer should collect the Product within a reasonable period following notification.</t></p><p><t t-if="is_ar">وفي حال عدم الاستلام رغم الإشعارات، يحق للشركة اتخاذ الإجراءات النظامية المسموح بها بشأن حفظ المنتج أو تخزينه أو التعامل معه، دون أن يعتبر عدم الاستلام بذاته تنازلًا عن ملكية المنتج إلا وفق ما تقضي به الأنظمة.</t><t t-else="">Where the Product remains uncollected despite notification, the Company may take lawful measures permitted in relation to storage, safekeeping, or further handling of the Product. Failure to collect a Product does not by itself constitute abandonment of ownership except as provided by applicable law.</t></p>
+    </section></div>
+    </details>
+<details id="terms-group-3" class="edadcom-terms-group">
+        <summary><span class="edadcom-group-index">3</span><span><t t-if="is_ar">بيانات العميل والطلبات الخاصة والفواتير</t><t t-else="">Customer Information, Special Orders &amp; Invoices</t></span><i class="fa fa-chevron-down" aria-hidden="true"/></summary>
+        <div class="edadcom-group-body"><section class="edadcom-terms-section" id="term-15">
+        <h3><span class="edadcom-term-number">15</span><t t-if="is_ar">صحة بيانات العميل</t><t t-else="">Accuracy of Customer Information</t></h3>
+        <p><t t-if="is_ar">يتحمل العميل مسؤولية صحة المعلومات التي يقدمها للشركة، بما في ذلك الاسم ورقم التواصل وعنوان التوصيل وبيانات الفوترة ومواصفات المنتجات المطلوبة عند الطلبات الخاصة.</t><t t-else="">The Customer is responsible for providing accurate information, including name, contact information, delivery address, billing information, and Product specifications supplied for special orders.</t></p><p><t t-if="is_ar">ولا تتحمل الشركة الآثار الناتجة مباشرة عن معلومات غير صحيحة قدمها العميل، في الحدود التي تسمح بها الأنظمة.</t><t t-else="">To the extent permitted by law, the Company is not responsible for consequences directly resulting from inaccurate information supplied by the Customer.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-16">
+        <h3><span class="edadcom-term-number">16</span><t t-if="is_ar">الطلبات والمواصفات الخاصة</t><t t-else="">Special Orders and Specifications</t></h3>
+        <p><t t-if="is_ar">يتحمل العميل مسؤولية التأكد من ملاءمة المنتج للغرض المطلوب عندما يكون الاختيار مبنيًا على مواصفات أو قياسات قدمها العميل. أما إذا قدمت الشركة توصية فنية صريحة ومحددة بشأن ملاءمة منتج لغرض معين، فتخضع المسؤولية لما تم الاتفاق عليه وللأنظمة المعمول بها.</t><t t-else="">The Customer is responsible for confirming that a Product is suitable for the intended purpose where the selection is based on specifications or measurements supplied by the Customer. Where the Company provides an express and specific technical recommendation regarding suitability for a particular purpose, responsibility shall be determined according to the agreed terms and applicable law.</t></p><p><t t-if="is_ar">وقد تخضع المنتجات المطلوبة أو المجهزة خصيصًا للعميل لشروط خاصة يتم توضيحها عند الطلب.</t><t t-else="">Products specially ordered or prepared for a Customer may be subject to additional terms disclosed at the time of ordering.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-17">
+        <h3><span class="edadcom-term-number">17</span><t t-if="is_ar">الفواتير</t><t t-else="">Invoices</t></h3>
+        <p><t t-if="is_ar">تصدر الفواتير والمستندات الضريبية وفق الأنظمة المعمول بها. ولا يتم حذف أو تعديل الفاتورة الإلكترونية الأصلية بعد إصدارها بصورة تخالف متطلبات الفوترة الإلكترونية، وعند الحاجة إلى إجراء تعديل نظامي يتم ذلك من خلال إشعار دائن أو إشعار مدين أو المستند النظامي المناسب.</t><t t-else="">Invoices and tax documents are issued in accordance with applicable requirements. An original electronic invoice will not be deleted or amended in a manner contrary to electronic-invoicing requirements. Where a lawful adjustment is required, it will be made through a credit note, debit note, or other appropriate statutory document.</t></p>
+    </section></div>
+    </details>
+<details id="terms-group-4" class="edadcom-terms-group">
+        <summary><span class="edadcom-group-index">4</span><span><t t-if="is_ar">المبيعات الإلكترونية والظروف الخارجة عن السيطرة</t><t t-else="">Electronic Sales &amp; Force Majeure</t></span><i class="fa fa-chevron-down" aria-hidden="true"/></summary>
+        <div class="edadcom-group-body"><section class="edadcom-terms-section" id="term-18">
+        <h3><span class="edadcom-term-number">18</span><t t-if="is_ar">المبيعات الإلكترونية</t><t t-else="">Electronic Sales</t></h3>
+        <p><t t-if="is_ar">تطبق على المبيعات التي تتم عبر www.edadcom.com أو تطبيقات عددكم الأحكام الإلزامية لنظام التجارة الإلكترونية والأنظمة ذات العلاقة.</t><t t-else="">Sales completed through www.edadcom.com or Edadcom applications are subject to the mandatory provisions of the Saudi E-Commerce Law and other applicable regulations.</t></p><p><t t-if="is_ar">ومن ذلك حق المستهلك - في الحالات التي ينطبق عليها النظام - في فسخ العقد خلال الأيام السبعة التالية لاستلام المنتج ما دام لم يستخدم المنتج أو ينتفع به، مع مراعاة الاستثناءات النظامية.</t><t t-else="">This includes, where the statutory conditions apply, the Customer right to rescind an electronic contract within the seven days following receipt of the Product, provided that the Product has not been used or otherwise benefited from, and subject to statutory exceptions.</t></p><p><t t-if="is_ar">وتطبق كذلك سياسة الشحن والتوصيل وسياسة الخصوصية المنشورتان على متجر عددكم الإلكتروني.</t><t t-else="">The Shipping and Delivery Policy and Privacy Policy published on the Edadcom online store also apply to electronic sales.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-19">
+        <h3><span class="edadcom-term-number">19</span><t t-if="is_ar">القوة القاهرة</t><t t-else="">Force Majeure</t></h3>
+        <p><t t-if="is_ar">لا تتحمل الشركة المسؤولية عن التأخير أو عدم التنفيذ الناتج مباشرة عن ظروف خارجة عن سيطرتها المعقولة متى شكلت قوة قاهرة أو مانعًا معتبرًا نظامًا، وذلك دون إخلال بالحقوق الإلزامية المقررة للعميل.</t><t t-else="">The Company shall not be responsible for delay or non-performance directly caused by circumstances outside its reasonable control where those circumstances constitute force majeure or another legally recognized impediment, without prejudice to mandatory Customer rights.</t></p>
+    </section></div>
+    </details>
+<details id="terms-group-5" class="edadcom-terms-group">
+        <summary><span class="edadcom-group-index">5</span><span><t t-if="is_ar">المسؤولية والنظام والتحديثات</t><t t-else="">Liability, Governing Law &amp; Updates</t></span><i class="fa fa-chevron-down" aria-hidden="true"/></summary>
+        <div class="edadcom-group-body"><section class="edadcom-terms-section" id="term-20">
+        <h3><span class="edadcom-term-number">20</span><t t-if="is_ar">حدود المسؤولية</t><t t-else="">Limitation of Liability</t></h3>
+        <p><t t-if="is_ar">في الحدود المسموح بها نظامًا، لا تتحمل الشركة الخسائر الناتجة عن سوء استخدام المنتج أو استخدامه لغير الغرض المصمم له أو تركيبه أو تشغيله خلافًا للتعليمات أو عن معلومات أو مواصفات غير صحيحة قدمها العميل أو عن تعديل أو إصلاح غير معتمد إذا كان ذلك سبب الضرر.</t><t t-else="">To the extent permitted by applicable law, the Company is not responsible for losses resulting from misuse of a Product, use for a purpose for which the Product was not designed, installation or operation contrary to instructions, incorrect information or specifications supplied by the Customer, or unauthorized modification or repair where any of those circumstances caused the damage.</t></p><p><t t-if="is_ar">ولا يستبعد هذا البند مسؤولية الشركة عن خطئها أو عيب المنتج أو أي مسؤولية لا يجوز استبعادها بموجب الأنظمة.</t><t t-else="">Nothing in this provision excludes liability arising from the Company's own fault, a Product defect, or any liability that may not lawfully be excluded.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-21">
+        <h3><span class="edadcom-term-number">21</span><t t-if="is_ar">النظام المطبق وتسوية النزاعات</t><t t-else="">Governing Law and Disputes</t></h3>
+        <p><t t-if="is_ar">تخضع هذه الشروط للأنظمة واللوائح المعمول بها في المملكة العربية السعودية. وتسعى الشركة إلى معالجة أي شكوى أو نزاع بصورة ودية من خلال قنوات خدمة العملاء.</t><t t-else="">These Terms are governed by the laws and regulations in force in the Kingdom of Saudi Arabia. The Company will seek to resolve complaints and disputes amicably through Customer Service.</t></p><p><t t-if="is_ar">وعند تعذر التسوية الودية، يكون الاختصاص للجهات القضائية أو المختصة وفق قواعد الاختصاص المقررة نظامًا في المملكة العربية السعودية.</t><t t-else="">Where an amicable resolution cannot be reached, jurisdiction shall lie with the courts or competent authorities in accordance with the applicable jurisdiction rules of the Kingdom of Saudi Arabia.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-22">
+        <h3><span class="edadcom-term-number">22</span><t t-if="is_ar">أولوية الأنظمة والشروط الخاصة</t><t t-else="">Mandatory Law and Specific Terms</t></h3>
+        <p><t t-if="is_ar">إذا تعارض أي حكم من هذه الشروط مع حكم نظامي إلزامي، فيطبق الحكم النظامي الإلزامي دون أن يؤثر ذلك على بقية أحكام هذه الشروط.</t><t t-else="">If any provision of these Terms conflicts with a mandatory statutory requirement, the mandatory requirement will apply without affecting the remaining provisions.</t></p><p><t t-if="is_ar">وقد تخضع بعض المعاملات لشروط مكتوبة خاصة أو عرض سعر أو اتفاق منفصل، وتطبق الشروط الخاصة على المعاملة المعنية في الحدود التي يسمح بها النظام.</t><t t-else="">Certain transactions may be subject to specific written terms, quotations, or separate agreements. Those specific terms shall apply to the relevant transaction to the extent permitted by law.</t></p>
+    </section>
+<section class="edadcom-terms-section" id="term-23">
+        <h3><span class="edadcom-term-number">23</span><t t-if="is_ar">تحديث الشروط</t><t t-else="">Updates</t></h3>
+        <p><t t-if="is_ar">يجوز لشركة عددكم تحديث هذه الشروط عند الحاجة لمواكبة التغييرات النظامية أو التشغيلية. ويطبق التحديث من تاريخ نشره، ولا يخل بالحقوق أو الالتزامات التي نشأت قبل سريانه إلا وفق ما تسمح به الأنظمة.</t><t t-else="">Edadcom may update these Terms where necessary to reflect regulatory or operational changes. Updates apply from their publication date and will not affect rights or obligations arising before that date except where permitted by law.</t></p>
+    </section></div>
+    </details>
+
+                                <div class="edadcom-terms-contact">
+                                    <div>
+                                        <h3><t t-if="is_ar">التواصل</t><t t-else="">Contact</t></h3>
+                                        <p><t t-if="is_ar">للاستفسارات المتعلقة بالإرجاع أو الاستبدال أو الضمان، تواصل مع فريق الدعم.</t><t t-else="">For enquiries relating to returns, exchanges, or warranty, contact our support team.</t></p>
+                                    </div>
+                                    <div class="edadcom-terms-contact-actions">
+                                        <a class="edadcom-terms-btn primary" href="mailto:support@edadcom.com"><i class="fa fa-envelope-o"/> support@edadcom.com</a>
+                                        <a class="edadcom-terms-btn secondary edadcom-terms-ltr" href="tel:920011599"><i class="fa fa-phone"/> 9200 11599</a>
+                                    </div>
+                                </div>
+                            </main>
+
+                            <aside class="edadcom-terms-aside">
+                                <h3><t t-if="is_ar">التنقل السريع</t><t t-else="">Quick Navigation</t></h3>
+                                <p><t t-if="is_ar">انتقل مباشرة إلى المجموعة التي تبحث عنها.</t><t t-else="">Jump directly to the section group you need.</t></p>
+                                <nav class="edadcom-terms-nav" aria-label="Terms navigation">
+                                    <a href="#terms-group-1"><span>1</span><t t-if="is_ar">الشراء والإرجاع والاستبدال</t><t t-else="">Purchases, Returns &amp; Exchanges</t></a>
+                                    <a href="#terms-group-2"><span>2</span><t t-if="is_ar">الضمان والصيانة</t><t t-else="">Warranty &amp; Service</t></a>
+                                    <a href="#terms-group-3"><span>3</span><t t-if="is_ar">بيانات العميل والفواتير</t><t t-else="">Customer Information &amp; Invoices</t></a>
+                                    <a href="#terms-group-4"><span>4</span><t t-if="is_ar">المبيعات الإلكترونية</t><t t-else="">Electronic Sales</t></a>
+                                    <a href="#terms-group-5"><span>5</span><t t-if="is_ar">المسؤولية والنظام</t><t t-else="">Liability &amp; Governing Law</t></a>
+                                </nav>
+                                <div class="edadcom-terms-aside-contact">
+                                    <strong><t t-if="is_ar">شركة عددكم التجارية</t><t t-else="">Edadcom Trading Company</t></strong>
+                                    <a href="https://www.edadcom.com">www.edadcom.com</a><br/>
+                                    <a href="mailto:support@edadcom.com">support@edadcom.com</a><br/>
+                                    <span class="edadcom-terms-ltr">9200 11599</span>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+</t>

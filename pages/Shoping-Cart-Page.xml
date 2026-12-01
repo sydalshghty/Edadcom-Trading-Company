@@ -1,0 +1,722 @@
+<t name="Shopping Cart" t-name="website_sale.cart">
+    <t t-call="website_sale.checkout_layout">
+
+        <!-- ============================================================
+             SETUP: LANGUAGE & LAYOUT VARIABLES
+             ============================================================ -->
+        <t t-set="edadcom_lang_code" t-value="(request.env.context.get('lang') or request.env.lang or 'en_US').lower()"/>
+        <t t-set="is_arabic" t-value="edadcom_lang_code.startswith('ar')"/>
+        <t t-set="show_shorter_cart_summary" t-value="True"/>
+        <t t-set="show_footer" t-value="True"/>
+
+        <t t-set="oe_structure">
+            <div class="oe_structure" id="oe_structure_website_sale_cart_2"/>
+        </t>
+
+        <!-- ============================================================
+             PAGE CONTENT
+             ============================================================ -->
+        <div class="col edadcom-cart-page" t-att-dir="'rtl' if is_arabic else 'ltr'">
+
+            <!-- Heading -->
+            <h1 class="edadcom-cart-heading">
+                <t t-if="is_arabic">ملخص الطلب</t>
+                <t t-else="">Order Overview</t>
+            </h1>
+
+            <!-- Previous Cart Alert -->
+            <div t-if="abandoned_proceed or access_token" class="alert alert-info mb-3" role="alert">
+
+                <t t-if="abandoned_proceed">
+                    <p>
+                        <t t-if="is_arabic">تم إكمال سلة التسوق السابقة بالفعل.</t>
+                        <t t-else="">Your previous shopping cart has already been completed.</t>
+                    </p>
+                    <p t-if="website_sale_order">
+                        <t t-if="is_arabic">يرجى متابعة سلة التسوق الحالية.</t>
+                        <t t-else="">Please proceed with your current cart.</t>
+                    </p>
+                </t>
+
+                <t t-if="access_token">
+                    <p>
+                        <t t-if="is_arabic">هذه سلة التسوق الحالية.</t>
+                        <t t-else="">هذه هي عربة تسوقك الحالية.</t>
+                    </p>
+
+                    <p>
+                        <strong>
+                            <a t-attf-href="/shop/cart/?access_token=#{access_token}&amp;revive=squash">
+                                <t t-if="is_arabic">اضغط هنا</t>
+                                <t t-else="">انقر هنا</t>
+                            </a>
+                        </strong>
+                        <t t-if="is_arabic">
+                            لاستعادة سلة التسوق السابقة. سيتم استبدال السلة الحالية بالسابقة.
+                        </t>
+                        <t t-else="">
+                            to restore your previous cart. The current cart will be replaced.
+                        </t>
+                    </p>
+
+                    <p>
+                        <strong>
+                            <a t-attf-href="/shop/cart/?access_token=#{access_token}&amp;revive=merge">
+                                <t t-if="is_arabic">اضغط هنا</t>
+                                <t t-else="">انقر هنا</t>
+                            </a>
+                        </strong>
+                        <t t-if="is_arabic">
+                            لدمج سلة التسوق السابقة مع الحالية.
+                        </t>
+                        <t t-else="">
+                            to merge your previous cart with the current one.
+                        </t>
+                    </p>
+                </t>
+            </div>
+
+            <!-- Cart Lines -->
+            <t t-call="website_sale.cart_lines"/>
+
+            <div class="clearfix"/>
+            <div class="oe_structure" id="oe_structure_website_sale_cart_1"/>
+            
+        
+        </div>
+        
+        <style>
+            /* ============================================================
+               EDADCOM CART — DESIGN TOKENS
+               ============================================================ */
+            :root {
+                --edc-primary:        #F26122;
+                --edc-primary-dark:   #D9510F;
+                --edc-primary-light:  #FFF3ED;
+                --edc-primary-border: #FFD0BB;
+                
+                --edc-text:           #17191C;
+                --edc-text-muted:     #57595B;
+                --edc-text-light:     #667085;
+                --edc-text-subtle:    #747B84;
+                
+                --edc-bg:             #FFFFFF;
+                --edc-bg-alt:         #F2F2F3;
+                --edc-bg-soft:        #F6F7F8;
+                
+                --edc-border:         #E1E3E6;
+                --edc-border-input:   #D9DDE3;
+                
+                --edc-radius-sm:      4px;
+                --edc-radius-md:      8px;
+                --edc-radius-lg:      12px;
+                --edc-radius-pill:    999px;
+                
+                --edc-shadow-card:    0 2px 10px rgba(0, 0, 0, 0.08);
+                --edc-transition:     .15s ease;
+            }
+            
+            /* ============================================================
+               PAGE BACKGROUND
+               ============================================================ */
+            #wrap:has(.o_website_sale_checkout) {
+                background-color: var(--edc-bg-alt) !important;
+            }
+            
+            /* ============================================================
+               WIZARD (CHECKOUT STEPS)
+               ============================================================ */
+            .o_website_sale_checkout .o_wizard .o_wizard_steplabel {
+                padding: 0 !important;
+                font-size: 16px;
+                font-weight: 600;
+            }
+            
+            .o_website_sale_checkout .o_wizard .o_wizard_step_active .o_wizard_steplabel {
+                color: var(--edc-text-muted) !important;
+                background: none !important;
+            }
+            
+            .o_website_sale_checkout .o_wizard .fa-angle-right,
+            .o_website_sale_checkout .o_wizard .fa-angle-left {
+                color: #8A8C8F !important;
+            }
+            
+            /* ============================================================
+               CART PAGE
+               ============================================================ */
+            .edadcom-cart-page {
+                width: 100%;
+                min-width: 0;
+                text-align: start;
+            }
+            
+            .edadcom-cart-heading {
+                margin: 0 0 16px;
+                color: var(--edc-text);
+                font-size: clamp(1.35rem, 2vw, 1.75rem);
+                font-weight: 700;
+                line-height: 1.3;
+            }
+            
+            .edadcom-cart-products {
+                display: grid;
+                gap: 12px;
+            }
+            
+            /* ============================================================
+               CART LINE (PRODUCT CARD)
+               ============================================================ */
+            .edadcom-cart-page .edadcom-cart-line {
+                display: grid;
+                grid-template-columns: 88px minmax(0, 1fr) 128px;
+                gap: 14px;
+                align-items: start;
+                width: 100%;
+                min-width: 0;
+                padding: 16px 14px;
+                border: none !important;
+                border-radius: var(--edc-radius-lg) !important;
+                background: var(--edc-bg);
+                box-shadow: var(--edc-shadow-card) !important;
+            }
+            
+            /* Product Image */
+            .edadcom-line-image {
+                width: 88px;
+                min-width: 0;
+            }
+            
+            .edadcom-line-image img {
+                display: block;
+                width: 88px;
+                height: 88px;
+                max-width: 100%;
+                object-fit: contain;
+                object-position: center;
+                border-radius: var(--edc-radius-md);
+            }
+            
+            .o_website_sale_checkout #cart_products .td-img img,
+            .o_website_sale_checkout #cart_products .o_image_64_max {
+                width: fit-content !important;
+                height: fit-content !important;
+                padding: 0 !important;
+                border: none;
+                background: none;
+            }
+            
+            /* Product Details */
+            .edadcom-line-details {
+                width: 100%;
+                min-width: 0;
+            }
+            
+            .edadcom-line-title {
+                margin: 0 0 3px;
+                color: var(--edc-text);
+                font-size: 0.98rem;
+                font-weight: 700;
+                line-height: 1.42;
+                overflow-wrap: anywhere;
+            }
+            
+            /* Hide duplicate subtotals */
+            .edadcom-line-details &gt; [class*="subtotal"]:not(.edadcom-line-subtotal),
+            .edadcom-line-details &gt; .text-muted:not(.edadcom-line-options) {
+                display: none !important;
+            }
+            
+            /* Subtotal */
+            .edadcom-line-subtotal {
+                display: flex;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 3px;
+                margin-top: 2px;
+                color: var(--edc-text-muted);
+                font-size: 0.78rem;
+                line-height: 1.35;
+            }
+            
+            .edadcom-line-subtotal-label { color: var(--edc-text-light); }
+            
+            .edadcom-line-subtotal-value {
+                color: #344054;
+                font-weight: 600;
+                direction: ltr;
+                unicode-bidi: isolate;
+                white-space: nowrap;
+            }
+            
+            /* Options */
+            .edadcom-line-options {
+                margin-block-start: 4px;
+                color: #6B7078;
+                font-size: 0.8rem;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+            }
+            
+            /* Delivery Info */
+            .edadcom-line-delivery {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 3px 7px;
+                margin-block: 6px;
+                font-size: 0.78rem;
+                line-height: 1.35;
+            }
+            
+            .col-free {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: #F26426;
+            }
+            
+            .col-free img {
+                width: 19px;
+                height: 19px;
+                flex: 0 0 19px;
+                object-fit: contain;
+            }
+            
+            .edadcom-delivery-condition { color: var(--edc-text-light); }
+            
+            /* ETA Card */
+            .edadcom-cart-page .edc-card-eta {
+                font-size: 14px !important;
+                font-weight: 400 !important;
+                color: var(--edc-text-muted) !important;
+            }
+            
+            .edadcom-cart-page .edc-card-eta::before {
+                display: none !important;
+            }
+            
+            /* ============================================================
+               QUANTITY SELECTOR
+               ============================================================ */
+            .edadcom-cart-page .edadcom-line-quantity {
+                display: inline-flex;
+                flex-wrap: nowrap;
+                width: fit-content !important;
+                height: 24px !important;
+                border: 1px solid var(--edc-border-input);
+                border-radius: var(--edc-radius-sm) !important;
+                overflow: hidden;
+                background: var(--edc-bg);
+            }
+            
+            .edadcom-cart-page .edadcom-line-quantity .btn {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 16px !important;
+                min-height: 16px !important;
+                padding: 5px;
+                border: 0;
+                background: var(--edc-bg-alt) !important;
+                color: var(--edc-primary) !important;
+                border-radius: var(--edc-radius-sm) !important;
+                text-decoration: none;
+            }
+            
+            .edadcom-cart-page .edadcom-line-quantity input:not([type="hidden"]) {
+                min-width: 0;
+                height: 100%;
+                padding: 3px;
+                border: 0;
+                background: var(--edc-bg);
+                color: #344054;
+                font-size: 0.9rem;
+                font-weight: 500;
+                text-align: center;
+            }
+            
+            /* ============================================================
+               ACTIONS (PRICE + REMOVE)
+               ============================================================ */
+            .edadcom-line-actions {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: space-between !important;
+                gap: 8px;
+                width: 128px;
+                min-width: 0;
+                height: 100% !important;
+                padding-top: 1px;
+                text-align: start;
+            }
+            
+            .edadcom-line-price {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                min-width: 0;
+                text-align: start;
+            }
+            
+            .edadcom-cart-page .edadcom-current-price {
+                display: block;
+                color: var(--edc-primary) !important;
+                font-size: 16px !important;
+                font-weight: 700;
+                line-height: 1.25;
+                direction: ltr;
+                unicode-bidi: isolate;
+                white-space: nowrap;
+            }
+            
+            .edadcom-price-row {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 3px;
+            }
+            
+            .edadcom-old-price {
+                display: block;
+                margin: 0;
+                color: var(--edc-text-subtle);
+                font-size: 13px;
+                font-weight: 400;
+                line-height: 1.25;
+                direction: ltr;
+                unicode-bidi: isolate;
+                white-space: nowrap;
+                text-decoration-thickness: 1px;
+                text-decoration-color: #98A2B3;
+            }
+            
+            .edadcom-discount-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                width: fit-content;
+                min-height: 23px;
+                padding: 3px 8px;
+                border: 1px solid var(--edc-primary-border);
+                border-radius: var(--edc-radius-pill);
+                background: var(--edc-primary-light);
+                color: var(--edc-primary-dark);
+                font-size: 11.5px;
+                font-weight: 700;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+            
+            .cart_product_base_unit_price {
+                margin-top: 3px;
+                color: var(--edc-text-light);
+                font-size: 0.72rem;
+                text-align: start;
+            }
+            
+            /* Remove Button */
+            .edadcom-line-remove {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 32px;
+                width: 32px;
+                height: 32px;
+                margin: 0;
+                border: 1px solid transparent;
+                border-radius: 7px;
+                color: var(--edc-text-light);
+                text-decoration: none;
+                transition: all var(--edc-transition);
+            }
+            
+            .edadcom-line-remove img {
+                width: 32px !important;
+                height: 32px !important;
+                opacity: .75;
+            }
+            
+            .edadcom-line-remove:hover {
+                background: none !important;
+                border: none !important;
+                transform: translateY(-1px);
+            }
+            
+            .edadcom-line-remove:hover img { opacity: 1; }
+            
+            .edadcom-line-remove:focus-visible {
+                outline: 2px solid var(--edc-primary);
+                outline-offset: 2px;
+            }
+            
+            /* ============================================================
+               CART SUMMARY
+               ============================================================ */
+            .edadcom-summary-title {
+                font-size: 24px !important;
+                color: #000000;
+                font-weight: 600;
+                margin-bottom: 20px !important;
+            }
+            
+            .o_website_sale_checkout #cart_total td,
+            .o_website_sale_checkout #cart_total th {
+                font-size: 16px;
+                font-weight: 400;
+                color: var(--edc-text-muted);
+            }
+            
+            .o_total_card .card-body #cart_total table #order_total {
+                margin-bottom: 20px !important;
+            }
+            
+            .o_total_card .card-body .input-group {
+                margin-top: 16px !important;
+                margin-bottom: 16px !important;
+            }
+            
+            .o_total_card .card-body .input-group input {
+                border-top-left-radius: var(--edc-radius-md);
+                border-bottom-left-radius: var(--edc-radius-md);
+            }
+            
+            .o_website_sale_checkout #o_wsale_total_accordion .o_total_card,
+            .o_website_sale_checkout #o_cart_summary .o_total_card {
+                top: 0 !important;
+            }
+            
+            .o_website_sale_checkout .o_total_card i {
+                display: none !important;
+            }
+            
+            /* CTA Buttons */
+            .o_website_sale_checkout [name="website_sale_main_button"] {
+                border-radius: var(--edc-radius-md) !important;
+            }
+            
+            .o_website_sale_checkout .o_cta_navigation_container .btn-primary,
+            .o_website_sale_checkout .o_cta_navigation_container a[name="website_sale_main_button"],
+            .o_website_sale_checkout #o_cart_summary .btn-primary,
+            .o_website_sale_checkout #o_cart_summary a[name="website_sale_main_button"]:hover {
+                background: var(--edc-primary) !important;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            /* Coupon */
+            .heading-coupon {
+                font-size: 16px;
+                font-weight: 500;
+                color: var(--edc-text-muted);
+                text-align: start;
+                margin-top: 8px;
+            }
+            
+            .coupon_form form .input-group .a-submit {
+                border-top-left-radius: 0 !important;
+                border-bottom-left-radius: 0 !important;
+                border-top-right-radius: var(--edc-radius-md) !important;
+                border-bottom-right-radius: var(--edc-radius-md) !important;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            /* Spacing */
+            .o_website_sale_checkout .pt-4 { padding-top: 8px !important; }
+            .o_website_sale_checkout .mb-5 { margin-bottom: 8px !important; }
+            
+            /* Hide Tamara badge */
+            .o_edadcom_tamara_cart_badge { display: none; }
+            
+            /* ============================================================
+               RTL SUPPORT
+               ============================================================ */
+            .edadcom-cart-page[dir="rtl"] .edadcom-line-actions,
+            .edadcom-cart-page[dir="rtl"] .edadcom-line-price,
+            .edadcom-cart-page[dir="rtl"] .edadcom-price-row {
+                align-items: flex-start;
+                text-align: right;
+            }
+            
+            .edadcom-cart-page[dir="ltr"] .edadcom-line-actions,
+            .edadcom-cart-page[dir="ltr"] .edadcom-line-price,
+            .edadcom-cart-page[dir="ltr"] .edadcom-price-row {
+                align-items: flex-start;
+                text-align: left;
+            }
+            
+            html[lang="ar-001"] .coupon_form form .input-group .a-submit {
+                border-top-right-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: var(--edc-radius-md) !important;
+                border-bottom-left-radius: var(--edc-radius-md) !important;
+            }
+            
+            html[lang="ar-001"] .o_website_sale_checkout .css_quantity {
+                flex-direction: row-reverse !important;
+            }
+            
+            /* ============================================================
+               RESPONSIVE — TABLET
+               ============================================================ */
+            @media (max-width: 992px) {
+                .o_total_card .card-body { padding: 16px !important; }
+                .o_website_sale_checkout #cart_total { border-top: none !important; }
+                
+                .o_website_sale_checkout #o_wsale_total_accordion .o_total_card,
+                .o_website_sale_checkout #o_cart_summary .o_total_card {
+                    margin-top: 20px !important;
+                }
+            }
+            
+            @media (max-width: 767.98px) {
+                .edadcom-cart-page .edadcom-cart-line {
+                    grid-template-columns: 76px minmax(0, 1fr) 116px;
+                    gap: 11px;
+                    padding: 12px;
+                }
+                
+                .edadcom-line-image,
+                .edadcom-line-image img {
+                    width: 76px;
+                }
+                
+                .edadcom-line-image img { height: 76px; }
+                .edadcom-line-actions { width: 116px; }
+            }
+            
+            /* ============================================================
+               RESPONSIVE — MOBILE
+               ============================================================ */
+            @media (max-width: 575.98px) {
+                .edadcom-cart-page {
+                    width: 100%;
+                    max-width: 100%;
+                    overflow-x: hidden;
+                }
+                
+                .edadcom-cart-heading {
+                    margin-bottom: 13px;
+                    font-size: 1.3rem;
+                }
+                
+                .edadcom-cart-products { gap: 10px; }
+                
+                .edadcom-cart-page .edadcom-cart-line {
+                    grid-template-columns: 64px minmax(0, 1fr);
+                    gap: 10px;
+                    padding: 11px;
+                    overflow: hidden;
+                }
+                
+                .edadcom-line-image,
+                .edadcom-line-image img { width: 64px; }
+                .edadcom-line-image img { height: 64px; }
+                
+                .edadcom-line-title {
+                    font-size: 0.91rem;
+                    line-height: 1.38;
+                }
+                
+                .edadcom-line-subtotal,
+                .edadcom-line-delivery { font-size: 0.74rem; }
+                
+                .edadcom-line-delivery {
+                    gap: 3px 5px;
+                    margin-block: 5px;
+                }
+                
+                .edadcom-line-actions {
+                    grid-column: 2;
+                    width: 100%;
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 8px;
+                    padding-top: 2px;
+                }
+                
+                .edadcom-line-price {
+                    width: auto;
+                    align-items: flex-start;
+                    text-align: start;
+                }
+                
+                .edadcom-current-price { font-size: 0.95rem; }
+                .edadcom-old-price { font-size: 12px; }
+                
+                .edadcom-discount-badge {
+                    min-height: 21px;
+                    padding: 2px 7px;
+                    font-size: 10.5px;
+                }
+                
+                    .edadcom-line-remove {
+                        flex: 0 0 34px;
+                        width: 34px;
+                        height: 34px;
+                    }
+                }
+                
+            .o_edadcom_tamara_cart, .o_edadcom_tamara_payment{
+              display: none;
+            }
+                
+        </style>
+        
+        
+        <script>
+                 /**
+             * Edadcom Cart - ETA Position Fix
+             * Moves the delivery ETA element next to the product link
+             */
+            (function () {
+                'use strict';
+            
+                const SELECTORS = {
+                    cartLine:    '.edadcom-cart-line',
+                    eta:         '.edc-card-eta.is-filled',
+                    productLink: '.edadcom-line-details a',
+                };
+            
+                function moveEtaElements() {
+                    document.querySelectorAll(SELECTORS.cartLine).forEach((line) =&gt; {
+                        const eta = line.querySelector(SELECTORS.eta);
+                        const productLink = line.querySelector(SELECTORS.productLink);
+            
+                        if (!eta || !productLink) return;
+                        if (productLink.nextElementSibling === eta) return;
+            
+                        productLink.after(eta);
+                    });
+                }
+            
+                function init() {
+                    moveEtaElements();
+            
+                    const observer = new MutationObserver(moveEtaElements);
+                    observer.observe(document.body, {
+                        childList: true,
+                        subtree: true,
+                        attributes: true,
+                        attributeFilter: ['class'],
+                    });
+                }
+            
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', init, { once: true });
+                } else {
+                    init();
+                }
+            })();
+
+        </script>
+
+    </t>
+</t>

@@ -1,0 +1,307 @@
+<t name="Edadcom: Shop Layout" t-name="edadcom_shop_page.shop_layout">
+        <t t-call="website.layout">
+            <t t-set="lang_code" t-value="request.context.get('lang') or request.env.lang or ''"/>
+            <t t-set="is_arabic" t-value="lang_code.startswith('ar')"/>
+            <t t-set="additional_title" t-value="'المنتجات' if is_arabic else 'Products'"/>
+
+            <t t-if="_config_shop_filters.get('filter_style') == '1'">
+                <t t-set="_filter_collapsible_plus_style" t-value="True"/>
+            </t>
+            <t t-elif="_config_shop_filters.get('filter_style') == '2'">
+                <t t-set="_filter_collapsible_plus_style" t-value="True"/>
+                <t t-set="_filter_attribute_title_classes" t-valuef="tp-underline-title"/>
+            </t>
+            <t t-elif="_config_shop_filters.get('filter_style') == '3'">
+                <t t-set="_filter_attribute_classes" t-valuef="border tp-rounded-border-radius bg-white my-2"/>
+                <t t-set="_filter_attribute_title_classes" t-valuef="px-3"/>
+                <t t-set="_filter_attribute_collapse_area_classes" t-valuef="border-top p-3"/>
+            </t>
+            <t t-elif="_config_shop_filters.get('filter_style') == '4'">
+                <t t-set="_bordered_classes" t-valuef="bordered"/>
+                <t t-set="_filter_attribute_classes" t-valuef="border-bottom"/>
+                <t t-set="_filter_attribute_collapse_area_classes" t-valuef="mb-3"/>
+            </t>
+            <t t-elif="_config_shop_filters.get('filter_style') == '5'">
+                <t t-set="_filter_container_classes" t-valuef="border mt-3"/>
+                <t t-set="_filter_attribute_classes" t-valuef="border-bottom bg-white"/>
+                <t t-set="_filter_attribute_title_classes" t-valuef="px-3"/>
+                <t t-set="_filter_attribute_collapse_area_classes" t-valuef="px-3 pb-2"/>
+                <t t-set="_filter_collapsible_plus_style" t-value="True"/>
+            </t>
+            <t t-set="_filter_category_activated" t-value="is_view_active('website_sale.products_categories')"/>
+            <t t-set="_filter_attributes_activated" t-value="is_view_active('website_sale.products_attributes')"/>
+            <t t-set="_filters_activated" t-value="_filter_category_activated or _filter_attributes_activated"/>
+
+            <t t-set="website_sale_sortable" t-value="website._get_product_sort_mapping()"/>
+            <t t-set="isSortingBy" t-value="[sort for sort in website_sale_sortable if sort[0]==request.params.get('order', '')]"/>
+            <!-- Sort names in Arabic, by sort key (the page used to translate them with a script after loading). -->
+            <t t-set="sort_ar" t-value="{                 'website_sequence asc': 'مميز',                 'create_date desc': 'الأحدث',                 'name asc': 'الاسم (أ-ي)',                 'name desc': 'الاسم (ي-أ)',                 'list_price asc': 'السعر: من الأقل إلى الأعلى',                 'list_price desc': 'السعر: من الأعلى إلى الأقل',             }"/>
+            <!-- Clear the filters: same category and the visitor's language (the link used to point to the
+                 production site without the language). -->
+            <t t-set="clear_filters_url" t-value="'/shop/category/%s' % category.id if category else '/shop'"/>
+            <!-- The toolbar's "Clear filters" shows only while a filter is chosen (the filters column keeps its own). -->
+            <t t-set="edc_args" t-value="request.httprequest.args"/>
+            <t t-set="edc_filters_active" t-value="bool(edc_args.get('attrib') or edc_args.get('min_price') or edc_args.get('max_price') or edc_args.get('hide_out_of_stock') or edc_args.get('rating') or edc_args.get('tags') or edc_args.get('search'))"/>
+
+            <div id="wrap" class="js_sale tp-shop-page" t-att-dir="'rtl' if is_arabic else 'ltr'">
+                <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_website_sale_products_1"/>
+                <div class="container oe_website_sale tp-shop-layout pt-2" t-att-data-ppg="ppg" t-att-data-ppr="ppr" t-att-data-default-sort="website.shop_default_sort">
+                    <div class="o_wsale_products_grid_table_wrapper"/> <!-- Class is used in JS for filters, Put it here to make it works. -->
+                    <t t-if="_config_category_pills.get('active')" t-call="theme_prime.shop_category_pills"/>
+                    <div t-attf-class="py-2 tp-shop-topbar edadcom-shop-topbar #{_bordered_classes}">
+                        <div class="d-lg-none">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <h5 class="mb-0">
+                                    <t t-if="is_arabic">المنتجات</t>
+                                    <t t-else="">Products</t>
+                                </h5>
+                            </div>
+                            <div t-if="(_filters_activated and _config_shop_filters.get('show_in_sidebar')) or is_view_active('website_sale.sort')" class="edadcom-mobile-actions">
+                                <a href="#" t-if="_filters_activated and _config_shop_filters.get('show_in_sidebar')" class="tp-open-filter-sidebar edadcom-mobile-control">
+                                    <i class="fa fa-filter" aria-hidden="true"/>
+                                    <t t-if="is_arabic">الفلاتر</t>
+                                    <t t-else="">Filters</t>
+                                </a>
+                                <button t-if="is_view_active('website_sale.sort')" type="button" class="edadcom-mobile-control" data-bs-toggle="offcanvas" data-bs-target="#tp-shop-sort-sidebar" t-att-aria-label="'فتح خيارات الترتيب' if is_arabic else 'Open sort options'">
+                                    <i class="fa fa-sort-amount-asc" aria-hidden="true"/>
+                                    <t t-if="is_arabic">الترتيب</t>
+                                    <t t-else="">Sort</t>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="d-none d-lg-flex row justify-content-between align-items-center">
+                            <div class="col-auto">
+                                <div class="d-flex align-items-lg-center">
+                                    <a href="#" t-if="_filters_activated and _config_shop_filters.get('show_in_sidebar')" class="tp-open-filter-sidebar edadcom-filter-trigger me-2">
+                                        <i class="fa fa-filter" aria-hidden="true"/>
+                                        <span><t t-if="is_arabic">الفلاتر</t><t t-else="">Filters</t></span>
+                                    </a>
+                                    <ol t-if="category" t-attf-class="breadcrumb m-0 p-0 bg-transparent">
+                                        <li class="breadcrumb-item">
+                                            <a href="#" t-att-data-link-href="url_for(keep('/shop', category=0))">
+                                                <t t-if="is_arabic">المنتجات</t>
+                                                <t t-else="">Products</t>
+                                            </a>
+                                        </li>
+                                        <t t-foreach="category.parents_and_self" t-as="cat">
+                                            <li t-if="cat == category" class="breadcrumb-item">
+                                                <span class="d-inline-block" t-field="cat.name"/>
+                                            </li>
+                                            <li t-else="" class="breadcrumb-item">
+                                                <a href="#" t-att-data-link-href="url_for(keep('/shop/category/%s' % slug(cat), category=0))" t-field="cat.name"/>
+                                            </li>
+                                        </t>
+                                    </ol>
+                                    <div t-else="" class="d-flex align-items-center">
+                                        <h6 class="mb-0">
+                                            <t t-if="is_arabic">كل المنتجات</t>
+                                            <t t-else="">All Products</t>
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="d-flex flex-wrap justify-content-end">
+                                    <t t-set="website_sale_pricelists" t-value="website.get_pricelist_available(show_visible=True)"/>
+                                    <div t-attf-class="o_pricelist_dropdown dropdown#{'' if website_sale_pricelists and len(website_sale_pricelists)&gt;1 else ' d-none'}">
+                                        <t t-set="curr_pl" t-value="website.pricelist_id"/>
+                                        <span class="h6 me-1">
+                                            <t t-if="is_arabic">قائمة الأسعار:</t>
+                                            <t t-else="">Pricelist:</t>
+                                        </span>
+                                        <a role="button" href="#" class="dropdown-toggle btn btn-link px-0 text-body shadow-none" data-bs-toggle="dropdown">
+                                            <t t-esc="curr_pl and curr_pl.name or ' - '"/>
+                                        </a>
+                                        <div class="dropdown-menu" role="menu">
+                                            <t t-foreach="website_sale_pricelists" t-as="pl">
+                                                <a role="menuitem" t-att-href="'/shop/change_pricelist/%s' % pl.id" class="dropdown-item">
+                                                    <span class="switcher_pricelist" t-att-data-pl_id="pl.id" t-esc="pl.name"/>
+                                                </a>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <a t-if="edc_filters_active" t-att-href="clear_filters_url" class="mt-1 clear-filters">
+                                        <t t-if="is_arabic">مسح الفلاتر</t>
+                                        <t t-else="">Clear Filters</t>
+                                    </a>
+
+                                    <t t-if="is_view_active('website_sale.sort')">
+                                        <div class="o_sortby_dropdown dropdown dropdown_sorty_by ms-3">
+                                            <span class="d-none d-lg-inline h6 me-1">
+                                                <t t-if="is_arabic">الترتيب حسب:</t>
+                                                <t t-else="">Sort By:</t>
+                                            </span>
+                                            <a role="button" href="#" class="dropdown-toggle btn btn-link px-0 text-body shadow-none" data-bs-toggle="dropdown">
+                                                <span class="d-none d-lg-inline">
+                                                    <t t-if="isSortingBy" t-out="(is_arabic and sort_ar.get(isSortingBy[0][0])) or isSortingBy[0][1]"/>
+                                                    <t t-elif="is_arabic and sort_ar.get(website.shop_default_sort)" t-out="sort_ar.get(website.shop_default_sort)"/>
+                                                    <span t-else="" t-field="website.shop_default_sort"/>
+                                                </span>
+                                                <i class="fa fa-sort-amount-asc d-lg-none"/>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-end" role="menu">
+                                                <t t-foreach="website_sale_sortable" t-as="sortby">
+                                                    <a role="menuitem" rel="noindex,nofollow" t-att-href="keep('/shop', order=sortby[0])" class="dropdown-item">
+                                                        <span t-out="(is_arabic and sort_ar.get(sortby[0])) or sortby[1]"/>
+                                                    </a>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                        <t t-call="theme_prime.selected_attributes"/>
+                    </div>
+                    <div t-attf-class="row tp-shop-row #{_bordered_classes}">
+                        <div t-if="_filters_activated" id="products_grid_before" t-attf-class="col-lg-3 col-xxl-2 #{_config_shop_filters.get('filter_position') == 'right' and 'order-1' or None} #{_config_shop_filters.get('show_in_sidebar') and 'd-none' or 'd-none d-lg-block'}">
+                            <div class="tp-filters-container">
+                                <div t-att-class="_filter_container_classes">
+                                    <t t-call="edadcom_shop_page.shop_layout_filters"/>
+                                </div>
+                                <div t-attf-class="mb-3 #{_filter_extra_content_classes}">
+                                    <a class="btn w-100 my-3 edadcom-reset-btn" t-att-href="clear_filters_url">
+                                        <i class="fa fa-refresh" aria-hidden="true"/>
+                                        <t t-if="is_arabic">مسح الفلاتر</t>
+                                        <t t-else="">Clear Filters</t>
+                                    </a>
+                                    <div class="oe_structure" t-field="website.dr_sale_special_offer" data-editor-message="Drag offer blocks here to customize"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="products_grid" t-attf-class="#{(_filters_activated and not _config_shop_filters.get('show_in_sidebar')) and 'col-lg-9 col-xxl-10' or 'col-12'} edadcom-products-grid">
+                            <t t-if="products">
+                                <t t-if="category">
+                                    <t t-set="editor_msg">Drag building blocks here to customize the header for "<t t-esc="category.name"/>" category.</t>
+                                    <div class="o_editable" id="category_header" t-att-data-editor-message="editor_msg" t-field="category.website_description"/>
+                                </t>
+                                <div class="o_not_editable">
+                                    <!-- The Edadcom card. Prices, stock and the wishlist are read once for the page. The
+                                         extras (label, rating, colours) follow the Theme Prime settings of the card. -->
+                                    <t t-set="edc_wishlist_ids" t-value="request.env['product.template'].website_wishlist_ids()"/>
+                                    <t t-set="edc_cards" t-value="request.env['product.template'].website_cards_info(products)"/>
+                                    <t t-set="edc_card_extras" t-value="True"/>
+                                    <t t-set="edc_show_rating" t-value="_config_product_item.get('show_rating') and is_view_active('website_sale.product_comment')"/>
+                                    <t t-set="edc_show_swatches" t-value="_config_product_item.get('show_product_preview_swatches')"/>
+                                    <div t-attf-class="row row-cols-2 row-cols-md-#{ppr &gt;= 4 and 4 or ppr} row-cols-lg-#{ppr} row-cols-xxl-5 g-2 g-lg-3 mt-0 edc-shop-grid">
+                                        <div class="col tp-product-item" t-att-data-product-template-id="product.id" t-foreach="products" t-as="product">
+                                            <t t-call="edadcom_website_home.product_card"/>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center justify-content-center my-4 tp-product-pager">
+                                        <t t-if="_config_shop_layout['load_more_products'] == 'pager'" t-call="website.pager"/>
+                                        <t t-elif="_config_shop_layout['load_more_products'] == 'button'">
+                                            <t t-if="pager['page_count'] &gt; 1">
+                                                <a href="#" class="btn btn-primary tp-load-more-btn shadow-none" t-if="not pager['page']['num'] == pager['page_count']" t-att-href="pager['page_next']['url']">
+                                                    <i class="fa fa-angle-down me-1" aria-hidden="true"/>
+                                                    <t t-if="is_arabic">تحميل المزيد من المنتجات</t>
+                                                    <t t-else="">Load more products</t>
+                                                </a>
+                                                <h6 t-else="" class="text-center mb-0">
+                                                    <t t-if="is_arabic">تم تحميل جميع المنتجات.</t>
+                                                    <t t-else="">All products are loaded.</t>
+                                                </h6>
+                                            </t>
+                                        </t>
+                                        <t t-elif="_config_shop_layout['load_more_products'] == 'scroll'">
+                                            <t t-if="pager['page_count'] &gt; 1">
+                                                <a href="#" class="tp-load-more-on-scroll invisible" t-if="not pager['page']['num'] == pager['page_count']" t-att-href="pager['page_next']['url']">
+                                                    <t t-if="is_arabic">تحميل المزيد</t>
+                                                    <t t-else="">Load more</t>
+                                                </a>
+                                                <h6 t-else="" class="text-center mb-0">
+                                                    <t t-if="is_arabic">تم تحميل جميع المنتجات.</t>
+                                                    <t t-else="">All products are loaded.</t>
+                                                </h6>
+                                            </t>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                            <div t-else="" class="tp-hook-no-search">
+                                <div t-if="not search" class="my-5">
+                                    <div class="text-center">
+                                        <h2 class="mt-4">
+                                            <t t-if="is_arabic">لم يتم العثور على أي منتج</t>
+                                            <t t-else="">We couldn't find any product!</t>
+                                        </h2>
+                                        <p t-if="category">
+                                            <t t-if="is_arabic">لا توجد منتجات متاحة ضمن تصنيف </t>
+                                            <t t-else="">No product defined in category </t>
+                                            <span class="text-dark" t-out="category.display_name"/>.
+                                        </p>
+                                    </div>
+                                    <div groups="sales_team.group_sale_manager" class="text-center mt48">
+                                        <div class="text-muted">
+                                            <t t-if="is_arabic">اضغط على <i>جديد</i> في أعلى الصفحة لإنشاء أول منتج.</t>
+                                            <t t-else="">Click <i>'New'</i> in the top-right corner to create your first product.</t>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div t-else="" class="my-5">
+                                    <div class="text-center">
+                                        <div>
+                                            <t t-if="is_arabic">بحثت عن </t>
+                                            <t t-else="">You searched for </t>
+                                            <span class="text-primary" t-out="search"/>.
+                                        </div>
+                                        <t t-call="theme_prime.tp_svg_no_products">
+                                            <t t-set="_classes" t-value="'m-5 mx-auto w-25'"/>
+                                        </t>
+                                        <h2 class="mt-4">
+                                            <t t-if="is_arabic">لم نعثر على نتائج مطابقة</t>
+                                            <t t-else="">We couldn't find any matches!</t>
+                                        </h2>
+                                        <p>
+                                            <t t-if="is_arabic">تحقق من كتابة كلمة البحث أو جرّب البحث بكلمات أخرى.</t>
+                                            <t t-else="">Please check the spelling or try searching something else.</t>
+                                        </p>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-lg-5 mx-auto mt-4">
+                                        <t t-call="website.website_search_box_input">
+                                            <t t-set="_form_classes" t-valuef="o_wsale_products_searchbar_form w-100 mx-auto"/>
+                                            <t t-set="_classes" t-valuef="w-100"/>
+                                            <t t-set="search_type" t-valuef="products"/>
+                                            <t t-set="action" t-value="keep('/shop'+ ('/category/'+slug(category)) if category else None, search=0) or '/shop'"/>
+                                            <t t-set="display_image" t-valuef="true"/>
+                                            <t t-set="display_description" t-valuef="true"/>
+                                            <t t-set="display_extra_link" t-valuef="false"/>
+                                            <t t-set="display_detail" t-valuef="false"/>
+                                        </t>
+                                    </div>
+                                    <div t-ignore="true" groups="sales_team.group_sale_manager" class="text-center mt48">
+                                        <div class="text-muted">
+                                            <t t-if="is_arabic">اضغط على <i>جديد</i> في أعلى الصفحة لإنشاء أول منتج.</t>
+                                            <t t-else="">Click <i>'New'</i> in the top-right corner to create your first product.</t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_website_sale_products_2"/>
+                <!-- Sort By Sidebar-->
+                <div t-if="is_view_active('website_sale.sort')" class="offcanvas offcanvas-bottom h-auto tp-offcanvas-sidebar" id="tp-shop-sort-sidebar" tabindex="-1">
+                    <div class="d-flex justify-content-between align-items-center border-bottom p-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fa fa-sort-amount-desc text-primary me-3 tp-header-icon" aria-hidden="true"/>
+                            <h5 class="mb-0">
+                                <t t-if="is_arabic">الترتيب حسب</t>
+                                <t t-else="">Sort By</t>
+                            </h5>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" t-att-title="'إغلاق' if is_arabic else 'Close'" t-att-aria-label="'إغلاق' if is_arabic else 'Close'"/>
+                    </div>
+                    <div class="offcanvas-body p-0">
+                        <ul class="list-group">
+                            <a t-foreach="website_sale_sortable" t-as="sortby" t-attf-class="list-group-item list-group-item-action border-start-0 border-end-0 py-3 #{'active' if sortby[0] == request.params.get('order', website.shop_default_sort) else None}" t-att-href="keep('/shop', order=sortby[0])">
+                                <span t-out="(is_arabic and sort_ar.get(sortby[0])) or sortby[1]"/>
+                            </a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>

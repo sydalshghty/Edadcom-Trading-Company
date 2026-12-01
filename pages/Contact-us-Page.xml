@@ -1,0 +1,533 @@
+<t name="Contact Us" t-name="website.contactus">
+    <t t-call="website.layout">
+        <t t-set="is_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+        <t t-set="additional_title" t-value="'الدعم وخدمة العملاء' if is_ar else 'Customer Support'"/>
+
+        <!-- Compatibility hooks required by inherited website.contactus views -->
+        <t t-set="logged_partner" t-value="request.env['website.visitor']._get_visitor_from_request().partner_id"/>
+        <t t-set="contactus_form_values" t-value="{'email_to': res_company.email, 'name': request.params.get('name', ''), 'phone': request.params.get('phone', ''), 'email_from': request.params.get('email_from', ''), 'company': request.params.get('company', ''), 'subject': request.params.get('subject', '')}"/>
+        <span class="hidden" data-for="contactus_form" t-att-data-values="contactus_form_values"/>
+
+        <div id="wrap" class="oe_structure oe_empty edadcom-support-page">
+            <style>
+                .edadcom-support-page{--o:#F26426;--od:#D95720;--os:#FFF3ED;--ink:#121416;--text:#303438;--muted:#6D7278;--line:#E5E7E9;--soft:#F7F8F9;--shell:1500px;background:#fff;color:var(--text)}
+                .edadcom-support-page *{box-sizing:border-box}
+                .edadcom-support-page .shell{width:min(var(--shell),calc(100% - 40px));margin-inline:auto}
+                html[lang^="ar"] .edadcom-support-page,html[dir="rtl"] .edadcom-support-page{direction:rtl!important;font-family:"Tajawal","Noto Sans Arabic",Arial,sans-serif!important}
+                html[lang^="en"] .edadcom-support-page{direction:ltr!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+                .edadcom-support-page .ltr{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block;white-space:nowrap}
+
+                /* HERO - same visual rhythm as corporate page */
+                .edadcom-support-page .hero{padding:42px 0 54px;background:#fff}
+                .edadcom-support-page .hero-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:clamp(46px,6vw,96px);align-items:center;min-height:360px}
+                .edadcom-support-page .hero-copy{max-width:780px;text-align:start}
+                .edadcom-support-page .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:15px;color:var(--od);font-size:14px;font-weight:800;line-height:1.4}
+                .edadcom-support-page .eyebrow:before{content:"";width:30px;height:2px;border-radius:99px;background:var(--o)}
+                .edadcom-support-page .hero h1{margin:0;color:var(--ink);font-size:clamp(34px,3.2vw,50px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
+                .edadcom-support-page .hero-lead{max-width:720px;margin:18px 0 0;color:#555A60;font-size:17px;line-height:1.9}
+                .edadcom-support-page .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:27px}
+                .edadcom-support-page .btnx{min-height:50px;padding:0 24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;text-decoration:none!important;transition:.16s ease}
+                .edadcom-support-page .btnx:hover{transform:translateY(-1px)}
+                .edadcom-support-page .btn-primaryx{color:#fff!important;background:var(--o);border:1px solid var(--o);box-shadow:0 8px 20px rgba(242,100,38,.15)}
+                .edadcom-support-page .btn-primaryx:hover{background:var(--od);border-color:var(--od)}
+                .edadcom-support-page .btn-secondaryx{color:var(--ink)!important;background:#fff;border:1px solid #C9CDD1}
+                .edadcom-support-page .btn-secondaryx:hover{border-color:#9EA4AA;background:#FAFAFA}
+                .edadcom-support-page .hero-visual{position:relative;min-height:300px;display:flex;align-items:center;justify-content:center}
+                .edadcom-support-page .hero-visual:before{content:"";position:absolute;width:80%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#FFF3ED 0%,#F7F7F7 62%,rgba(247,247,247,0) 72%)}
+                .edadcom-support-page .support-symbol{position:relative;z-index:1;width:180px;height:180px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #E6E8EA;box-shadow:0 18px 42px rgba(17,20,22,.08);color:var(--o);font-size:72px}
+                .edadcom-support-page .support-symbol:after{content:"";position:absolute;inset:18px;border:1px solid #F1D7CA;border-radius:24px;pointer-events:none}
+
+                /* SUPPORT SCOPE - static, not a selector */
+                .edadcom-support-page .scope{padding:42px 0 48px;background:var(--soft);border-top:1px solid #ECEDEF;border-bottom:1px solid #ECEDEF}
+                .edadcom-support-page .section-head{max-width:820px;margin-bottom:30px;text-align:start}
+                .edadcom-support-page .section-head h2{margin:0;color:var(--ink);font-size:clamp(26px,2.2vw,34px);font-weight:800;line-height:1.35}
+                .edadcom-support-page .section-head p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.85}
+                .edadcom-support-page .scope-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+                .edadcom-support-page .scope-item{min-width:0;padding:24px 22px 26px;text-align:start}
+                .edadcom-support-page .scope-item+.scope-item{border-inline-start:1px solid var(--line)}
+                .edadcom-support-page .scope-icon{width:36px;height:36px;margin-bottom:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--od);background:var(--os);font-size:15px}
+                .edadcom-support-page .scope-item h3{margin:0 0 7px;color:var(--ink);font-size:17px;font-weight:800;line-height:1.5}
+                .edadcom-support-page .scope-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+
+                /* FORM */
+                .edadcom-support-page .form-section{scroll-margin-top:100px;padding:58px 0 68px;background:#fff}
+                .edadcom-support-page .form-head{max-width:900px;margin:0 0 26px;text-align:start}
+                .edadcom-support-page .form-head h2{margin:0;color:var(--ink);font-size:clamp(27px,2.3vw,35px);font-weight:800;line-height:1.35}
+                .edadcom-support-page .form-head p{margin:10px 0 0;max-width:820px;color:var(--muted);font-size:15px;line-height:1.85}
+                .edadcom-support-page .form-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:42px;align-items:start}
+                .edadcom-support-page .form-panel{min-width:0;width:100%;padding:clamp(24px,2.6vw,34px);border:1px solid #E0E3E6;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(17,20,22,.055)}
+                .edadcom-support-page .helpdesk-slot,.edadcom-support-page .helpdesk-slot .s_website_form,.edadcom-support-page .helpdesk-slot .container,.edadcom-support-page .helpdesk-slot .container-fluid,.edadcom-support-page .helpdesk-slot .o_container_small{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+                .edadcom-support-page .helpdesk-slot .edadcom-hidden-form-title{display:none!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_rows{margin-inline:-9px!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_field{padding-inline:9px!important;margin-bottom:19px!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_field&gt;.row{display:block!important;margin:0!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_label{display:block!important;width:100%!important;max-width:none!important;margin:0 0 8px!important;padding:0!important;color:#24282C!important;font-size:14px!important;font-weight:700!important;line-height:1.5!important;text-align:start!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_mark{color:var(--o)!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_field .col-sm{width:100%!important;max-width:none!important;padding:0!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_input,.edadcom-support-page .helpdesk-slot .form-control,.edadcom-support-page .helpdesk-slot select{width:100%!important;min-height:50px!important;padding:12px 14px!important;border:1px solid #C9CDD1!important;border-radius:9px!important;background:#fff!important;color:var(--ink)!important;font-size:15px!important;line-height:1.5!important;box-shadow:none!important}
+                .edadcom-support-page .helpdesk-slot textarea.s_website_form_input,.edadcom-support-page .helpdesk-slot textarea.form-control,.edadcom-support-page .helpdesk-slot textarea{min-height:190px!important;line-height:1.75!important;resize:vertical!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_input:focus,.edadcom-support-page .helpdesk-slot .form-control:focus,.edadcom-support-page .helpdesk-slot select:focus{border-color:var(--o)!important;box-shadow:0 0 0 3px rgba(242,100,38,.10)!important;outline:none!important}
+                .edadcom-support-page .helpdesk-slot input[type="tel"],.edadcom-support-page .helpdesk-slot input[type="email"]{direction:ltr!important;unicode-bidi:isolate!important;text-align:left!important}
+                .edadcom-support-page .order-field{padding-inline:9px;margin-bottom:19px;text-align:start}
+                .edadcom-support-page .order-field label{display:block;margin:0 0 8px;color:#24282C;font-size:14px;font-weight:700}
+                .edadcom-support-page .order-field input{width:100%;min-height:50px;padding:12px 14px;border:1px solid #C9CDD1;border-radius:9px;background:#fff;color:var(--ink);font-size:15px}
+                .edadcom-support-page .optional{display:inline-flex;margin-inline-start:7px;padding:2px 7px;border-radius:999px;background:#F3F5F6;color:#70767C;font-size:10.5px;font-weight:800}
+                .edadcom-support-page .field-hint{display:block;margin-top:7px;color:#777D83;font-size:12px;line-height:1.6;text-align:start}
+
+                /* Custom upload, same calmer style as corporate page */
+                .edadcom-support-page .file-field&gt;.s_website_form_label{display:none!important}
+                .edadcom-support-page .upload-control{position:relative;min-height:82px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 14px;border:1px solid #DDE1E4;border-radius:10px;background:#FAFBFC;overflow:hidden;cursor:pointer}
+                .edadcom-support-page .upload-control:hover,.edadcom-support-page .upload-control:focus-within{border-color:#E89A77;background:#FFF9F6;box-shadow:0 0 0 3px rgba(242,100,38,.06)}
+                .edadcom-support-page .upload-symbol{width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--os);border:1px solid #F2D1C1;color:var(--od);font-size:22px}
+                .edadcom-support-page .upload-copy{min-width:0;text-align:start}
+                .edadcom-support-page .upload-copy strong{display:block;margin-bottom:3px;color:var(--ink);font-size:14px;font-weight:800}
+                .edadcom-support-page .upload-name{display:block;overflow:hidden;color:var(--muted);font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+                .edadcom-support-page .upload-action{min-height:40px;padding:0 17px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--od);background:#fff;border:1px solid #E9A384;font-size:13px;font-weight:800;white-space:nowrap}
+                .edadcom-support-page .upload-native{position:absolute!important;inset:0!important;z-index:3!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;opacity:0!important;cursor:pointer!important;font-size:0!important;color:transparent!important}
+                .edadcom-support-page .upload-error{display:none;margin-top:7px;color:#C73528;font-size:12px;font-weight:600;text-align:start}
+                .edadcom-support-page .upload-error.is-visible{display:block}
+                .edadcom-support-page .upload-control.has-error{border-color:#D93C2D;background:#FFF8F7}
+
+                .edadcom-support-page .helpdesk-slot .s_website_form_submit{width:100%!important;margin-top:6px!important;padding-inline:9px!important;text-align:start!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_submit .s_website_form_label{display:none!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_send,.edadcom-support-page .helpdesk-slot button[type="submit"]{min-width:240px!important;min-height:50px!important;padding:0 30px!important;border:1px solid var(--o)!important;border-radius:9px!important;background:var(--o)!important;color:#fff!important;font-size:15px!important;font-weight:800!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 8px 20px rgba(242,100,38,.16)!important}
+                .edadcom-support-page .helpdesk-slot .s_website_form_send:hover,.edadcom-support-page .helpdesk-slot button[type="submit"]:hover{background:var(--od)!important;border-color:var(--od)!important}
+
+                /* Process sidebar - intentionally light */
+                .edadcom-support-page .process{min-width:0;padding-inline-start:36px;border-inline-start:1px solid #E1E4E7;text-align:start}
+                .edadcom-support-page .process-kicker{display:inline-block;margin-bottom:8px;color:var(--od);font-size:12px;font-weight:900}
+                .edadcom-support-page .process h3{margin:0;color:var(--ink);font-size:22px;font-weight:800;line-height:1.45}
+                .edadcom-support-page .process-lead{margin:8px 0 28px;color:var(--muted);font-size:14px;line-height:1.75}
+                .edadcom-support-page .step{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:13px;padding:0 0 25px}
+                .edadcom-support-page .step:not(:last-of-type):after{content:"";position:absolute;top:36px;bottom:0;inset-inline-start:17px;width:1px;background:#E3E5E7}
+                .edadcom-support-page .step-number{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--od);background:var(--os);border:1px solid #F4D0BF;font-size:13px;font-weight:900}
+                .edadcom-support-page .step h4{margin:2px 0 4px;color:#25292D;font-size:16px;font-weight:800;line-height:1.5}
+                .edadcom-support-page .step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+                .edadcom-support-page .process-note{margin-top:2px;padding:16px 0 0;border-top:1px solid #E1E4E7;color:#555A60;font-size:13px;line-height:1.7}
+                .edadcom-support-page .process-note strong{display:block;margin-bottom:3px;color:var(--ink);font-weight:800}
+
+                /* Contact strip */
+                .edadcom-support-page .contact{padding:0 0 46px;background:#fff}
+                .edadcom-support-page .contact-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+                .edadcom-support-page .contact-item{min-width:0;padding:20px 24px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;line-height:1.55}
+                .edadcom-support-page .contact-item+.contact-item{border-inline-start:1px solid var(--line)}
+                .edadcom-support-page .contact-icon{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--os);color:var(--od);font-size:16px}
+                .edadcom-support-page .contact-item strong{display:block;margin-bottom:2px;color:var(--ink);font-size:13px;font-weight:800}
+                .edadcom-support-page .contact-item a{color:var(--muted)!important;text-decoration:none!important}
+                .edadcom-support-page .contact-item a:hover{color:var(--od)!important}
+                .edadcom-support-page .social-row{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding-top:18px}
+                .edadcom-support-page .social-row span{margin-inline-end:4px;color:var(--muted);font-size:12.5px;font-weight:700}
+                .edadcom-support-page .social-link{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E2E5E7;border-radius:8px;background:#fff}
+                .edadcom-support-page .social-link img{width:18px;height:18px;object-fit:contain}
+
+                @media(max-width:1100px){.edadcom-support-page .hero-layout{grid-template-columns:minmax(0,1fr) 340px;gap:42px}.edadcom-support-page .scope-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.edadcom-support-page .scope-item:nth-child(3){border-inline-start:0;border-top:1px solid var(--line)}.edadcom-support-page .scope-item:nth-child(4){border-top:1px solid var(--line)}.edadcom-support-page .contact-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.edadcom-support-page .contact-item:nth-child(3){border-inline-start:0;border-top:1px solid var(--line)}.edadcom-support-page .contact-item:nth-child(4){border-top:1px solid var(--line)}}
+                @media(max-width:980px){.edadcom-support-page .form-layout{grid-template-columns:1fr;gap:34px}.edadcom-support-page .process{padding-inline-start:0;padding-top:30px;border-inline-start:0;border-top:1px solid #E1E4E7}}
+                @media(max-width:820px){.edadcom-support-page .shell{width:calc(100% - 28px)}.edadcom-support-page .hero{padding:28px 0 42px}.edadcom-support-page .hero-layout{grid-template-columns:1fr;gap:26px;min-height:0}.edadcom-support-page .hero-visual{min-height:220px;order:-1}.edadcom-support-page .support-symbol{width:150px;height:150px;font-size:60px}.edadcom-support-page .form-section{padding:48px 0 54px}}
+                @media(max-width:640px){.edadcom-support-page .shell{width:calc(100% - 22px)}.edadcom-support-page .hero h1{font-size:30px}.edadcom-support-page .hero-lead{font-size:15px;line-height:1.8}.edadcom-support-page .hero-actions,.edadcom-support-page .btnx{width:100%}.edadcom-support-page .scope-grid{grid-template-columns:1fr}.edadcom-support-page .scope-item,.edadcom-support-page .scope-item+.scope-item,.edadcom-support-page .scope-item:nth-child(3),.edadcom-support-page .scope-item:nth-child(4){border-inline-start:0;border-top:1px solid var(--line);padding:23px 2px}.edadcom-support-page .scope-item:first-child{border-top:0}.edadcom-support-page .form-panel{padding:20px 14px;border-radius:11px}.edadcom-support-page .upload-control{grid-template-columns:40px minmax(0,1fr)}.edadcom-support-page .upload-action{grid-column:1/-1;width:100%;margin-top:2px}.edadcom-support-page .helpdesk-slot .s_website_form_send,.edadcom-support-page .helpdesk-slot button[type="submit"]{width:100%!important;min-width:0!important}.edadcom-support-page .contact-strip{grid-template-columns:1fr}.edadcom-support-page .contact-item,.edadcom-support-page .contact-item+.contact-item,.edadcom-support-page .contact-item:nth-child(3),.edadcom-support-page .contact-item:nth-child(4){border-inline-start:0;border-top:1px solid var(--line);padding:17px 2px}.edadcom-support-page .contact-item:first-child{border-top:0}.edadcom-support-page .social-row{justify-content:flex-start;flex-wrap:wrap}}
+            </style>
+            
+            <section class="contact" aria-label="Support contact information">
+                <div class="shell">
+                    <div class="contact-strip">
+                        <div class="contact-item"><span class="contact-icon"><i class="fa fa-phone"/></span><div><strong><t t-if="is_ar">اتصال</t><t t-else="">Call</t></strong><span class="ltr">+966 9200 11599</span></div></div>
+                        <div class="contact-item"><span class="contact-icon"><i class="fa fa-whatsapp"/></span><div><strong><t t-if="is_ar">واتساب</t><t t-else="">WhatsApp</t></strong><a href="https://wa.me/966920011599" target="_blank" rel="noopener noreferrer" class="ltr">+966 9200 11599</a></div></div>
+                        <div class="contact-item"><span class="contact-icon"><i class="fa fa-envelope-o"/></span><div><strong><t t-if="is_ar">البريد</t><t t-else="">Email</t></strong><a href="mailto:support@edadcom.com" class="ltr">support@edadcom.com</a></div></div>
+                        <div class="contact-item"><span class="contact-icon"><i class="fa fa-clock-o"/></span><div><strong><t t-if="is_ar">ساعات الدعم</t><t t-else="">Support Hours</t></strong><t t-if="is_ar"><span>السبت - الخميس، 8:00 صباحًا - 5:00 مساءً</span></t><t t-else=""><span>Sat - Thu, <span class="ltr">8:00 AM - 5:00 PM</span></span></t></div></div>
+                    </div>
+                   <!-- <div class="social-row"><span><t t-if="is_ar">تابع عددكم</t><t t-else="">Follow Edadcom</t></span><a class="social-link" href="https://www.instagram.com/edadcom_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/web/image/192867-c4131f89/line-md_instagram%20%283%29.svg" alt=""/></a><a class="social-link" href="https://www.youtube.com/edadcom" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/web/image/192866-e1a88a8f/vaadin_youtube%20%283%29.svg" alt=""/></a><a class="social-link" href="https://www.edadcom.com/website/social/linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/web/image/192865-c7c96ab1/flowbite_linkedin-solid%20%283%29.svg" alt=""/></a><a class="social-link" href="https://x.com/Edadcom_ETC" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="/web/image/192864-36b4e341/ri_twitter-x-fill%20%284%29.svg" alt=""/></a><a class="social-link" href="https://www.facebook.com/Edadcom.sa/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="/web/image/192863-5a075826/ri_facebook-fill%20%283%29.svg" alt=""/></a></div-->
+                </div>
+            </section>
+            
+            <section class="hero" aria-labelledby="support-title">
+                <div class="shell">
+                    <div class="hero-layout">
+                        <div class="hero-copy">
+                
+                            <h1 id="support-title"><t t-if="is_ar">نساعدك في متابعة طلبك وحل استفسارك بوضوح</t><t t-else="">Clear Support for Your Orders, Products, and After-Sales Needs</t></h1>
+                            <p class="hero-lead"><t t-if="is_ar">للاستفسارات عن الطلبات أو المنتجات أو الاسترجاع أو ما بعد البيع، أرسل طلب الدعم وسيتم تسجيله مباشرة لدى فريقنا لمراجعته ومتابعته.</t><t t-else="">For questions about orders, products, returns, or after-sales support, submit a request and it will be registered directly with our support team for review and follow-up.</t></p>
+                            <div class="hero-actions">
+                                <a href="#support-form" class="btnx btn-primaryx">
+                                    <img src="https://www.edadcom.com/web/image/372256-bf7b4bdb/send-request.svg?height=256" alt="icon-send" fetchpriority="high" loading="eager"/>
+                                    <t t-if="is_ar">إرسال طلب دعم</t><t t-else="">Send a Support Request</t></a>
+                                <a href="https://wa.me/966920011599" target="_blank" rel="noopener noreferrer" class="btnx btn-secondaryx">
+                                    <img src="https://www.edadcom.com/web/image/279052-d735e2df/WhatsApp%20%281%29.svg?height=256" alt="icon-whatsapp" fetchpriority="high" loading="eager"/>
+                                    <t t-if="is_ar">تواصل عبر واتساب</t><t t-else="">Contact via WhatsApp</t></a>
+                            </div>
+                        </div>
+                       
+                        <div class="col-img-contact">
+                            <img src="/web/image/372209-cc2ad224/Saudi%20Customer%20Service%20Representative%20at%20Work%20%281%29%20%281%29.webp" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/webp" data-original-id="372208" data-original-src="/web/image/372208-75cb491d/Saudi%20Customer%20Service%20Representative%20at%20Work%20%281%29%20%281%29.png" data-mimetype-before-conversion="image/png" data-resize-width="927"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="scope" aria-labelledby="support-scope-title">
+                <div class="shell">
+                    <div class="section-head">
+                        <h2 id="support-scope-title"><t t-if="is_ar">كيف يمكننا مساعدتك؟</t><t t-else="">How Can We Help?</t></h2>
+                       <!-- <p><t t-if="is_ar">يتابع فريق الدعم الطلبات والشحن، استفسارات المنتجات، الاسترجاع والاستبدال، وخدمات ما بعد البيع.</t><t t-else="">Our support team handles orders and delivery, product questions, returns and exchanges, and after-sales support.</t></p>
+                    -->
+                    </div>
+                    <div class="scope-grid">
+                        <article class="scope-item"><span class="scope-icon"><img src="/web/image/372878-e90b3279/Background.svg" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/svg+xml" data-original-id="372878" data-original-src="/web/image/372878-e90b3279/Background.svg" data-mimetype-before-conversion="image/svg+xml"/></span><h3><t t-if="is_ar">الطلبات والشحن</t><t t-else="">Orders &amp; Delivery</t></h3><p><t t-if="is_ar">حالة الطلب أو الشحنة وأي تحديث مرتبط بالتسليم.</t><t t-else="">Order status, shipment updates, and delivery questions.</t></p></article>
+                        <article class="scope-item"><span class="scope-icon"><img src="/web/image/372879-a2f9b01e/Background%20%283%29.svg" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/svg+xml" data-original-id="372879" data-original-src="/web/image/372879-a2f9b01e/Background%20%283%29.svg" data-mimetype-before-conversion="image/svg+xml"/></span><h3><t t-if="is_ar">استفسارات المنتجات</t><t t-else="">Product Questions</t></h3><p><t t-if="is_ar">المواصفات، التوفر، أو أي استفسار قبل الشراء.</t><t t-else="">Specifications, availability, and pre-purchase questions.</t></p></article>
+                        <article class="scope-item"><span class="scope-icon"><img src="/web/image/372880-ddf050c8/Background%20%284%29.svg" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/svg+xml" data-original-id="372880" data-original-src="/web/image/372880-ddf050c8/Background%20%284%29.svg" data-mimetype-before-conversion="image/svg+xml"/></span><h3><t t-if="is_ar">الاسترجاع والاستبدال</t><t t-else="">Returns &amp; Exchanges</t></h3><p><t t-if="is_ar">متابعة طلبات الاسترجاع أو الاستبدال حسب السياسة.</t><t t-else="">Return or exchange requests according to store policy.</t></p></article>
+                        <article class="scope-item"><span class="scope-icon"><img src="/web/image/372881-5b322de8/Background%20%285%29.svg" alt="" class="img img-fluid o_we_custom_image" data-mimetype="image/svg+xml" data-original-id="372881" data-original-src="/web/image/372881-5b322de8/Background%20%285%29.svg" data-mimetype-before-conversion="image/svg+xml"/></span><h3><t t-if="is_ar">ما بعد البيع</t><t t-else="">After-Sales Support</t></h3><p><t t-if="is_ar">أي حالة تحتاج متابعة بعد استلام المنتج.</t><t t-else="">Any case that needs follow-up after receiving the product.</t></p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="support-form" class="form-section" aria-labelledby="form-title">
+                <div class="shell">
+                    <div class="form-head">
+                        <h2 id="form-title"><t t-if="is_ar">أرسل طلب الدعم</t><t t-else="">Send a Support Request</t></h2>
+                    </div>
+                    <div class="form-layout">
+                        <div class="form-panel">
+                            <t t-set="team" t-value="request.env['helpdesk.team'].sudo().browse(1).exists()"/>
+                            <t t-if="team and team.use_website_helpdesk_form and team.website_form_view_id">
+                                <div class="helpdesk-slot"><t t-set="template_xmlid" t-value="team.website_form_view_id.xml_id"/><t t-if="template_xmlid"><t t-call="#{template_xmlid}"/></t></div>
+                            </t>
+                            <t t-else=""><div class="alert alert-warning mb-0"><t t-if="is_ar">نموذج الدعم غير متاح حاليًا. يرجى مراسلتنا على support@edadcom.com.</t><t t-else="">The support form is currently unavailable. Please email support@edadcom.com.</t></div></t>
+                        </div>
+
+                        <aside class="process" aria-label="Support request process">
+                            <span class="process-kicker"><t t-if="is_ar">بعد استلام الطلب</t><t t-else="">After We Receive Your Request</t></span>
+                            <h3><t t-if="is_ar">ماذا يحدث بعد الإرسال؟</t><t t-else="">What Happens Next?</t></h3>
+                            <p class="process-lead"><t t-if="is_ar">ثلاث خطوات واضحة لمراجعة الحالة ومتابعتها معك.</t><t t-else="">Three clear steps to review your case and follow up with you.</t></p>
+                            <div class="step"><span class="step-number">1</span><div><h4><t t-if="is_ar">مراجعة التفاصيل</t><t t-else="">Review the Details</t></h4><p><t t-if="is_ar">نراجع المعلومات والمرفقات التي أرسلتها.</t><t t-else="">We review the information and attachments you submitted.</t></p></div></div>
+                            <div class="step"><span class="step-number">2</span><div><h4><t t-if="is_ar">تحديد الإجراء</t><t t-else="">Determine the Next Step</t></h4><p><t t-if="is_ar">يحدد الفريق الإجراء المناسب حسب نوع الطلب.</t><t t-else="">The team determines the appropriate next step for your case.</t></p></div></div>
+                            <div class="step"><span class="step-number">3</span><div><h4><t t-if="is_ar">التواصل معك</t><t t-else="">Follow Up With You</t></h4><p><t t-if="is_ar">نتواصل معك عند الحاجة إلى معلومة إضافية أو عند تحديث الحالة.</t><t t-else="">We contact you if more information is needed or when the case is updated.</t></p></div></div>
+                            <p class="process-note"><strong><t t-if="is_ar">معلومة مهمة</t><t t-else="">Important</t></strong><t t-if="is_ar">لأمانك: لا ترسل كلمات المرور أو رموز التحقق أو بيانات البطاقة داخل الطلب.</t><t t-else="">Do not include passwords, verification codes, or card details in your request.</t></p>
+                        </aside>
+                        <div class="social-row"><span>
+        <t t-if="is_ar">تابع عددكم</t>
+        <t t-else="">Follow Edadcom</t>
+    </span><a class="social-link" href="https://www.instagram.com/edadcom_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/web/image/192867-c4131f89/line-md_instagram%20%283%29.svg" alt=""/></a><a class="social-link" href="https://www.youtube.com/edadcom" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/web/image/192866-e1a88a8f/vaadin_youtube%20%283%29.svg" alt=""/></a><a class="social-link" href="https://www.edadcom.com/website/social/linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/web/image/192865-c7c96ab1/flowbite_linkedin-solid%20%283%29.svg" alt=""/></a><a class="social-link" href="https://x.com/Edadcom_ETC" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="/web/image/192864-36b4e341/ri_twitter-x-fill%20%284%29.svg" alt=""/></a><a class="social-link" href="https://www.facebook.com/Edadcom.sa/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="/web/image/192863-5a075826/ri_facebook-fill%20%283%29.svg" alt=""/></a></div>
+                    </div>
+                </div>
+            </section>
+            
+            
+
+            <script type="text/javascript">
+                (function(){
+                    function init(){
+                        var page=document.querySelector('.edadcom-support-page');
+                        var root=page&amp;&amp;page.querySelector('.helpdesk-slot');
+                        if(!root||root.dataset.edadcomEnhanced==='1')return;
+                        var form=root.querySelector('form');if(!form)return;
+                        root.dataset.edadcomEnhanced='1';
+                        var ar=((document.documentElement.lang||'').toLowerCase().indexOf('ar')===0)||document.documentElement.dir==='rtl';
+                        var clean=function(v){return(v||'').replace(/\s+/g,' ').trim().toLowerCase()};
+                        function field(words){var fs=root.querySelectorAll('.s_website_form_field');for(var i=0;i&lt;fs.length;i++){var l=fs[i].querySelector('label,.s_website_form_label');if(!l)continue;var t=clean(l.textContent);for(var j=0;j&lt;words.length;j++){if(t.indexOf(clean(words[j]))!==-1){var c=fs[i].querySelector('input:not([type="hidden"]),textarea,select');if(c)return{field:fs[i],label:l,control:c}}}}return null}
+                        function infoFromControl(c){if(!c)return null;var f=c.closest('.s_website_form_field')||c.parentElement;return{field:f,label:f&amp;&amp;f.querySelector('label,.s_website_form_label'),control:c}}
+                        function setLabel(info,arText,enText){if(!info||!info.label)return;var req=info.control.required||!!info.label.querySelector('.s_website_form_mark');info.label.textContent=ar?arText:enText;if(req){var m=document.createElement('span');m.className='s_website_form_mark';m.textContent=' *';info.label.appendChild(m)}}
+
+                        /* Remove only the redundant Helpdesk/team intro. The page already has its own heading. */
+                        root.querySelectorAll('h1,h2,h3,h4,h5,h6,strong,span,div').forEach(function(el){
+                            var v=clean(el.textContent);
+                            var isIntro=v==='إرسال تذكرة'||v==='ارسال تذكرة'||v==='submit a ticket'||v==='submit ticket'||v==='دعم العملاء'||v==='خدمة العملاء'||v==='customer support'||v==='customer care';
+                            if(!isIntro||el.closest('.s_website_form_field'))return;
+                            var parent=el.parentElement;
+                            if(parent&amp;&amp;!parent.querySelector('input,textarea,select,button')&amp;&amp;clean(parent.textContent).length&lt;500&amp;&amp;parent.children.length&lt;=4){
+                                parent.classList.add('edadcom-hidden-form-title');
+                            }else{
+                                el.classList.add('edadcom-hidden-form-title');
+                                var next=el.nextElementSibling;
+                                if(next&amp;&amp;!next.querySelector('input,textarea,select,button')&amp;&amp;clean(next.textContent).length&lt;350)next.classList.add('edadcom-hidden-form-title');
+                            }
+                        });
+
+                        var TEAM='1';
+                        function lockTeam(){var xs=form.querySelectorAll('[name="team_id"]');if(!xs.length){var x=document.createElement('input');x.type='hidden';x.name='team_id';form.appendChild(x);xs=[x]}xs.forEach(function(x){x.value=TEAM})}
+                        lockTeam();
+
+                        var nameF=field(['اسمك','الاسم','your name','name']);
+                        var emailF=field(['البريد الإلكتروني','البريد الالكتروني','email']);
+                        var phoneF=field(['رقم الهاتف','الهاتف','phone']);
+                        var subjectF=field(['الموضوع','موضوع','موضوع الطلب','عنوان الطلب','subject','request title']);
+                        var directDesc=root.querySelector('textarea[name="description"],input[name="description"],textarea[name="description_html"],input[name="description_html"]');
+                        var descF=directDesc?infoFromControl(directDesc):field(['تفاصيل الطلب','تفاصيل المشكلة','الوصف','وصف','الرسالة','رسالتك','description','message','details']);
+
+                        if(nameF&amp;&amp;!nameF.control.placeholder)nameF.control.placeholder=ar?'الاسم الكامل':'Full name';
+                        if(emailF&amp;&amp;!emailF.control.placeholder)emailF.control.placeholder='name@example.com';
+                        if(phoneF&amp;&amp;!phoneF.control.placeholder)phoneF.control.placeholder='+966';
+                        if(subjectF&amp;&amp;!subjectF.control.placeholder)subjectF.control.placeholder=ar?'مثال: متابعة طلب أو استفسار عن منتج':'Example: Order follow-up or product question';
+
+                        /* Always provide a real multi-line description field. */
+                        if(descF&amp;&amp;descF.control&amp;&amp;descF.control.tagName==='INPUT'){
+                            var old=descF.control,ta=document.createElement('textarea');
+                            Array.prototype.forEach.call(old.attributes,function(a){if(a.name!=='type'&amp;&amp;a.name!=='value')ta.setAttribute(a.name,a.value)});
+                            ta.value=old.value||'';ta.rows=8;old.parentNode.replaceChild(ta,old);descF.control=ta;
+                        }
+                        if(descF){
+                            setLabel(descF,'تفاصيل الطلب','Request details');
+                            descF.control.setAttribute('rows','8');
+                            descF.control.placeholder=ar?'اشرح الحالة بالتفصيل: ماذا حدث؟ ما رقم المنتج أو اسمه إن وجد؟ وما المساعدة التي تحتاجها؟':'Describe the case in detail: what happened, which product is involved if any, and what help do you need?';
+                            if(descF.field&amp;&amp;!descF.field.querySelector('.field-hint')){var dh=document.createElement('small');dh.className='field-hint';dh.textContent=ar?'كلما كانت التفاصيل أوضح، كان من الأسهل على الفريق مراجعة الطلب من أول مرة.':'Clear details help the team review your request more effectively.';descF.field.appendChild(dh)}
+                        }
+
+                        /* Optional order number placed inside the real form flow. */
+                        var order=document.createElement('div');order.className='s_website_form_field col-12 order-field';
+                        order.innerHTML='&lt;label for="edadcom_order_number"&gt;'+(ar?'رقم الطلب':'Order Number')+' &lt;span class="optional"&gt;'+(ar?'اختياري':'Optional')+'&lt;/span&gt;&lt;/label&gt;&lt;input id="edadcom_order_number" type="text" maxlength="80" autocomplete="off" placeholder="'+(ar?'مثال: SO12345':'Example: SO12345')+'"/&gt;&lt;small class="field-hint"&gt;'+(ar?'أضفه فقط إذا كان الطلب مرتبطًا بعملية شراء سابقة.':'Add it only if this request relates to a previous purchase.')+'&lt;/small&gt;';
+                        var orderInput=order.querySelector('input');
+                        var rows=root.querySelector('.s_website_form_rows')||form;
+                        if(subjectF&amp;&amp;subjectF.field&amp;&amp;subjectF.field.parentNode){var parent=subjectF.field.parentNode;if(subjectF.field.nextSibling)parent.insertBefore(order,subjectF.field.nextSibling);else parent.appendChild(order)}else rows.insertBefore(order,rows.firstChild);
+
+                        root.querySelectorAll('.s_website_form_send,button[type="submit"]').forEach(function(b){b.textContent=ar?'إرسال طلب الدعم':'Send Support Request'});
+
+                        /* Fully translated custom upload control; native browser text stays invisible. */
+                        var MAX=10*1024*1024,allowed=['pdf','xls','xlsx','doc','docx','jpg','jpeg','png'];
+                        function ext(n){var p=(n||'').toLowerCase().split('.');return p.length&gt;1?p.pop():''}
+                        root.querySelectorAll('input[type="file"]').forEach(function(input){
+                            if(input.dataset.edadcomUploadEnhanced==='1')return;
+                            input.dataset.edadcomUploadEnhanced='1';
+                            var f=input.closest('.s_website_form_field')||input.parentElement;if(f)f.classList.add('file-field');
+                            var c=document.createElement('div');c.className='upload-control';
+                            c.innerHTML='&lt;span class="upload-symbol"&gt;&lt;i class="fa fa-upload"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class="upload-copy"&gt;&lt;strong&gt;'+(ar?'إرفاق ملف أو صورة':'Attach a file or image')+'&lt;/strong&gt;&lt;span class="upload-name"&gt;'+(ar?'لم يتم اختيار ملف':'No file selected')+'&lt;/span&gt;&lt;/span&gt;&lt;span class="upload-action"&gt;'+(ar?'اختيار ملف':'Choose file')+'&lt;/span&gt;';
+                            input.parentNode.insertBefore(c,input);c.appendChild(input);input.classList.add('upload-native');input.setAttribute('accept','.pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png');
+                            var hint=document.createElement('small');hint.className='field-hint';hint.textContent=ar?'PDF أو Word أو Excel أو JPG أو PNG · الحد الأقصى 10 MB':'PDF, Word, Excel, JPG or PNG · max 10 MB';
+                            c.parentNode.insertBefore(hint,c.nextSibling);
+                            var er=document.createElement('small');er.className='upload-error';hint.parentNode.insertBefore(er,hint.nextSibling);
+                            input.addEventListener('change',function(){
+                                c.classList.remove('has-error');er.classList.remove('is-visible');er.textContent='';var bad='';
+                                if(input.files){for(var i=0;i&lt;input.files.length;i++){if(allowed.indexOf(ext(input.files[i].name))===-1){bad='type';break}if(input.files[i].size&gt;MAX){bad='size';break}}}
+                                if(bad){c.classList.add('has-error');er.textContent=bad==='size'?(ar?'حجم الملف يتجاوز 10 MB. اختر ملفًا أصغر.':'The file exceeds 10 MB. Choose a smaller file.'):(ar?'نوع الملف غير مدعوم. اختر PDF أو Word أو Excel أو JPG أو PNG.':'Unsupported file type. Choose PDF, Word, Excel, JPG or PNG.');er.classList.add('is-visible');input.value='';c.querySelector('.upload-name').textContent=ar?'لم يتم اختيار ملف':'No file selected';return}
+                                c.querySelector('.upload-name').textContent=input.files&amp;&amp;input.files.length?(input.files.length===1?input.files[0].name:(ar?input.files.length+' ملفات مختارة':input.files.length+' files selected')):(ar?'لم يتم اختيار ملف':'No file selected');
+                            });
+                        });
+
+                        function syncBeforeSend(){
+                            lockTeam();
+                            if(orderInput&amp;&amp;orderInput.value.trim()&amp;&amp;descF&amp;&amp;descF.control){var p=(ar?'رقم الطلب: ':'Order Number: ')+orderInput.value.trim();var v=descF.control.value||'';var old=descF.control.dataset.edadcomOrderPrefix||'';if(old&amp;&amp;v.indexOf(old)===0)v=v.slice(old.length);var np=p+'\n\n';descF.control.value=np+v;descF.control.dataset.edadcomOrderPrefix=np}
+                        }
+                        form.addEventListener('click',function(e){if(e.target.closest&amp;&amp;e.target.closest('.s_website_form_send,button[type="submit"]'))syncBeforeSend()},true);
+                        form.addEventListener('submit',syncBeforeSend,true);
+                        form.addEventListener('formdata',function(e){if(e.formData)e.formData.set('team_id',TEAM)});
+                    }
+                    function boot(){
+                        init();
+                        var page=document.querySelector('.edadcom-support-page');
+                        if(!page)return;
+                        var obs=new MutationObserver(function(){init();var r=page.querySelector('.helpdesk-slot');if(r&amp;&amp;r.dataset.edadcomEnhanced==='1')obs.disconnect()});
+                        obs.observe(page,{childList:true,subtree:true});
+                        setTimeout(init,300);
+                        setTimeout(init,1000);
+                    }
+                    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+                })();
+            </script>
+        </div>
+        
+        <style>
+            /*Start Update Contact-us*/
+            .edadcom-support-page .eyebrow{
+                font-size: 14px;
+                font-weight: 500;
+                color: #F26122;
+                display: block;
+                text-transform: uppercase;
+                width: fit-content;
+                 height: 36px;
+                  padding: 12px 20px;
+                  background: white;
+                  border: 1px solid #F26122;
+                  border-radius: 9999px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  gap: 6px;
+            }
+            .edadcom-support-page .eyebrow:before{
+              width: 8px;
+              height: 8px;
+              border-radius: 9999px;
+              background: #F26122;
+            }
+            .edadcom-support-page .hero h1{
+                font-size: 32px;
+                font-weight: 600;
+                color: #000000;
+            }
+            .edadcom-support-page .hero-lead{
+                font-size: 16px;
+                font-weight: 400;
+                color: #57595B;
+                line-height: normal !important;
+            }
+            .edadcom-support-page .btnx{
+                  font-weight: 500;
+            }
+            .edadcom-support-page .btn-primaryx{
+              border: none;
+              box-shadow: none;
+            }
+            .edadcom-support-page .btn-primaryx:hover{
+              background-color: #F26122;
+              color: #fff;
+            }
+            @media (max-width: 600px){
+              .edadcom-support-page .hero h1{
+                font-size: 22px;
+              }
+              .edadcom-support-page .hero-lead{
+                font-size: 13px;
+              }
+            }
+            img.o_we_custom_image {
+                border-radius: 8px;
+            }
+            
+            .edadcom-support-page .scope{
+              padding: 0px;
+              background: none;
+              border: none;
+            }
+            .edadcom-support-page .scope-grid{
+              border: none;
+              gap: 16px;
+            }
+            .edadcom-support-page .scope-item{
+              border: 1px solid #E2E8F0;
+              border-radius: 16px;
+              transition: transform 0.5s ease
+            }
+            .edadcom-support-page .scope-item:hover{
+              transform: translateY(-8px);
+            }
+            
+            @media (max-width: 640px){
+              .edadcom-support-page .scope-item:first-child{
+                border-top: 1;
+              }
+              .edadcom-support-page .scope-item, .edadcom-support-page .scope-item+.scope-item, .edadcom-support-page .scope-item:nth-child(3), .edadcom-support-page .scope-item:nth-child(4){
+                  border: 1px solid #E2E8F0 !important;
+                  padding: 20px !important;
+                }
+            }
+            
+            .edadcom-support-page .scope-icon{
+              width: 40px;
+              height: 40px;
+            }
+            
+            .edadcom-support-page .form-head h2{
+              font-size: 28.16px;
+            }
+            @media (max-width: 600px){
+              .edadcom-support-page .hero-lead{
+                font-size: 11px;
+              }
+              .edadcom-support-page .hero h1{
+                font-size: 17px;
+              }
+              .edadcom-support-page .eyebrow{
+                height: fit-content !important;
+                border: none;
+                padding: 0px;
+              }
+              .edadcom-support-page .form-head h2{
+                font-size: 20px;
+              }
+              .edadcom-support-page .hero-actions{
+                flex-wrap: nowrap;
+              }
+              .edadcom-support-page .btnx{
+                min-height: 40px;
+                padding: 0 10px;
+                gap: 4px;
+                font-size: 11px;
+              }
+              .edadcom-support-page .hero {
+                  padding: 28px 0 20px;
+              }
+              .edadcom-support-page .section-head h2{
+                font-size: 17px;
+              }
+              .edadcom-support-page .section-head p{
+                font-size: 12px;
+              }
+              .edadcom-support-page .scope-item, .edadcom-support-page .scope-item+.scope-item, .edadcom-support-page .scope-item:nth-child(3), .edadcom-support-page .scope-item:nth-child(4){
+                padding: 16px !important;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                text-align: center;
+              }
+              .edadcom-support-page .scope-item h3{
+                font-size: 14px;
+              }
+              .edadcom-support-page .scope-item p{
+                font-size: 12px;
+              }
+            }
+            
+            .edadcom-support-page .helpdesk-slot .s_website_form_label,
+            .edadcom-support-page .order-field label{
+              font-size: 16px !important;
+              font-weight: 600 !important;
+              color: #000000 !important;
+            }
+            .s_website_form[data-vcss="001"] span.s_website_form_mark{
+              font-size: 20px !important;
+              color: #000000 !important;
+            }
+            .edadcom-support-page .process-kicker{
+              font-size: 13px;
+              font-weight: 700;
+              color: #F26122;
+            }
+            .edadcom-support-page .process-note strong{
+              font-weight: 700;
+            }
+            .edadcom-support-page .upload-copy strong{
+              font-size: 13px;
+              font-weight: 700;
+            }
+            .edadcom-support-page .upload-action{
+              font-weight: 700;
+              color: #F26122;
+            }
+            .edadcom-support-page .upload-symbol{
+              font-size: 20px;
+              color: #F26122;
+            }
+            .edadcom-support-page .helpdesk-slot .s_website_form_send, .edadcom-support-page .helpdesk-slot button[type="submit"]{
+              min-width: fit-content !important;
+              padding: 0 20px !important;
+              border: none !important;
+              border-radius: 8px !important;
+              font-size: 14px !important;
+              font-weight: 700 !important;
+              box-shadow: none !important;
+            }
+            .edadcom-support-page .helpdesk-slot .s_website_form_send, .edadcom-support-page .helpdesk-slot button[type="submit"]:hover{
+              background: #F26122 !important;
+            }
+            .edadcom-support-page .contact-item strong{
+              font-weight: 700;
+            }
+            
+            .edadcom-support-page .contact{
+              padding: 42px 0px 0px;
+            }
+            .edadcom-support-page .hero{
+              padding: 20px 0px 54px;
+            }
+            
+            .edadcom-support-page .social-row{
+              justify-content: flex-start;
+              padding-top: 0px;
+            }
+            
+            .edadcom-support-page .order-field input:focus{
+              outline: none;
+              border-color: #F26426;
+              box-shadow: 0 0 0 3px rgba(242, 100, 38, 0.15);
+            }
+        </style>
+    </t>
+</t>

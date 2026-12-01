@@ -1,0 +1,283 @@
+<t name="Payment" t-name="website_sale.payment">
+        <t t-call="website_sale.checkout_layout">
+            <t t-set="additional_title">المتجر - اختر طريقة الدفع</t>
+            <t t-set="redirect" t-valuef="/shop/payment"/>
+            <t t-set="oe_structure">
+                <!-- This is the drag-and-drop area for website building blocs at the end of each
+                     checkout page. This is append at the of the page in `checkout_layout`. The
+                     templates created in the database to store blocs are hooked using XPath on the
+                     `oe_struture` element ID. Therefore, we can't use dynamic IDs (like with
+                     t-att-id) and each template needs to define a div element. -->
+                <div class="oe_structure" id="oe_structure_website_sale_payment_2"/>
+            </t>
+            <div class="col-12" t-if="errors">
+                <t t-set="hide_payment_button" t-value="True"/>
+                <t t-foreach="errors" t-as="error">
+                    <div class="alert alert-danger" t-if="error" role="alert">
+                        <h4>
+                            <t t-esc="error[0]"/>
+                        </h4>
+                        <t t-esc="error[1]"/>
+                    </div>
+                </t>
+            </div>
+            <h3 class="mb-4 text-xl text-[#000000] font-semibold capitalize confirm-order">تأكيد الطلب</h3>
+            <div id="address_on_payment" class="mb-4">
+                <t t-call="website_sale.address_on_payment"/>
+            </div>
+            <div class="oe_structure clearfix mt-3" id="oe_structure_website_sale_payment_1"/>
+
+            <t t-if="not errors and website_sale_order.amount_total" name="website_sale_non_free_cart">
+                <div t-if="payment_methods_sudo or tokens_sudo" id="payment_method" class="o_not_editable mt-4">
+                    <t t-call="payment.form"/>
+                </div>
+                <div t-else="" class="alert alert-warning mt-4">
+                    <t t-set="hide_payment_button" t-value="True"/>
+                    <strong>لم نتمكن من العثور على خيار دفع مناسب.</strong><br/>
+                    <div t-if="not request.env.is_admin()">
+                        إذا كنت تظن أن هذا خطأ، يرجى التواصل مع مدير الموقع الإلكتروني.
+                    </div>
+                    <div class="mt-2" groups="base.group_system">
+                        <a t-if="request.env.company.country_id.is_stripe_supported_country" t-attf-href="/web#action=#{action_activate_stripe_id}" role="button" class="btn btn-primary" t-out="'ACTIVATE STRIPE'"/>
+                        <div t-else="" class="d-inline" title="Stripe Connect غير متاح في دولتك. يرجى استخدام مزود دفع آخر.">
+                            <button t-out="'ACTIVATE STRIPE'" class="btn btn-primary" disabled="true"/>
+                        </div>
+                        <a role="button" class="btn-link alert-warning ps-2" t-attf-href="/web#action=#{payment_action_id}">
+                            <strong><i class="oi oi-arrow-right"/> عرض البدائل</strong>
+                        </a>
+                    </div>
+                </div>
+            </t>
+            <style>
+                /*Start Paymant Style Update*/
+                .o_website_sale_checkout .o_wizard .o_wizard_steplabel{
+                    padding: 0px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #F26426;
+                }
+                .o_website_sale_checkout .o_wizard .fa-angle-right, .o_website_sale_checkout .o_wizard .fa-angle-left{
+                    color: #8A8C8F !important;
+                }
+                .o_website_sale_checkout .o_wizard .o_wizard_step_active .o_wizard_steplabel{
+                    background: none !important;
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #BEBFC1;
+                }
+                
+                .edc-pay-addresses__track {
+                  overflow: visible !important;
+                  display: block !important;
+                  height: auto !important;
+                  max-height: none !important;
+                  width: auto !important;
+                  margin: 0 !important;
+                  padding: 0 !important;
+                }
+
+                .edc-pay-addresses__head {
+                  display: flex !important;
+                  align-items: center !important;
+                  justify-content: space-between !important;
+                  margin-bottom: 20px !important;
+                  padding-right: 180px !important; 
+                }
+                
+                .edc-pay-addresses__title {
+                  display: flex !important;
+                  align-items: center !important;
+                  gap: 10px !important;
+                  font-size: 18px !important;
+                  font-weight: 700 !important;
+                  color: #111827 !important;
+                  margin: 0 !important;
+                }
+                
+                .edc-pay-addresses__title::before {
+                  content: "" !important;
+                  display: inline-block !important;
+                  width: 36px !important;
+                  height: 36px !important;
+                  background-color: #fff4ed !important;
+                  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e05822' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'%3E%3C/path%3E%3Ccircle cx='12' cy='10' r='3'%3E%3C/circle%3E%3C/svg%3E") !important;
+                  background-repeat: no-repeat !important;
+                  background-position: center !important;
+                  background-size: 20px !important;
+                  border-radius: 10px !important;
+                  flex-shrink: 0 !important;
+                }
+                
+                .edc-pay-addresses__item--add {
+                  position: absolute !important;
+                  top: -60px !important;
+                  right: 0px !important;
+                  z-index: 10 !important;
+                }
+                
+                
+                .edc-pay-addresses__add {
+                      display: inline-flex !important;
+                      align-items: center !important;
+                      padding: 8px 16px !important;
+                      border-radius: 8px !important;
+                      font-size: 14px !important;
+                      font-weight: 500 !important;
+                      max-height: 56px !important;
+                      border-color: #F26426;
+                }
+                .edc-pay-addresses__add .edc-ico{
+                    background: none !important;
+                }
+                
+                .edc-pay-addresses__add .edc-ico,
+                .edc-pay-addresses .edc-pay-addresses__add .edc-ico{
+                    padding: 0px !important;
+                    margin-top: 4px !important;
+                }
+
+                .edc-pay-addresses__add:hover{
+                    background: white !important;
+                    color: #F26426;
+                }
+                .edc-eta {
+                    margin-top: 30px;
+                }
+
+                .edc-eta__label,
+                .edc-eta__date,
+                .edc-eta__cutoff-n,
+                .edc-eta__meta{
+                    font-size: 15px;
+                    font-weight: 500;
+                    color: #F26426;
+                }
+                .edc-eta__label{
+                    color: #0F172A;
+                }
+                .edc-eta__date{
+                    color: #F26426;
+                }
+                .edc-eta__date{
+                    text-decoration: underline;
+                }
+                .edc-eta__meta{
+                    color: #475569;
+                }
+                
+                /*Purchase for a company*/
+                .edc-company-purchase__toggle .form-check-input{
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 4px;
+                  border-color: #CBD5E1;
+                  flex: 0 0 16px !important;
+                }
+                .edc-company-purchase__title{
+                  font-weight: bold;
+                  color: #0F172A;
+                }
+                .edc-company-purchase__note{
+                  color: #64748B;
+                }
+                
+                /*delivery_carrier*/
+                #delivery_carrier,
+                #payment_method{
+                  background-color: #ffffff;
+                  padding: 24px;
+                  border: 1px solid #E2E8F0;
+                  border-radius: 16px;
+                  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                }
+                #delivery_carrier h4,
+                #payment_method h4{
+                  margin-top: 0px !important;
+                  font-size: 16px;
+                  font-weight: bold;
+                  color: #0F172A;
+                }
+       
+                #delivery_carrier #delivery_method ul,
+                #payment_method ul{
+                  border: none !important;
+                  box-shadow: none !important;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  overflow: unset;
+                }
+                
+                #delivery_carrier #delivery_method ul li,
+                #payment_method ul li{
+                  border: 1px solid #E2E8F0 !important;
+                  border-radius: 12px !important;
+                  background-color: #ffffff;
+                  border-color: #E2E8F0 !important;
+                }
+                
+                #delivery_carrier #delivery_method ul li input{
+                  width: 16px;
+                  height: 16px;
+                  border: 1px solid #CBD5E1;
+                  border-radius: 16px;
+                }
+                
+                .o_website_sale_checkout #o_payment_form_options .list-group, .o_website_sale_checkout .o_payment_form .list-group{
+                    overflow: unset !important;
+                }
+                .o_website_sale_checkout #payment_method .list-group-item, .o_website_sale_checkout #payment_method .o_outline{
+                    border-color: #E2E8F0 !important;
+                }
+                
+                /*edadcom-card-summary*/
+                #cart_total .edadcom-summary-title{
+                  display: none !important;
+                }
+                .heading-coupon{
+                  text-align: start;
+                  font-size: 16px;
+                  font-weight: 500;
+                  color: #57595B;
+                }
+                
+                .o_website_sale_checkout .coupon_form .form-control, .o_website_sale_checkout form[name="coupon_code"] .form-control{
+                    border-top-left-radius: 8px !important;
+                    border-bottom-left-radius: 8px !important;
+                }
+                .form-control{
+                  font-size: 14px !important;
+                  color: #8A8C8F !important;
+                }
+                .input-group a{
+                    background-color: #F26426 !important;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    border-top-right-radius: 8px;
+                    border-bottom-right-radius: 8px;
+                    color: #fff;
+                }
+                
+                
+                html:lang(ar) .edc-pay-addresses__item--add {
+                    left: 0px !important;
+                }
+                html:lang(ar) .edc-pay-addresses__head{
+                    padding-right: 0px !important;
+                }
+                html:lang(ar) .edc-pay-addresses__item--add{
+                    right: unset !important;
+                }
+                @media (max-width: 992px){
+                    .o_website_sale_checkout #o_wsale_total_accordion .o_total_card, .o_website_sale_checkout #o_cart_summary .o_total_card{
+                        padding: 16px !important;
+                    }
+                }
+                .o_edadcom_tamara_widget{
+                  display: none;
+                }
+                /*End Paymant Style Update*/
+            </style>
+        </t>
+    </t>

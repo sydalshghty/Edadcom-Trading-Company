@@ -1,0 +1,821 @@
+<t t-name="website.our-stores">
+<t t-call="website.layout">
+<t t-set="is_ar" t-value="request.env.lang and request.env.lang.startswith('ar')"/>
+
+<div id="wrap" class="oe_structure oe_empty edadcom-stores-page container my-4" t-att-dir="'rtl' if is_ar else 'ltr'">
+    
+    <!-- Title & Search Bar -->
+    <section class="store-finder-header mb-4">
+        <h2 class="store-page-title">
+            <t t-if="is_ar">ابحث عن أحد فروعنا</t>
+            <t t-else="">Find a store</t>
+        </h2>
+        
+        <div class="search-box-wrapper">
+            <img src="https://www.edadcom.com/web/image/383513-0f7f5f98/search-icon.svg?height=256" alt="search-icon" fetchpriority="high" loading="eager"/>
+            <input type="text" id="storeSearchInput" class="store-search-input" t-att-placeholder="'ابحث عن فرع أو مدينة...' if is_ar else 'Search for a store'"/>
+        </div>
+    </section>
+
+    <!-- Main Layout Grid -->
+    <div class="stores-grid-layout">
+        
+        <!-- Left Column: Branches Directory -->
+        <aside class="branches-sidebar" id="branchesList">
+            
+            <!-- Branch 1: Alreel -->
+            <div class="branch-item is-active" data-index="0" data-search="riyadh الرياض alreel الريل طريق عمر بن الخطاب">
+                <div class="branch-item-top">
+                    <div class="branch-title-wrap">
+                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                        <span class="branch-city-name"><t t-if="is_ar">الرياض - فرع الريل</t><t t-else="">Riyadh - Alreel</t></span>
+                    </div>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                    </a>
+                </div>
+                <p class="branch-short-address">
+                    <t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t>
+                    <t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t>
+                </p>
+                <div class="branch-item-footer">
+                    <span class="status-indicator branch-status-label" data-status-index="0"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                </div>
+            </div>
+
+            <!-- Branch 2: Thulaim -->
+            <div class="branch-item" data-index="1" data-search="riyadh الرياض thulaim ثليم شارع عمر المختار">
+                <div class="branch-item-top">
+                    <div class="branch-title-wrap">
+                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                        <span class="branch-city-name"><t t-if="is_ar">الرياض - فرع ثليم</t><t t-else="">Riyadh - Thulaim</t></span>
+                    </div>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                    </a>
+                </div>
+                <p class="branch-short-address">
+                    <t t-if="is_ar">شارع عمر المختار، حي ثليم، الرياض</t>
+                    <t t-else="">Omar Al Mukhtar St, Thulaim, Riyadh</t>
+                </p>
+                <div class="branch-item-footer">
+                    <span class="status-indicator branch-status-label" data-status-index="1"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                </div>
+            </div>
+
+            <!-- Branch 3: Jeddah - Al Baladiah -->
+            <div class="branch-item" data-index="2" data-search="jeddah جدة al baladiah البلدية طريق الستين">
+                <div class="branch-item-top">
+                    <div class="branch-title-wrap">
+                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                        <span class="branch-city-name"><t t-if="is_ar">جدة - فرع البلدية</t><t t-else="">Jeddah - Al Baladiah</t></span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/qtTg3upPimNQbpiS6" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                    </a>
+                </div>
+                <p class="branch-short-address">
+                    <t t-if="is_ar">طريق الستين، البلدية، جدة 23334</t>
+                    <t t-else="">Al Sittin Rd, Al Baladiah District, Jeddah 23334</t>
+                </p>
+                <div class="branch-item-footer">
+                    <span class="status-indicator branch-status-label" data-status-index="2"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                </div>
+            </div>
+
+            <!-- Branch 4: Jeddah - Al Nakheel -->
+            <div class="branch-item" data-index="3" data-search="jeddah جدة al nakheel النخيل">
+                <div class="branch-item-top">
+                    <div class="branch-title-wrap">
+                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                        <span class="branch-city-name"><t t-if="is_ar">جدة - فرع النخيل</t><t t-else="">Jeddah - Al Nakheel</t></span>
+                    </div>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                    </a>
+                </div>
+                <p class="branch-short-address">
+                    <t t-if="is_ar">حي النخيل، جدة</t>
+                    <t t-else="">Al Nakheel District, Jeddah</t>
+                </p>
+                <div class="branch-item-footer">
+                    <span class="status-indicator branch-status-label" data-status-index="3"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                </div>
+            </div>
+
+            <!-- Branch 5: Dammam -->
+            <div class="branch-item" data-index="4" data-search="dammam الدمام al muhammadiyah المحمدية">
+                <div class="branch-item-top">
+                    <div class="branch-title-wrap">
+                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                        <span class="branch-city-name"><t t-if="is_ar">الدمام - فرع المحمدية</t><t t-else="">Dammam - Al Muhammadiyah</t></span>
+                    </div>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                    </a>
+                </div>
+                <p class="branch-short-address">
+                    <t t-if="is_ar">حي المحمدية، الدمام</t>
+                    <t t-else="">Al Muhammadiyah District, Dammam</t>
+                </p>
+                <div class="branch-item-footer">
+                    <span class="status-indicator branch-status-label" data-status-index="4"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                </div>
+            </div>
+
+            <div id="noBranchFound" class="no-branch-msg d-none">
+                <i class="fa fa-info-circle"/> 
+                <t t-if="is_ar">لا توجد فروع مطابقة للبحث</t>
+                <t t-else="">No branches found matching your search</t>
+            </div>
+        </aside>
+
+        <!-- Right Column: Interactive Map + Interactive Details Section -->
+        <main class="branch-view-area">
+            
+            <!-- Map Container -->
+            <div class="map-shell">
+                <!--
+                <button type="button" class="map-reset-btn" id="mapResetBtn">
+                    <i class="fa fa-expand"/> 
+                    <t t-if="is_ar">عرض جميع الفروع</t>
+                    <t t-else="">View all branches</t>
+                </button>-->
+                
+                <iframe id="mapResetBtn" src="https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" t-att-title="'خريطة فروع عددكم' if is_ar else 'Edadcom branches map'">
+                </iframe>
+            </div>
+
+            <!-- Detailed Info Box -->
+            <div class="branch-detail-panel" id="branchDetailPanel">
+                
+                <!-- Panel Header -->
+                <div class="detail-panel-header">
+                    <span class="status-indicator" id="detailStatus"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                    <span class="details-badge"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t></span>
+                </div>
+
+                <!-- Detail Body -->
+                <div class="detail-panel-body">
+                    
+                    <!-- Working Hours -->
+                    <div class="detail-row">
+                        <div class="detail-row-header">
+                            <img src="https://www.edadcom.com/web/image/384273-7ff72ebe/clock-icon.svg?height=256" alt="working-hours-icon" fetchpriority="high" loading="eager"/>
+                            <span class="detail-title"><t t-if="is_ar">أوقات العمل</t><t t-else="">Working Hours</t></span>
+                        </div>
+                        <div class="detail-row-content">
+                            <p class="days-text" id="detailDays"><t t-if="is_ar">السبت - الخميس</t><t t-else="">Saturday- Thursday</t></p>
+                            <p class="time-text" id="detailTime"><t t-if="is_ar">8:00 صباحاً - 9:00 مساءً</t><t t-else="">8:00 AM - 9:00 PM</t></p>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="detail-row">
+                        <div class="detail-row-header">
+                            <img src="https://www.edadcom.com/web/image/384274-bb49e173/mobile-phone-icon.svg?height=256" alt="phone-icon" fetchpriority="high" loading="eager"/>
+                            <span class="detail-title"><t t-if="is_ar">رقم الهاتف</t><t t-else="">Phone Number</t></span>
+                        </div>
+                        <div class="detail-row-content">
+                            <a href="tel:920011599" id="detailPhone" class="detail-link-text">+966 9200 11599</a>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="detail-row">
+                        <div class="detail-row-header">
+                            <img src="https://www.edadcom.com/web/image/384275-906d1709/marker-pin-icon.svg?height=256" alt="location-icon" fetchpriority="high" loading="eager"/>
+                            <span class="detail-title"><t t-if="is_ar">الموقع</t><t t-else="">Location</t></span>
+                        </div>
+                        <div class="detail-row-content">
+                            <p class="address-text" id="detailAddress"><t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t><t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t></p>
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" id="detailDirectionsUrl" class="get-directions-btn">
+                                <t t-if="is_ar">الحصول على الاتجاهات</t><t t-else="">Get Directions</t>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Stylesheet -->
+    <style>
+        .edadcom-stores-page {
+            --primary-orange: #F26426;
+            --primary-orange-hover: #D9531E;
+            --light-peach: #FDF2EC;
+            --card-border: #E8ECEF;
+            --text-dark: #1E2328;
+            --text-muted: #64748B;
+            max-width: 1440px !important;
+        }
+
+        /*Search-Input*/
+        .store-page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0C0D0D;
+            margin-bottom: 16px;
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background-color: #F2F2F3;
+            border-radius: 8px;
+            padding: 0 8px;
+            height: 48px;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .search-box-wrapper:focus-within {
+            background-color: #ffffff;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(237, 99, 40, 0.15);
+        }
+
+        .store-search-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 400;
+            color: #8A8C8F;
+        }
+
+        .store-search-input::placeholder {
+            color: #8A8C8F;
+            padding-left: 4px;
+        }
+        
+        @media (max-width: 650px){
+            .store-search-input{
+                font-size: 14px;
+            }
+        }
+        @media (max-width: 768px) {
+            .branches-sidebar{
+                max-height: 820px;
+                overflow-y: auto;
+            }
+        }
+
+        /* Layout Grid */
+        .stores-grid-layout {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        /* Sidebar - Branch Cards */
+        .branches-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .branch-item {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .branch-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .branch-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .branch-city-name {
+            color: var(--primary-orange);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .branch-short-address {
+            color: #57595B;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 0px;
+        }
+
+        /* Item Bottom Bar (Open / Details) */
+        .branch-item-footer {
+            background-color: #FEEEE7;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Status Indicator (Open / Closed) */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-orange);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .status-indicator .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            display: inline-block;
+            background-color: #1A9849;
+            transition: background-color 0.2s;
+        }
+
+        .status-indicator.is-closed .dot {
+            background-color: red !important;
+        }
+
+        .status-indicator.is-closed .status-text {
+            color: #DC2626;
+        }
+
+        .details-link {
+            color: var(--primary-orange);
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .fa{
+          font-size: 22px;
+          color: #57595B;
+        }
+
+        .no-branch-msg {
+            padding: 24px;
+            text-align: center;
+            color: #94A3B8;
+            font-size: 14px;
+            background: #F8FAFC;
+            border-radius: 12px;
+        }
+
+
+        /* Right Area */
+        .branch-view-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Map Container Shell */
+        .map-shell {
+            position: relative;
+            overflow: hidden;
+            height: 420px;
+            min-height: 420px;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            background: #E9EDF0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .map-shell iframe {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 100% !important;
+            border: 0 !important;
+            display: block;
+        }
+
+        .map-reset-btn {
+            position: absolute;
+            z-index: 5;
+            top: 14px;
+            inset-inline-end: 14px;
+            min-height: 36px;
+            padding: 0 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1E293B;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .map-reset-btn:hover {
+            background-color: var(--light-peach);
+            color: var(--primary-orange);
+            border-color: var(--primary-orange);
+        }
+
+        /* Detail Box Panel */
+        .branch-detail-panel {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .detail-panel-header {
+            background-color: #FEEEE7;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .details-badge {
+            color: var(--primary-orange);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .detail-panel-body {
+            padding: 8px 20px;
+        }
+
+        .detail-row {
+            padding: 16px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-title {
+            color: #0C0D0D;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .detail-row-content {
+            padding-inline-start: 24px;
+        }
+
+        .days-text {
+            color: #57595B;
+            font-size: 16px;
+            margin-bottom: 2px;
+            font-weight: 500;
+        }
+
+        .time-text {
+            color: #57595B;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+
+        /* Phone Link - Force correct LTR layout */
+        .detail-link-text {
+            color: #57595B;
+            font-size: 16px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            direction: ltr !important;
+            unicode-bidi: embed;
+            text-align: left;
+        }
+
+        .address-text {
+            color: #57595B;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .get-directions-btn {
+            color: var(--primary-orange) !important;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.2s;
+        }
+        
+        .branch-item.is-active{
+            border-color: #F26426;
+        }
+
+        @media (max-width: 991px) {
+            .stores-grid-layout {
+                grid-template-columns: 1fr;
+            }
+            .branches-sidebar {
+                max-height: 450px;
+            }
+            .map-shell {
+                min-height: 300px;
+                height: 300px;
+            }
+        }
+        @media (max-width: 650px){
+            .map-shell {
+                height: 220px;
+                min-height: 220px !important;
+            }
+        }
+        
+        
+        
+    </style>
+
+    <!-- JavaScript wrapped in CDATA for safe XML Parsing -->
+    <script type="text/javascript">
+    //
+        (function () {
+            var overviewMap = 'https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed';
+            
+            // 0: Sun, 1: Mon, 2: Tue, 3: Wed, 4: Thu, 5: Fri, 6: Sat
+            var branchesData = [
+                {
+                    city_ar: "الرياض - فرع الريل",
+                    city_en: "Riyadh - Alreel Branch",
+                    address_ar: "طريق عمر بن الخطاب، الريل، الرياض 12645",
+                    address_en: "Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645",
+                    days_ar: "السبت - الخميس",
+                    days_en: "Saturday- Thursday",
+                    time_ar: "8:00 صباحاً - 9:00 مساءً",
+                    time_en: "8:00 AM - 9:00 PM",
+                    phone: "+966 9200 11599",
+                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                    startMin: 8 * 60,            // 8:00
+                    endMin: 21 * 60,            // 21:00
+                    query: "24.6415977,46.7220875",
+                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875"
+                },
+                {
+                    city_ar: "الرياض - فرع ثليم",
+                    city_en: "Riyadh - Thulaim Branch",
+                    address_ar: "شارع عمر المختار، حي ثليم، الرياض",
+                    address_en: "Omar Al Mukhtar St, Thulaim, Riyadh",
+                    days_ar: "الأحد - الخميس",
+                    days_en: "Sunday- Thursday",
+                    time_ar: "7:30 صباحاً - 9:30 مساءً",
+                    time_en: "7:30 AM - 9:30 PM",
+                    phone: "+966 54 305 0282",
+                    workDays: [0, 1, 2, 3, 4],    // Sun - Thu
+                    startMin: 7 * 60 + 30,       // 7:30
+                    endMin: 21 * 60 + 30,        // 21:30
+                    query: "24.6429465,46.7262959",
+                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959"
+                },
+                {
+                    city_ar: "جدة - فرع البلدية",
+                    city_en: "Jeddah - Al Baladiah Branch",
+                    address_ar: "طريق الستين، البلدية، جدة 23334",
+                    address_en: "Al Sittin Rd, Al Baladiah District, Jeddah 23334",
+                    days_ar: "السبت - الخميس",
+                    days_en: "Saturday- Thursday",
+                    time_ar: "8:00 صباحاً - 8:00 مساءً",
+                    time_en: "8:00 AM - 8:00 PM",
+                    phone: "+966 55 401 2315",
+                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                    startMin: 8 * 60,            // 8:00
+                    endMin: 20 * 60,            // 20:00
+                    query: "شركة عددكم التجارية جدة Edadcom Trading Co, طريق الستين, البلدية, جدة 23334",
+                    maps_url: "https://maps.app.goo.gl/qtTg3upPimNQbpiS6"
+                },
+                {
+                    city_ar: "جدة - فرع النخيل",
+                    city_en: "Jeddah - Al Nakheel Branch",
+                    address_ar: "حي النخيل، جدة",
+                    address_en: "Al Nakheel District, Jeddah",
+                    days_ar: "السبت - الخميس",
+                    days_en: "Saturday- Thursday",
+                    time_ar: "6:00 صباحاً - 8:00 مساءً",
+                    time_en: "6:00 AM - 8:00 PM",
+                    phone: "+966 9200 11599",
+                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                    startMin: 6 * 60,            // 6:00
+                    endMin: 20 * 60,            // 20:00
+                    query: "21.5186413,39.2508771",
+                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771"
+                },
+                {
+                    city_ar: "الدمام - فرع المحمدية",
+                    city_en: "Dammam - Al Muhammadiyah Branch",
+                    address_ar: "حي المحمدية، الدمام",
+                    address_en: "Al Muhammadiyah District, Dammam",
+                    days_ar: "السبت - الخميس",
+                    days_en: "Saturday- Thursday",
+                    time_ar: "8:00 صباحاً - 8:00 مساءً",
+                    time_en: "8:00 AM - 8:00 PM",
+                    phone: "+966 13 837 0000",
+                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                    startMin: 8 * 60,            // 8:00
+                    endMin: 20 * 60,            // 20:00
+                    query: "26.4455411,50.0566735",
+                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735"
+                }
+            ];
+
+            // Helper to check if branch is currently open (Saudi Arabia Time UTC+3)
+            function isBranchOpen(branch) {
+                try {
+                    var saudiDate = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Riyadh" }));
+                    var currentDay = saudiDate.getDay();
+                    var currentMinutes = saudiDate.getHours() * 60 + saudiDate.getMinutes();
+
+                    var isDayAllowed = branch.workDays.indexOf(currentDay) !== -1;
+                    var isTimeAllowed = currentMinutes &gt;= branch.startMin &amp;&amp; currentMinutes &lt; branch.endMin;
+
+                    return isDayAllowed &amp;&amp; isTimeAllowed;
+                } catch (e) {
+                    return true;
+                }
+            }
+
+            function initStoresPage() {
+                var root = document.querySelector('.edadcom-stores-page');
+                if (!root) return;
+
+                var isAr = root.getAttribute('dir') === 'rtl';
+                var searchInput = root.querySelector('#storeSearchInput');
+                var branchItems = root.querySelectorAll('.branch-item');
+                var noBranchMsg = root.querySelector('#noBranchFound');
+                var mapIframe = root.querySelector('#edadcomBranchesMap');
+                var resetBtn = root.querySelector('#mapResetBtn');
+                
+                var detailDays = root.querySelector('#detailDays');
+                var detailTime = root.querySelector('#detailTime');
+                var detailPhone = root.querySelector('#detailPhone');
+                var detailAddress = root.querySelector('#detailAddress');
+                var detailDirectionsUrl = root.querySelector('#detailDirectionsUrl');
+                var detailStatus = root.querySelector('#detailStatus');
+
+                // Initialize all branch badges (Open/Closed status)
+                function updateAllStatusBadges() {
+                    branchesData.forEach(function (branch, idx) {
+                        var open = isBranchOpen(branch);
+                        var statusElements = root.querySelectorAll('.branch-status-label[data-status-index="' + idx + '"]');
+                        
+                        statusElements.forEach(function (el) {
+                            var textSpan = el.querySelector('.status-text');
+                            if (open) {
+                                el.classList.remove('is-closed');
+                                if (textSpan) textSpan.textContent = isAr ? 'مفتوح' : 'Open';
+                            } else {
+                                el.classList.add('is-closed');
+                                if (textSpan) textSpan.textContent = isAr ? 'مغلق' : 'Closed';
+                            }
+                        });
+                    });
+                }
+
+                // Update detail card &amp; map
+                function updateDetailsAndMap(index) {
+                    var data = branchesData[index];
+                    if (!data) return;
+
+                    // Update Map
+                    if (mapIframe &amp;&amp; data.query) {
+                        mapIframe.src = 'https://www.google.com/maps?q=' + encodeURIComponent(data.query) + '&amp;z=16&amp;output=embed';
+                    }
+
+                    // Update Status in detail box
+                    var open = isBranchOpen(data);
+                    if (detailStatus) {
+                        var statusText = detailStatus.querySelector('.status-text');
+                        if (open) {
+                            detailStatus.classList.remove('is-closed');
+                            if (statusText) statusText.textContent = isAr ? 'مفتوح' : 'Open';
+                        } else {
+                            detailStatus.classList.add('is-closed');
+                            if (statusText) statusText.textContent = isAr ? 'مغلق' : 'Closed';
+                        }
+                    }
+
+                    // Update Info in Details Panel
+                    if (detailDays) detailDays.textContent = isAr ? data.days_ar : data.days_en;
+                    if (detailTime) detailTime.textContent = isAr ? data.time_ar : data.time_en;
+                    if (detailPhone) {
+                        detailPhone.textContent = data.phone;
+                        detailPhone.setAttribute('href', 'tel:' + data.phone.replace(/[\s\+]/g, ''));
+                    }
+                    if (detailAddress) detailAddress.textContent = isAr ? data.address_ar : data.address_en;
+                    if (detailDirectionsUrl) detailDirectionsUrl.setAttribute('href', data.maps_url);
+
+                    // Active highlight state
+                    branchItems.forEach(function(item) {
+                        item.classList.remove('is-active');
+                    });
+
+                    var currentItem = root.querySelector('.branch-item[data-index="' + index + '"]');
+                    if (currentItem) {
+                        currentItem.classList.add('is-active');
+                    }
+                }
+
+                // Initial status run
+                updateAllStatusBadges();
+                updateDetailsAndMap(0);
+
+                // Branch card click handler
+                branchItems.forEach(function (item) {
+                    item.addEventListener('click', function (e) {
+                        if (e.target.closest('.branch-nav-btn')) return;
+
+                        var index = parseInt(this.getAttribute('data-index'), 10);
+                        updateDetailsAndMap(index);
+
+                        if (window.innerWidth &lt; 992 &amp;&amp; mapIframe) {
+                            mapIframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    });
+                });
+
+                // Reset Map Button Handler
+                if (resetBtn &amp;&amp; mapIframe) {
+                    resetBtn.addEventListener('click', function () {
+                        mapIframe.src = overviewMap;
+                        branchItems.forEach(function(item) {
+                            item.classList.remove('is-active');
+                        });
+                    });
+                }
+
+                // Live search filter
+                if (searchInput) {
+                    searchInput.addEventListener('input', function () {
+                        var query = this.value.trim().toLowerCase();
+                        var visibleCount = 0;
+
+                        branchItems.forEach(function (card) {
+                            var searchKeywords = (card.getAttribute('data-search') || '').toLowerCase();
+                            var cardText = card.textContent.toLowerCase();
+
+                            if (searchKeywords.indexOf(query) !== -1 || cardText.indexOf(query) !== -1) {
+                                card.style.display = 'flex';
+                                visibleCount++;
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
+
+                        if (noBranchMsg) {
+                            if (visibleCount === 0) {
+                                noBranchMsg.classList.remove('d-none');
+                            } else {
+                                noBranchMsg.classList.add('d-none');
+                            }
+                        }
+                    });
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initStoresPage);
+            } else {
+                initStoresPage();
+            }
+        })();
+    //
+    </script>
+</div>
+</t>
+</t>

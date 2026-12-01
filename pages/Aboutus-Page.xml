@@ -1,0 +1,469 @@
+<t t-name="website.aboutus-1">
+    <t t-call="website.layout">
+        <t t-set="is_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
+        <t t-set="additional_title" t-value="'من نحن | شركة عددكم التجارية' if is_ar else 'About Us | Edadcom Trading Company'"/>
+
+        <div id="wrap" class="oe_structure oe_empty edadcom-about-v18" t-att-dir="'rtl' if is_ar else 'ltr'">
+            <style>
+                .edadcom-about-v18{
+                    --orange:#F26426;
+                    --orange-dark:#D95720;
+                    --orange-soft:#FFF5EF;
+                    --silver:#BFC3CA;
+                    --silver-deep:#8E969D;
+                    --silver-mid:#D9DDE1;
+                    --silver-soft:#F1F3F4;
+                    --silver-frost:#F7F8F9;
+                    --ink:#22282D;
+                    --text:#4A5259;
+                    --muted:#707980;
+                    --line:#E2E5E7;
+                    --white:#FFFFFF;
+                    --shell:1320px;
+                    color:var(--text);
+                    background:var(--white);
+                }
+                .edadcom-about-v18 *{box-sizing:border-box}
+                .edadcom-about-v18 .shell{width:min(var(--shell),calc(100% - 48px));margin-inline:auto}
+                html[lang^="ar"] .edadcom-about-v18,html[dir="rtl"] .edadcom-about-v18{font-family:"Tajawal","Noto Sans Arabic",Arial,sans-serif}
+                html[lang^="en"] .edadcom-about-v18{font-family:Inter,"Segoe UI",Arial,sans-serif}
+                .edadcom-about-v18 img{display:block;max-width:100%}
+                .edadcom-about-v18 figure{margin:0}
+                .edadcom-about-v18 a{text-decoration:none}
+                .edadcom-about-v18 button{font:inherit}
+                .edadcom-about-v18 h1,.edadcom-about-v18 h2,.edadcom-about-v18 h3,.edadcom-about-v18 p{margin-top:0}
+                .edadcom-about-v18 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--orange-dark);font-size:13px;font-weight:800}
+                .edadcom-about-v18 .eyebrow:before{content:"";width:28px;height:2px;border-radius:20px;background:var(--orange)}
+                .edadcom-about-v18 .title-xl{margin:16px 0 0;color:var(--ink);font-size:clamp(38px,4vw,58px);font-weight:900;line-height:1.18;letter-spacing:-.03em}
+                .edadcom-about-v18 .title-lg{margin:12px 0 0;color:var(--ink);font-size:clamp(29px,2.7vw,41px);font-weight:900;line-height:1.28;letter-spacing:-.02em}
+                .edadcom-about-v18 .lead{margin:17px 0 0;color:var(--muted);font-size:16px;line-height:1.9}
+                .edadcom-about-v18 .btnx{min-height:48px;padding:0 20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:800;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+                .edadcom-about-v18 .btn-primaryx{background:var(--orange);border:1px solid var(--orange);color:#fff!important;box-shadow:0 10px 24px rgba(242,100,38,.16)}
+                .edadcom-about-v18 .btn-primaryx:hover{background:var(--orange-dark);border-color:var(--orange-dark);transform:translateY(-1px)}
+                .edadcom-about-v18 .btn-secondaryx{background:#fff;border:1px solid #C9CED2;color:var(--ink)!important}
+                .edadcom-about-v18 .btn-secondaryx:hover{border-color:var(--silver-deep);background:#FAFBFB}
+                .edadcom-about-v18 section{position:relative}
+
+                /* Hero */
+                .edadcom-about-v18 .hero{padding:48px 0 30px;background:#fff}
+                .edadcom-about-v18 .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(510px,1.08fr);gap:clamp(42px,5vw,72px);align-items:center}
+                .edadcom-about-v18 .hero-copy{max-width:640px}
+                .edadcom-about-v18 .hero-copy .lead{font-size:16.5px;max-width:620px}
+                .edadcom-about-v18 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+                .edadcom-about-v18 .hero-photo{position:relative;overflow:hidden;min-height:430px;border-radius:18px;background:var(--silver-soft);box-shadow:0 18px 46px rgba(34,40,45,.10)}
+                .edadcom-about-v18 .hero-photo:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.22);border-radius:inherit}
+                .edadcom-about-v18 .hero-photo img{width:100%;height:100%;min-height:430px;object-fit:cover;object-position:center center}
+                .edadcom-about-v18 .facts{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:linear-gradient(135deg,#F6F7F8,#EEF1F3);border:1px solid var(--silver-mid);border-radius:16px;overflow:hidden}
+                .edadcom-about-v18 .fact{padding:19px 22px;min-height:88px;display:flex;flex-direction:column;justify-content:center}
+                .edadcom-about-v18 .fact+.fact{border-inline-start:1px solid var(--silver-mid)}
+                .edadcom-about-v18 .fact strong{display:block;color:var(--ink);font-size:23px;font-weight:900;line-height:1.1}
+                .edadcom-about-v18 .fact span{display:block;margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.55}
+
+                /* Story - one corporate panel, closer to the business-contact visual language */
+                .edadcom-about-v18 .story{padding:84px 0;background:#fff}
+                .edadcom-about-v18 .story-panel{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:clamp(44px,6vw,86px);padding:46px 50px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#fff 0%,#fff 65%,#F5F7F8 100%);box-shadow:0 14px 42px rgba(34,40,45,.05)}
+                .edadcom-about-v18 .story-copy .opening{margin:0;color:var(--ink);font-size:19px;font-weight:700;line-height:1.9}
+                .edadcom-about-v18 .story-copy p{margin:0;color:var(--text);font-size:15.5px;line-height:1.95}
+                .edadcom-about-v18 .story-copy p+p{margin-top:15px}
+                .edadcom-about-v18 .trust-line{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:12px 24px;flex-wrap:wrap}
+                .edadcom-about-v18 .trust-line span{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:12.5px;font-weight:800}
+                .edadcom-about-v18 .trust-line i{color:var(--orange)}
+
+                /* Business channels */
+                .edadcom-about-v18 .channels{padding:86px 0;background:var(--silver-frost);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+                .edadcom-about-v18 .section-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:54px;align-items:end;margin-bottom:30px}
+                .edadcom-about-v18 .section-head .lead{margin:0}
+                .edadcom-about-v18 .service-board{background:#fff;border:1px solid var(--silver-mid);border-radius:18px;overflow:hidden;box-shadow:0 10px 32px rgba(34,40,45,.04)}
+                .edadcom-about-v18 .service-row{display:grid;grid-template-columns:54px minmax(190px,.48fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 24px}
+                .edadcom-about-v18 .service-row+.service-row{border-top:1px solid var(--line)}
+                .edadcom-about-v18 .service-icon{width:48px;height:48px;border-radius:13px;background:var(--orange-soft);color:var(--orange-dark);display:flex;align-items:center;justify-content:center;font-size:18px}
+                .edadcom-about-v18 .service-row h3{margin:0;color:var(--ink);font-size:18px;font-weight:900}
+                .edadcom-about-v18 .service-row p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75}
+                .edadcom-about-v18 .service-link{display:inline-flex;align-items:center;gap:7px;color:var(--ink)!important;font-size:12.5px;font-weight:800;white-space:nowrap}
+                .edadcom-about-v18 .service-link i{color:var(--orange)}
+                .edadcom-about-v18 .service-link:hover{color:var(--orange-dark)!important}
+
+                /* Online */
+                .edadcom-about-v18 .online{padding:92px 0;background:#fff}
+                .edadcom-about-v18 .online-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(520px,1.1fr);gap:clamp(44px,6vw,80px);align-items:center}
+                .edadcom-about-v18 .online-copy{max-width:610px}
+                .edadcom-about-v18 .online-photo{overflow:hidden;border:1px solid var(--silver-mid);border-radius:18px;background:var(--silver-soft);box-shadow:0 18px 48px rgba(34,40,45,.08)}
+                .edadcom-about-v18 .online-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+                .edadcom-about-v18 .online-features{margin-top:24px;border-top:1px solid var(--line)}
+                .edadcom-about-v18 .online-feature{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:700}
+                .edadcom-about-v18 .online-feature i{width:28px;height:28px;border-radius:8px;background:var(--orange-soft);color:var(--orange-dark);display:flex;align-items:center;justify-content:center}
+                .edadcom-about-v18 .online-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+
+                /* Brands */
+                .edadcom-about-v18 .brands{padding:86px 0;background:linear-gradient(180deg,#EEF1F3 0%,#F8F9F9 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+                .edadcom-about-v18 .brand-focus{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+                .edadcom-about-v18 .brand-card{padding:28px 28px 30px;border:1px solid var(--silver-mid);border-radius:16px;background:rgba(255,255,255,.82)}
+                .edadcom-about-v18 .brand-logo{height:64px;display:flex;align-items:center}
+                .edadcom-about-v18 .brand-logo img{max-width:180px;max-height:55px;object-fit:contain}
+                .edadcom-about-v18 .brand-relation{display:inline-flex;margin-top:16px;padding:6px 9px;border-radius:999px;background:var(--orange-soft);color:var(--orange-dark);font-size:10.5px;font-weight:900}
+                .edadcom-about-v18 .brand-card p{margin:8px 0 0;color:var(--muted);font-size:13.5px;line-height:1.75}
+                .edadcom-about-v18 .logo-strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:18px}
+                .edadcom-about-v18 .logo-tile{height:72px;display:flex;align-items:center;justify-content:center;padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px}
+                .edadcom-about-v18 .logo-tile img{max-width:75px;max-height:40px;object-fit:contain}
+                .edadcom-about-v18 .brands-more{margin-top:17px;text-align:end}
+                .edadcom-about-v18 .brands-more a{display:inline-flex;align-items:center;gap:7px;color:var(--ink)!important;font-size:12.5px;font-weight:800}
+                .edadcom-about-v18 .brands-more a i{color:var(--orange)}
+
+                /* Vision and values */
+                .edadcom-about-v18 .direction{padding:86px 0;background:#fff}
+                .edadcom-about-v18 .direction-shell{margin-top:28px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#F3F5F6,#FAFBFB);border:1px solid var(--line)}
+                .edadcom-about-v18 .direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+                .edadcom-about-v18 .direction-card{padding:28px 30px;border-radius:15px;background:#fff;border:1px solid #E5E8EA}
+                .edadcom-about-v18 .direction-card-head{display:flex;align-items:center;gap:11px}
+                .edadcom-about-v18 .direction-card-head i{width:36px;height:36px;border-radius:10px;background:var(--orange-soft);color:var(--orange-dark);display:flex;align-items:center;justify-content:center}
+                .edadcom-about-v18 .direction-card h3{margin:0;color:var(--ink);font-size:19px;font-weight:900}
+                .edadcom-about-v18 .direction-card p{margin:11px 0 0;color:var(--muted);font-size:14px;line-height:1.85}
+                .edadcom-about-v18 .values{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+                .edadcom-about-v18 .values span{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:11.5px;font-weight:800}
+
+                /* Locations */
+                .edadcom-about-v18 .locations{padding:88px 0;background:var(--silver-frost);border-top:1px solid var(--line)}
+                .edadcom-about-v18 .locations-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(370px,.55fr);gap:16px;align-items:stretch;margin-top:20px}
+                .edadcom-about-v18 .map-shell{position:relative;overflow:hidden;height:570px;min-height:0;border:1px solid var(--silver-mid);border-radius:18px;background:#E9EDF0;box-shadow:0 12px 36px rgba(34,40,45,.05)}
+                .edadcom-about-v18 #edadcomBranchesMap{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;min-height:100%!important;border:0!important;background:#E9EDF0}
+                .edadcom-about-v18 .map-reset{position:absolute;z-index:5;top:14px;inset-inline-end:14px;min-height:38px;padding:0 13px;border:1px solid var(--silver-mid);border-radius:9px;background:#fff;color:var(--ink);box-shadow:0 7px 18px rgba(34,40,45,.11);font-size:11.5px;font-weight:800;cursor:pointer}
+                .edadcom-about-v18 .branch-directory{display:flex;flex-direction:column;gap:9px}
+                .edadcom-about-v18 .branch-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px;border:1px solid var(--silver-mid);border-radius:14px;background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+                .edadcom-about-v18 .branch-card.is-active{border-color:#F5AE8E;box-shadow:0 8px 22px rgba(242,100,38,.10)}
+                .edadcom-about-v18 .branch-select{width:100%;padding:0;border:0;background:transparent;text-align:start;cursor:pointer}
+                .edadcom-about-v18 .branch-city{display:inline-flex;margin-bottom:5px;padding:4px 7px;border-radius:999px;background:var(--silver-soft);color:var(--silver-deep);font-size:10px;font-weight:900}
+                .edadcom-about-v18 .branch-name{display:block;color:var(--ink);font-size:14px;font-weight:900;line-height:1.45}
+                .edadcom-about-v18 .branch-address{display:block;margin-top:4px;color:var(--muted);font-size:11.5px;line-height:1.55}
+                .edadcom-about-v18 .branch-view{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--orange-dark);font-size:11.5px;font-weight:800}
+                .edadcom-about-v18 .branch-direction{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink)!important;background:#fff}
+                .edadcom-about-v18 .branch-direction:hover{border-color:var(--orange);color:var(--orange-dark)!important;background:var(--orange-soft)}
+
+                /* After-sales */
+                .edadcom-about-v18 .support{padding:72px 0 88px;background:#fff}
+                .edadcom-about-v18 .support-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:center;padding:34px 38px;border:1px solid var(--silver-mid);border-radius:18px;background:linear-gradient(135deg,#FFF8F4 0%,#F5F7F8 72%,#EEF1F3 100%)}
+                .edadcom-about-v18 .support-card h2{margin:10px 0 0;color:var(--ink);font-size:clamp(27px,2.5vw,37px);font-weight:900;line-height:1.3}
+                .edadcom-about-v18 .support-card p{margin:10px 0 0;max-width:790px;color:var(--muted);font-size:14.5px;line-height:1.85}
+                .edadcom-about-v18 .support-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+
+                @media(max-width:1199px){
+                    .edadcom-about-v18 .hero-grid,.edadcom-about-v18 .story-panel,.edadcom-about-v18 .section-head,.edadcom-about-v18 .online-grid,.edadcom-about-v18 .locations-layout{grid-template-columns:1fr}
+                    .edadcom-about-v18 .hero-copy,.edadcom-about-v18 .online-copy{max-width:none}
+                    .edadcom-about-v18 .hero-photo,.edadcom-about-v18 .hero-photo img{min-height:380px}
+                    .edadcom-about-v18 .service-row{grid-template-columns:54px minmax(180px,.45fr) minmax(0,1fr) auto}
+                    .edadcom-about-v18 .logo-strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+                    .edadcom-about-v18 .map-shell{height:500px}
+                }
+                @media(max-width:767px){
+                    .edadcom-about-v18 .shell{width:min(var(--shell),calc(100% - 24px))}
+                    .edadcom-about-v18 .hero{padding:26px 0 18px}
+                    .edadcom-about-v18 .title-xl{font-size:34px}
+                    .edadcom-about-v18 .hero-photo,.edadcom-about-v18 .hero-photo img{min-height:270px}
+                    .edadcom-about-v18 .facts{grid-template-columns:1fr 1fr}
+                    .edadcom-about-v18 .fact{padding:15px 13px;min-height:82px}
+                    .edadcom-about-v18 .fact:nth-child(3){border-inline-start:0;border-top:1px solid var(--silver-mid)}
+                    .edadcom-about-v18 .fact:nth-child(4){border-top:1px solid var(--silver-mid)}
+                    .edadcom-about-v18 .story,.edadcom-about-v18 .channels,.edadcom-about-v18 .online,.edadcom-about-v18 .brands,.edadcom-about-v18 .direction,.edadcom-about-v18 .locations,.edadcom-about-v18 .support{padding:56px 0}
+                    .edadcom-about-v18 .story-panel{padding:27px 22px}
+                    .edadcom-about-v18 .service-row{grid-template-columns:46px minmax(0,1fr);gap:10px 12px;padding:18px 16px}
+                    .edadcom-about-v18 .service-icon{width:42px;height:42px}
+                    .edadcom-about-v18 .service-row p,.edadcom-about-v18 .service-link{grid-column:2}
+                    .edadcom-about-v18 .brand-focus,.edadcom-about-v18 .direction-grid{grid-template-columns:1fr}
+                    .edadcom-about-v18 .logo-strip{display:flex;overflow-x:auto;padding-bottom:6px}
+                    .edadcom-about-v18 .logo-tile{flex:0 0 104px}
+                    .edadcom-about-v18 .values{gap:6px}
+                    .edadcom-about-v18 .map-shell{height:390px}
+                    .edadcom-about-v18 .support-card{grid-template-columns:1fr;padding:27px 22px}
+                    .edadcom-about-v18 .support-actions{justify-content:flex-start}
+                    .edadcom-about-v18 .support-actions,.edadcom-about-v18 .support-actions .btnx{width:100%}
+                }
+            </style>
+
+            <section class="hero" aria-labelledby="about-title">
+                <div class="shell">
+                    <div class="hero-grid">
+                        <div class="hero-copy">
+                            <span class="eyebrow"><t t-if="is_ar">شركة عددكم التجارية · منذ 2015</t><t t-else="">Edadcom Trading Company · Since 2015</t></span>
+                            <h1 id="about-title" class="title-xl"><t t-if="is_ar">خبرة متخصصة في العدد والمعدات، وحضور يخدم مختلف مناطق المملكة.</t><t t-else="">Specialist expertise in tools and equipment, with reach across Saudi Arabia.</t></h1>
+                            <p class="lead"><t t-if="is_ar">تخدم عددكم الأفراد والمهنيين والتجار والشركات عبر صالات العرض والجملة ومبيعات الشركات والمشاريع والتجارة الإلكترونية، مع محفظة واسعة من المنتجات والعلامات المهنية.</t><t t-else="">Edadcom serves individual customers, professionals, traders, and businesses through showrooms, wholesale, corporate and project sales, and e-commerce, backed by a broad portfolio of professional products and brands.</t></p>
+                            <div class="hero-actions">
+                                <a href="/shop" class="btnx btn-primaryx"><i class="fa fa-shopping-bag" aria-hidden="true"/><t t-if="is_ar">تسوق أونلاين</t><t t-else="">Shop Online</t></a>
+                                <a href="/corporate-sales" class="btnx btn-secondaryx"><i class="fa fa-briefcase" aria-hidden="true"/><t t-if="is_ar">مبيعات الشركات</t><t t-else="">Corporate Sales</t></a>
+                            </div>
+                        </div>
+                        <figure class="hero-photo">
+                            <img src="/web/image/327421-073e7b55/EDADCOM%20%282%29.webp" t-att-alt="'مبنى شركة عددكم التجارية' if is_ar else 'Edadcom Trading Company building'" loading="eager" fetchpriority="high" decoding="async"/>
+                        </figure>
+                    </div>
+                    <div class="facts" t-att-aria-label="'عددكم في أرقام' if is_ar else 'Edadcom at a glance'">
+                        <div class="fact"><span class="fact-value">2015</span><span><t t-if="is_ar">بداية رحلة عددكم</t><t t-else="">The start of Edadcom's journey</t></span></div>
+                        <div class="fact"><span class="proof-value">5</span><span><t t-if="is_ar">فروع في الرياض وجدة والدمام</t><t t-else="">Branches in Riyadh, Jeddah and Dammam</t></span></div>
+                        <div class="fact"><span class="fact-value">15,000+</span><span><t t-if="is_ar">صنف ضمن محفظة المنتجات</t><t t-else="">Products across our portfolio</t></span></div>
+                        <div class="fact"><strong><i class="fa fa-globe" aria-hidden="true"/></strong><span><t t-if="is_ar">متجر إلكتروني يخدم مختلف مناطق المملكة</t><t t-else="">Online store serving customers across Saudi Arabia</t></span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="story" aria-labelledby="story-title">
+                <div class="shell">
+                    <div class="story-panel">
+                        <div>
+                            <span class="eyebrow"><t t-if="is_ar">من نحن</t><t t-else="">Who We Are</t></span>
+                            <h2 class="title-lg" id="story-title"><t t-if="is_ar">شركة نمت مع السوق، وتطورت حول احتياجات عملائها.</t><t t-else="">A company that grew with the market and evolved around customer needs.</t></h2>
+                        </div>
+                        <div class="story-copy">
+                            <p class="opening"><t t-if="is_ar">بدأت عددكم عام 2015 بصالة عرض متخصصة في العدد والمعدات. ومع اتساع قاعدة العملاء، توسعت محفظة المنتجات وتطورت قنوات البيع لتخدم الأفراد والمهنيين والتجار والشركات بطريقة أكثر مرونة وتخصصًا.</t><t t-else="">Edadcom began in 2015 as a specialist tools and equipment showroom. As our customer base expanded, so did our product portfolio and sales channels, allowing us to serve individuals, professionals, traders, and businesses with greater flexibility and focus.</t></p>
+                            <p><t t-if="is_ar">تغطي محفظتنا احتياجات الصيانة والإنشاءات والصناعة والميكانيكا والورش، من الأدوات اليدوية والكهربائية إلى المعدات والملحقات، ضمن تشكيلة تتجاوز 15,000 صنف.</t><t t-else="">Our portfolio supports maintenance, construction, industrial, mechanical, and workshop applications, spanning hand tools, power tools, equipment, and accessories across more than 15,000 products.</t></p>
+                            <p><t t-if="is_ar">الهدف ليس الاتساع وحده؛ بل أن يصل العميل إلى المنتج المناسب عبر القناة التي تناسب طريقة عمله وشرائه، سواء من صالة العرض أو الجملة أو مبيعات الشركات أو المتجر الإلكتروني.</t><t t-else="">Scale is not the objective on its own. Our focus is helping each customer reach the right product through the channel that best fits how they work and buy—showroom, wholesale, corporate sales, or online.</t></p>
+                            <div class="trust-line">
+                                <span><i class="fa fa-check-circle" aria-hidden="true"/><t t-if="is_ar">خبرة في السوق السعودي</t><t t-else="">Saudi market experience</t></span>
+                                <span><i class="fa fa-check-circle" aria-hidden="true"/><t t-if="is_ar">تشكيلة واسعة ومتخصصة</t><t t-else="">Broad, specialized portfolio</t></span>
+                                <span><i class="fa fa-check-circle" aria-hidden="true"/><t t-if="is_ar">قنوات تخدم الأفراد والأعمال</t><t t-else="">Channels for consumers and businesses</t></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="channels" aria-labelledby="channels-title">
+                <div class="shell">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow"><t t-if="is_ar">قنوات أعمالنا</t><t t-else="">Our Business Channels</t></span>
+                            <h2 class="title-lg" id="channels-title"><t t-if="is_ar">طرق شراء مختلفة، بمعيار خدمة واحد.</t><t t-else="">Different ways to buy, one standard of service.</t></h2>
+                        </div>
+                        <p class="lead"><t t-if="is_ar">تنظم عددكم أعمالها حول احتياج العميل: معاينة مباشرة في صالات العرض، قناة متخصصة للجملة، فريق لمبيعات الشركات والمشاريع، وتجربة إلكترونية متاحة في مختلف مناطق المملكة.</t><t t-else="">Edadcom structures its business around customer needs: direct showroom access, a dedicated wholesale channel, specialist corporate and project sales, and a digital shopping experience available across Saudi Arabia.</t></p>
+                    </div>
+                    <div class="service-board">
+                        <div class="service-row">
+                            <div class="service-icon"><i class="fa fa-building-o" aria-hidden="true"/></div>
+                            <h3><t t-if="is_ar">صالات العرض</t><t t-else="">Showrooms</t></h3>
+                            <p><t t-if="is_ar">معاينة المنتجات مباشرة والحصول على مساعدة مهنية في الاختيار بحسب الاستخدام والمواصفات.</t><t t-else="">See products first-hand and get professional guidance based on application and specification.</t></p>
+                            <a href="#locations" class="service-link"><t t-if="is_ar">الفروع</t><t t-else="">Branches</t></a>
+                        </div>
+                        <div class="service-row">
+                            <div class="service-icon"><i class="fa fa-cubes" aria-hidden="true"/></div>
+                            <h3><t t-if="is_ar">الجملة</t><t t-else="">البيع بالجملة</t></h3>
+                            <p><t t-if="is_ar">قناة مخصصة للتجار والعملاء التجاريين، بخدمة تتناسب مع طبيعة أعمال الجملة ومتطلباتها.</t><t t-else="">A dedicated channel for traders and commercial customers, structured around wholesale business needs.</t></p>
+                            <a href="/contactus" class="service-link"><t t-if="is_ar">تواصل معنا</t><t t-else="">Contact us</t></a>
+                        </div>
+                        <div class="service-row">
+                            <div class="service-icon"><i class="fa fa-briefcase" aria-hidden="true"/></div>
+                            <h3><t t-if="is_ar">مبيعات الشركات والمشاريع</t><t t-else="">Corporate &amp; Project Sales</t></h3>
+                            <p><t t-if="is_ar">فريق مختص لخدمة الشركات والجهات واحتياجات المشاريع، مع متابعة مباشرة من الاستفسار حتى إتمام الطلب.</t><t t-else="">A specialist team for companies, organizations, and projects, with direct follow-up from enquiry through order completion.</t></p>
+                            <a href="/corporate-sales" class="service-link"><t t-if="is_ar">مبيعات الشركات</t><t t-else="">Corporate sales</t></a>
+                        </div>
+                        <div class="service-row">
+                            <div class="service-icon"><i class="fa fa-shopping-bag" aria-hidden="true"/></div>
+                            <h3><t t-if="is_ar">التجارة الإلكترونية</t><t t-else="">E-commerce</t></h3>
+                            <p><t t-if="is_ar">المتجر والتطبيقات يضعان الفئات والعلامات والمنتجات والعروض في متناول العملاء في مختلف مناطق المملكة.</t><t t-else="">Our online store and apps make categories, brands, products, and offers accessible to customers across Saudi Arabia.</t></p>
+                            <a href="/shop" class="service-link"><t t-if="is_ar">زيارة المتجر</t><t t-else="">Visit store</t></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="online" aria-labelledby="online-title">
+                <div class="shell">
+                    <div class="online-grid">
+                        <div class="online-copy">
+                            <span class="eyebrow"><t t-if="is_ar">عددكم أونلاين</t><t t-else="">Edadcom Online</t></span>
+                            <h2 class="title-lg" id="online-title"><t t-if="is_ar">نفس خبرة عددكم، متاحة أينما كان العميل.</t><t t-else="">The same Edadcom expertise, available wherever the customer is.</t></h2>
+                            <p class="lead"><t t-if="is_ar">يعكس متجر عددكم الإلكتروني تنوع أعمالنا ومنتجاتنا: تصفح حسب الفئة أو العلامة التجارية، الوصول إلى أحدث المنتجات والعروض، وتجربة شراء متوافقة مع الكمبيوتر والجوال. كما تدعم تطبيقات عددكم هذا الحضور الرقمي لتوسيع الوصول إلى العملاء في مختلف مناطق المملكة.</t><t t-else="">Edadcom Online reflects the breadth of our business and product range: browse by category or brand, discover new products and offers, and shop through a responsive desktop and mobile experience. Our apps extend that digital access to customers across Saudi Arabia.</t></p>
+                            <div class="online-features">
+                                <div class="online-feature"><i class="fa fa-th-large" aria-hidden="true"/><span><t t-if="is_ar">تصفح منظم حسب الفئات والعلامات التجارية</t><t t-else="">Structured browsing by category and brand</t></span></div>
+                                <div class="online-feature"><i class="fa fa-tags" aria-hidden="true"/><span><t t-if="is_ar">أحدث المنتجات والعروض في مكان واحد</t><t t-else="">New products and offers in one place</t></span></div>
+                                <div class="online-feature"><i class="fa fa-mobile" aria-hidden="true"/><span><t t-if="is_ar">تجربة متوافقة مع الكمبيوتر والجوال والتطبيقات</t><t t-else="">A connected experience across desktop, mobile, and apps</t></span></div>
+                            </div>
+                            <div class="online-actions">
+                                <a href="/shop" class="btnx btn-primaryx"><i class="fa fa-shopping-bag" aria-hidden="true"/><t t-if="is_ar">زيارة المتجر الإلكتروني</t><t t-else="">Visit Online Store</t></a>
+                                <a href="/shop/all-brands" class="btnx btn-secondaryx"><i class="fa fa-tags" aria-hidden="true"/><t t-if="is_ar">استعرض العلامات</t><t t-else="">Browse Brands</t></a>
+                            </div>
+                        </div>
+                        <figure class="online-photo">
+                            <img src="/web/image/327422-b9b7a842/EDADCOM%20%281%29.webp" t-att-alt="'متجر عددكم الإلكتروني على الكمبيوتر والجوال' if is_ar else 'Edadcom online store on desktop and mobile'" loading="lazy" decoding="async"/>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <section class="brands" aria-labelledby="brands-title">
+                <div class="shell">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow"><t t-if="is_ar">محفظة العلامات</t><t t-else="">Brand Portfolio</t></span>
+                            <h2 class="title-lg" id="brands-title"><t t-if="is_ar">خيارات مهنية مبنية على الأداء والثقة.</t><t t-else="">Professional choice built around performance and trust.</t></h2>
+                        </div>
+                        <p class="lead"><t t-if="is_ar">تجمع عددكم بين علامات رئيسية ومحفظة أوسع من العلامات المهنية والعالمية، بما يمنح العملاء خيارات متعددة بحسب طبيعة الاستخدام والمواصفات والميزانية.</t><t t-else="">Edadcom combines key brands with a wider portfolio of professional and international names, giving customers choice across applications, specifications, and budgets.</t></p>
+                    </div>
+                    <div class="brand-focus">
+                        <article class="brand-card">
+                            <div class="brand-logo"><a href="/shop?attrib=1-20"><img src="/web/image/product.attribute.value/20/dr_image?unique=1788853045" alt="CAT" loading="lazy"/></a></div>
+                            <span class="brand-relation"><t t-if="is_ar">وكالة حصرية لأدوات CAT الكهربائية</t><t t-else="">Exclusive Agency · CAT Power Tools</t></span>
+                            <p><t t-if="is_ar">أدوات كهربائية وملحقات للاستخدامات المهنية والعملية، ضمن مجموعة واسعة من الحلول الموجهة للعمل.</t><t t-else="">Power tools and accessories for professional and practical applications across a broad working range.</t></p>
+                        </article>
+                        <article class="brand-card">
+                            <div class="brand-logo"><a href="/shop?attrib=1-250"><img src="/web/image/324523-10ce1b44/hd-brand-img.svg" alt="HD" loading="lazy"/></a></div>
+                            <span class="brand-relation"><t t-if="is_ar">مصممة لأداء يعتمد عليه</t><t t-else="">Engineered for Dependable Performance</t></span>
+                            <p><t t-if="is_ar">أدوات ومعدات بمواصفات مهنية تركز على جودة التصنيع والمتانة والأداء الموثوق والقيمة العملية.</t><t t-else="">Professional-grade tools and equipment focused on build quality, durability, dependable performance, and practical value.</t></p>
+                        </article>
+                        <article class="brand-card">
+                            <div class="brand-logo"><a href="/shop?attrib=1-1314"><img src="/web/image/324524-e6ca290c/wiha-brand-img.svg" alt="Wiha" loading="lazy"/></a></div>
+                            <span class="brand-relation"><t t-if="is_ar">موزع معتمد</t><t t-else="">Authorized distributor</t></span>
+                            <p><t t-if="is_ar">أدوات يدوية احترافية معروفة بالدقة والجودة، للاستخدامات الفنية والمهنية التي تتطلب مستوى عالياً من الاعتمادية.</t><t t-else="">Professional hand tools known for precision and quality in technical applications that demand a high level of reliability.</t></p>
+                        </article>
+                    </div>
+                    <div class="logo-strip" t-att-aria-label="'علامات مختارة' if is_ar else 'Selected brands'">
+                        <a class="logo-tile" href="/shop?attrib=1-197"><img src="/web/image/product.attribute.value/197/dr_image?unique=1746249564" alt="DELI" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-3075"><img src="/web/image/product.attribute.value/3075/dr_image?unique=1744184300" alt="AEG" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-333"><img src="/web/image/product.attribute.value/333/dr_image?unique=1741587455" alt="TOPTUL" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-4315"><img src="/web/image/product.attribute.value/4315/dr_image?unique=1745489960" alt="SATA" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-2633"><img src="/web/image/product.attribute.value/2633/dr_image?unique=1744309870" alt="Makita" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-6210"><img src="/web/image/product.attribute.value/6210/dr_image?unique=1758091801" alt="MEGA" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-3390"><img src="/web/image/product.attribute.value/3390/dr_image?unique=1744457200" alt="3M" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-819"><img src="/web/image/product.attribute.value/819/dr_image?unique=1741808799" alt="KYORITSU" loading="lazy"/></a>
+                        <a class="logo-tile" href="/shop?attrib=1-1442"><img src="/web/image/product.attribute.value/1442/dr_image?unique=1742416143" alt="KOBELCO" loading="lazy"/></a>
+                    </div>
+                    <div class="brands-more"><a href="/shop/all-brands"><t t-if="is_ar">عرض جميع العلامات التجارية</t><t t-else="">View all brands</t></a></div>
+                </div>
+            </section>
+
+            <section class="direction" aria-labelledby="direction-title">
+                <div class="shell">
+                    <span class="eyebrow"><t t-if="is_ar">رؤيتنا وقيمنا</t><t t-else="">Vision &amp; Values</t></span>
+                    <h2 class="title-lg" id="direction-title"><t t-if="is_ar">نمو يستند إلى الثقة، لا إلى التوسع وحده.</t><t t-else="">Growth built on trust, not expansion alone.</t></h2>
+                    <div class="direction-shell">
+                        <div class="direction-grid">
+                            <article class="direction-card">
+                                <div class="direction-card-head"><i class="fa fa-eye" aria-hidden="true"/><h3><t t-if="is_ar">رؤيتنا</t><t t-else="">Our Vision</t></h3></div>
+                                <p><t t-if="is_ar">أن تكون عددكم الخيار الأول والمصدر الأكثر موثوقية للعدد والمعدات في المملكة، عبر منتجات عالية الجودة وتنوع يلائم احتياجات القطاعات المختلفة.</t><t t-else="">To be the first choice and most trusted source for tools and equipment in Saudi Arabia, offering quality products and a range that serves the needs of different sectors.</t></p>
+                            </article>
+                            <article class="direction-card">
+                                <div class="direction-card-head"><i class="fa fa-bullseye" aria-hidden="true"/><h3><t t-if="is_ar">رسالتنا</t><t t-else="">Our Mission</t></h3></div>
+                                <p><t t-if="is_ar">تلبية احتياجات السوق السعودي بمنتجات موثوقة وخيارات متنوعة وخدمة مهنية عبر قنواتنا المختلفة، بما يساعد عملاءنا على إنجاز أعمالهم بكفاءة وثقة.</t><t t-else="">To meet the needs of the Saudi market with dependable products, broad choice, and professional service across our channels, helping customers work with confidence and efficiency.</t></p>
+                            </article>
+                        </div>
+                        <div class="values" t-att-aria-label="'قيم عددكم الأساسية' if is_ar else 'Edadcom core values'">
+                            <span><t t-if="is_ar">الجودة أولًا</t><t t-else="">Quality First</t></span>
+                            <span><t t-if="is_ar">الصدق والثقة</t><t t-else="">Honesty &amp; Trust</t></span>
+                            <span><t t-if="is_ar">خدمة عمل احترافية</t><t t-else="">Professional Customer Service</t></span>
+                            <span><t t-if="is_ar">التحسين المستمر</t><t t-else="">Continuous Improvement</t></span>
+                            <span><t t-if="is_ar">روح الفريق</t><t t-else="">Team Spirit</t></span>
+                            <span><t t-if="is_ar">القيمة مقابل السعر</t><t t-else="">Value for Money</t></span>
+                            <span><t t-if="is_ar">السلامة والصحة</t><t t-else="">Safety &amp; Health</t></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="locations" class="locations" t-att-aria-label="'فروع عددكم' if is_ar else 'Edadcom Branches'">
+                <div class="shell">
+                    <span class="eyebrow"><t t-if="is_ar">فروع عددكم</t><t t-else="">Edadcom Branches</t></span>
+                    <div class="locations-layout">
+                        <div class="map-shell">
+                            <button type="button" class="map-reset"><i class="fa fa-expand" aria-hidden="true"/> <t t-if="is_ar">عرض جميع الفروع</t><t t-else="">View all branches</t></button>
+                            <iframe id="edadcomBranchesMap" src="https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;display:block;" t-att-title="'خريطة فروع عددكم' if is_ar else 'Edadcom branches map'"/>
+                        </div>
+                        <aside class="branch-directory" t-att-aria-label="'دليل فروع عددكم' if is_ar else 'Edadcom branch directory'">
+                            <div class="branch-card">
+                                <button type="button" class="branch-select" data-branch-index="0">
+                                    <span class="branch-city"><t t-if="is_ar">الرياض</t><t t-else="">Riyadh</t></span>
+                                    <span class="branch-name"><t t-if="is_ar">فرع الريل</t><t t-else="">Alreel Branch</t></span>
+                                    <span class="branch-address"><t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t><t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t></span>
+                                    <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
+                                </button>
+                                <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع الريل' if is_ar else 'Directions to Alreel Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
+                            </div>
+                            <div class="branch-card">
+                                <button type="button" class="branch-select" data-branch-index="1">
+                                    <span class="branch-city"><t t-if="is_ar">الرياض</t><t t-else="">Riyadh</t></span>
+                                    <span class="branch-name"><t t-if="is_ar">فرع ثليم</t><t t-else="">Thulaim Branch</t></span>
+                                    <span class="branch-address"><t t-if="is_ar">شارع عمر المختار، حي ثليم، الرياض</t><t t-else="">Omar Al Mukhtar St, Thulaim, Riyadh</t></span>
+                                    <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
+                                </button>
+                                <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع ثليم' if is_ar else 'Directions to Thulaim Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
+                            </div>
+                            <div class="branch-card">
+                                <button type="button" class="branch-select" data-branch-index="2">
+                                    <span class="branch-city"><t t-if="is_ar">جدة</t><t t-else="">Jeddah</t></span>
+                                    <span class="branch-name"><t t-if="is_ar">فرع جدة - البلدية</t><t t-else="">Jeddah - Al Baladiah Branch</t></span>
+                                    <span class="branch-address"><t t-if="is_ar">طريق الستين، البلدية، جدة 23334</t><t t-else="">Al Sittin Rd, Al Baladiah District, Jeddah 23334</t></span>
+                                    <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
+                                </button>
+                                <a class="branch-direction" href="https://maps.app.goo.gl/qtTg3upPimNQbpiS6" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع جدة - البلدية' if is_ar else 'Directions to Jeddah - Al Baladiah Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
+                            </div>
+                            <div class="branch-card">
+                                <button type="button" class="branch-select" data-branch-index="3">
+                                    <span class="branch-city"><t t-if="is_ar">جدة</t><t t-else="">Jeddah</t></span>
+                                    <span class="branch-name"><t t-if="is_ar">فرع النخيل</t><t t-else="">Al Nakheel Branch</t></span>
+                                    <span class="branch-address"><t t-if="is_ar">حي النخيل، جدة</t><t t-else="">Al Nakheel District, Jeddah</t></span>
+                                    <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
+                                </button>
+                                <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع النخيل' if is_ar else 'Directions to Al Nakheel Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
+                            </div>
+                            <div class="branch-card">
+                                <button type="button" class="branch-select" data-branch-index="4">
+                                    <span class="branch-city"><t t-if="is_ar">الدمام</t><t t-else="">Dammam</t></span>
+                                    <span class="branch-name"><t t-if="is_ar">فرع المحمدية</t><t t-else="">Al Muhammadiyah Branch</t></span>
+                                    <span class="branch-address"><t t-if="is_ar">حي المحمدية، الدمام</t><t t-else="">Al Muhammadiyah District, Dammam</t></span>
+                                    <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
+                                </button>
+                                <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع المحمدية' if is_ar else 'Directions to Al Muhammadiyah Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section class="support" aria-labelledby="support-title">
+                <div class="shell">
+                    <div class="support-card">
+                        <div>
+                            <span class="eyebrow"><t t-if="is_ar">خدمة ما بعد البيع</t><t t-else="">After-Sales Support</t></span>
+                            <h2 id="support-title"><t t-if="is_ar">العلاقة مع العميل لا تنتهي عند الشراء.</t><t t-else="">The customer relationship does not end at checkout.</t></h2>
+                            <p><t t-if="is_ar">نوفر قنوات واضحة للاستفسارات وخدمة العملاء والدعم بعد البيع، كما تتوفر مراكز صيانة معتمدة لمعدات CAT وHD وفق شروط الضمان.</t><t t-else="">We provide clear channels for enquiries, customer service, and after-sales support. Authorized service centers are also available for CAT and HD equipment in accordance with warranty terms, supporting customers beyond the purchase.</t></p>
+                        </div>
+                        <div class="support-actions">
+                            <a href="tel:+966920011599" class="btnx btn-primaryx"><i class="fa fa-phone" aria-hidden="true"/>920011599</a>
+                            <a href="/contactus" class="btnx btn-secondaryx"><i class="fa fa-envelope-o" aria-hidden="true"/><t t-if="is_ar">تواصل معنا</t><t t-else="">Contact Us</t></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <script type="text/javascript">
+                (function () {
+                    var root=document.querySelector('.edadcom-about-v18');
+                    if(!root){return;}
+                    var map=root.querySelector('#edadcomBranchesMap');
+                    if(!map){return;}
+                    var overview='https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed';
+                    var branches=['24.6415977,46.7220875','24.6429465,46.7262959','شركة عددكم التجارية جدة Edadcom Trading Co, طريق الستين, البلدية, جدة 23334','21.5186413,39.2508771','26.4455411,50.0566735'];
+                    function clearActive(){
+                        root.querySelectorAll('.branch-card').forEach(function(card){card.classList.remove('is-active');});
+                    }
+                    root.addEventListener('click',function(event){
+                        var button=event.target.closest('.branch-select');
+                        if(!button||!root.contains(button)){return;}
+                        var index=parseInt(button.getAttribute('data-branch-index'),10);
+                        var query=branches[index];
+                        if(!query){return;}
+                        map.src='https://www.google.com/maps?q='+encodeURIComponent(query)+'&amp;z=17&amp;output=embed';
+                        clearActive();
+                        var card=button.closest('.branch-card');
+                        if(card){card.classList.add('is-active');}
+                        if(window.matchMedia&amp;&amp;window.matchMedia('(max-width: 1199px)').matches){
+                            map.scrollIntoView({behavior:'smooth',block:'center'});
+                        }
+                    });
+                    var reset=root.querySelector('.map-reset');
+                    if(reset){
+                        reset.addEventListener('click',function(){
+                            map.src=overview;
+                            clearActive();
+                        });
+                    }
+                })();
+            </script>
+        </div>
+    </t>
+</t>
