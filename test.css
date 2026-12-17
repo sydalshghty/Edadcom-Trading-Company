@@ -1,0 +1,45 @@
+/*start Update About-Us Page*/
+
+
+/*Start Update Brands Section*/
+.edadcom-about-v18 .brand-logo{
+    height: fit-content;
+    justify-content: center;
+}
+.edadcom-about-v18 .brand-logo img{
+    max-height: 100px;
+}
+.edadcom-about-v18 .brand-relation{
+    padding: 0px;
+    border: none;
+    background: none;
+    color: #000000;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.edadcom-about-v18 .brand-card p{
+    font-size: 14px;
+    color: #57595B;
+}
+.edadcom-about-v18 .brand-card{
+    transition: transform 0.5s ease;
+}
+.edadcom-about-v18 .brand-card:hover{
+    transform: translateY(20px);
+}
+.edadcom-about-v18 .brands-more a{
+    color: #F26426 !important;
+    font-weight: 600;
+}
+
+.edadcom-about-v18 .direction{
+    padding-bottom: 30px;
+}
+
+.edadcom-about-v18 .shell{
+    width: 100% !important;
+}
