@@ -43,3 +43,7 @@
 .edadcom-about-v18 .shell{
     width: 100% !important;
 }
+
+.edadcom-about-v18 .service-row{
+    justify-content: space-between;
+}

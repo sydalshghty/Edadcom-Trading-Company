@@ -3,7 +3,7 @@
         <t t-set="is_ar" t-value="bool(request.env.lang and request.env.lang.startswith('ar'))"/>
         <t t-set="additional_title" t-value="'من نحن | شركة عددكم التجارية' if is_ar else 'About Us | Edadcom Trading Company'"/>
 
-        <div id="wrap" class="oe_structure oe_empty edadcom-about-v18 edadcom-stores-page" t-att-dir="'rtl' if is_ar else 'ltr'">
+        <div id="wrap" class="oe_structure oe_empty edadcom-about-v18 edadcom-stores-page container" t-att-dir="'rtl' if is_ar else 'ltr'">
             <style>
                 .edadcom-about-v18{
                     --orange:#F26426;
@@ -22,6 +22,10 @@
                     --shell:1320px;
                     color:var(--text);
                     background:var(--white);
+                    --orange-color: #F26426;
+                    --main-color: #F26122;
+                    --main-text-color: #0C0D0D;
+                    --gray-color: #57595B;
                 }
                 .edadcom-about-v18 *{box-sizing:border-box}
                 .edadcom-about-v18 .shell{width:min(var(--shell),calc(100% - 48px));margin-inline:auto}
@@ -175,789 +179,6 @@
                     .edadcom-about-v18 .support-card{grid-template-columns:1fr;padding:27px 22px}
                     .edadcom-about-v18 .support-actions{justify-content:flex-start}
                     .edadcom-about-v18 .support-actions,.edadcom-about-v18 .support-actions .btnx{width:100%}
-                }
-            </style>
-
-                <section class="hero" aria-labelledby="about-title">
-                    <div class="shell">
-                        <div class="hero-grid">
-                            <div class="hero-copy">
-                                <span class="eyebrow"><t t-if="is_ar">شركة عددكم التجارية · منذ 2015</t><t t-else="">Edadcom Trading Company · Since 2015</t></span>
-                                <h1 id="about-title" class="title-xl"><t t-if="is_ar">خبرة متخصصة في العدد والمعدات، وحضور يخدم مختلف مناطق المملكة.</t><t t-else="">Specialist expertise in tools and equipment, with reach across Saudi Arabia.</t></h1>
-                                <p class="lead"><t t-if="is_ar">تخدم عددكم الأفراد والمهنيين والتجار والشركات عبر صالات العرض والجملة ومبيعات الشركات والمشاريع والتجارة الإلكترونية، مع محفظة واسعة من المنتجات والعلامات المهنية.</t><t t-else="">Edadcom serves individual customers, professionals, traders, and businesses through showrooms, wholesale, corporate and project sales, and e-commerce, backed by a broad portfolio of professional products and brands.</t></p>
-                                <div class="hero-actions">
-                                    <a href="/shop" class="btnx btn-primaryx">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"/>
-                                            <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"/>
-                                            <path d="M1 2h3l2.6 11.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.5L22 6H5.2"/>
-                                        </svg>
-                                        <t t-if="is_ar">تسوق أونلاين</t><t t-else="">Shop Online</t></a>
-                                    <a href="/corporate-sales" class="btnx btn-secondaryx">
-                                        <!-- الشركات -->
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="3" y="7" width="18" height="13" rx="2"/>
-                                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                                            <path d="M3 12h18"/>
-                                            <circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/>
-                                        </svg>
-                                        <t t-if="is_ar">مبيعات الشركات</t><t t-else="">Corporate Sales</t></a>
-                                </div>
-                            </div>
-                            <figure class="hero-photo">
-                                <img src="/web/image/327421-073e7b55/EDADCOM%20%282%29.webp" t-att-alt="'مبنى شركة عددكم التجارية' if is_ar else 'Edadcom Trading Company building'" loading="eager" fetchpriority="high" decoding="async"/>
-                            </figure>
-                        </div>
-                        <div class="facts" t-att-aria-label="'عددكم في أرقام' if is_ar else 'Edadcom at a glance'">
-                            <div class="fact">
-                                <div class="col-span">
-                                    <img src="https://www.edadcom.com/web/image/394601-5a13cd9e/calendar.svg?height=256" alt="edadcom"/>
-                                    <span class="fact-value">2015</span>
-                                </div>
-                                <span><t t-if="is_ar">بداية رحلة عددكم</t><t t-else="">The start of Edadcom's journey</t></span></div>
-                            <div class="fact">
-                                <div class="col-span">
-                                    <img src="https://www.edadcom.com/web/image/394604-88dbfcf3/building-05.svg?height=256" alt="edadcom"/>
-                                    <span class="proof-value">5</span>
-                                </div>
-                                <span><t t-if="is_ar">فروع في الرياض وجدة والدمام</t><t t-else="">Branches in Riyadh, Jeddah and Dammam</t></span></div>
-                            <div class="fact">
-                                
-                                <div class="col-span">
-                                    <img src="https://www.edadcom.com/web/image/394606-7379be85/cube-01.svg?height=256" alt="edadcom"/>
-                                    <span class="fact-value">15,000+</span>
-                                </div>
-                                <span><t t-if="is_ar">صنف ضمن محفظة المنتجات</t><t t-else="">Products across our portfolio</t></span></div>
-                            <div class="fact">
-                                <div class="col-span">
-                                    <img src="https://www.edadcom.com/web/image/394607-136d099a/globe-02.svg?height=256" alt="edadcom"/>
-                                    <span class="fact-value">1</span>
-                                </div>
-                                <span><t t-if="is_ar">متجر إلكتروني يخدم مختلف مناطق المملكة</t><t t-else="">Online store serving customers across Saudi Arabia</t></span></div>
-                        </div>
-                    </div>
-                </section>
-    
-                <section class="story" aria-labelledby="story-title">
-                    <div class="shell">
-                        <div class="story-panel">
-                            <div>
-                                <span class="eyebrow"><t t-if="is_ar">من نحن</t><t t-else="">Who We Are</t></span>
-                                <h2 class="title-lg" id="story-title"><t t-if="is_ar">شركة نمت مع السوق، وتطورت حول احتياجات عملائها.</t><t t-else="">A company that grew with the market and evolved around customer needs.</t></h2>
-                            </div>
-                            <div class="story-copy">
-                                <p class="opening"><t t-if="is_ar">بدأت عددكم عام 2015 بصالة عرض متخصصة في العدد والمعدات. ومع اتساع قاعدة العملاء، توسعت محفظة المنتجات وتطورت قنوات البيع لتخدم الأفراد والمهنيين والتجار والشركات بطريقة أكثر مرونة وتخصصًا.</t><t t-else="">Edadcom began in 2015 as a specialist tools and equipment showroom. As our customer base expanded, so did our product portfolio and sales channels, allowing us to serve individuals, professionals, traders, and businesses with greater flexibility and focus.</t></p>
-                                <p><t t-if="is_ar">تغطي محفظتنا احتياجات الصيانة والإنشاءات والصناعة والميكانيكا والورش، من الأدوات اليدوية والكهربائية إلى المعدات والملحقات، ضمن تشكيلة تتجاوز 15,000 صنف.</t><t t-else="">Our portfolio supports maintenance, construction, industrial, mechanical, and workshop applications, spanning hand tools, power tools, equipment, and accessories across more than 15,000 products.</t></p>
-                                <p><t t-if="is_ar">الهدف ليس الاتساع وحده؛ بل أن يصل العميل إلى المنتج المناسب عبر القناة التي تناسب طريقة عمله وشرائه، سواء من صالة العرض أو الجملة أو مبيعات الشركات أو المتجر الإلكتروني.</t><t t-else="">Scale is not the objective on its own. Our focus is helping each customer reach the right product through the channel that best fits how they work and buy—showroom, wholesale, corporate sales, or online.</t></p>
-                                <div class="trust-line">
-                                    <span>
-                                        <img src="https://www.edadcom.com/web/image/395000-719655ce/check-icon.svg?height=256" alt="check-icon"/>
-                                        <t t-if="is_ar">خبرة في السوق السعودي</t><t t-else="">Saudi market experience</t></span>
-                                    <span>
-                                        <img src="https://www.edadcom.com/web/image/395000-719655ce/check-icon.svg?height=256" alt="check-icon"/>
-                                        <t t-if="is_ar">تشكيلة واسعة ومتخصصة</t><t t-else="">Broad, specialized portfolio</t></span>
-                                    <span>
-                                        <img src="https://www.edadcom.com/web/image/395000-719655ce/check-icon.svg?height=256" alt="check-icon"/>
-                                        <t t-if="is_ar">قنوات تخدم الأفراد والأعمال</t><t t-else="">Channels for consumers and businesses</t></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-    
-                <section class="channels" aria-labelledby="channels-title">
-                    <div class="shell">
-                        <div class="section-head">
-                            <div>
-                                <span class="eyebrow"><t t-if="is_ar">قنوات أعمالنا</t><t t-else="">Our Business Channels</t></span>
-                                <h2 class="title-lg" id="channels-title"><t t-if="is_ar">طرق شراء مختلفة، بمعيار خدمة واحد.</t><t t-else="">Different ways to buy, one standard of service.</t></h2>
-                            </div>
-                            <p class="lead"><t t-if="is_ar">تنظم عددكم أعمالها حول احتياج العميل: معاينة مباشرة في صالات العرض، قناة متخصصة للجملة، فريق لمبيعات الشركات والمشاريع، وتجربة إلكترونية متاحة في مختلف مناطق المملكة.</t><t t-else="">Edadcom structures its business around customer needs: direct showroom access, a dedicated wholesale channel, specialist corporate and project sales, and a digital shopping experience available across Saudi Arabia.</t></p>
-                        </div>
-                        <div class="service-board">
-                            <div class="service-row">
-                                <div class="col-icon">
-                                    <img src="https://www.edadcom.com/web/image/395050-ed555147/showrooms-icon.svg?height=256" alt="showrooms"/>
-                                     <h3><t t-if="is_ar">صالات العرض</t><t t-else="">Showrooms</t></h3>
-                                </div>
-                                <p><t t-if="is_ar">معاينة المنتجات مباشرة والحصول على مساعدة مهنية في الاختيار بحسب الاستخدام والمواصفات.</t><t t-else="">See products first-hand and get professional guidance based on application and specification.</t></p>
-                                <a href="#locations" class="service-link">
-                                    <t t-if="is_ar">الفروع</t><t t-else="">Branches</t>
-                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
-                                    </a>
-                            </div>
-                            <div class="service-row">
-                                <div class="col-icon">
-                                    <img src="https://www.edadcom.com/web/image/395051-34f02403/wholesale-icon.svg?height=256" alt="wholesale"/>
-                                    <h3><t t-if="is_ar">الجملة</t><t t-else="">البيع بالجملة</t></h3>
-                                </div>
-                                <p><t t-if="is_ar">قناة مخصصة للتجار والعملاء التجاريين، بخدمة تتناسب مع طبيعة أعمال الجملة ومتطلباتها.</t><t t-else="">A dedicated channel for traders and commercial customers, structured around wholesale business needs.</t></p>
-                                <a href="/contactus" class="service-link">
-                                    <t t-if="is_ar">تواصل معنا</t><t t-else="">Contact us</t>
-                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
-                                    </a>
-                            </div>
-                            <div class="service-row">
-                                <div class="col-icon">
-                                    <img src="https://www.edadcom.com/web/image/395052-16929c73/corporate-sales-icon.svg?height=256" alt="corporate-sales"/>
-                                    <h3><t t-if="is_ar">مبيعات الشركات والمشاريع</t><t t-else="">Corporate &amp; Project Sales</t></h3>
-                                </div>
-                               
-                                <p><t t-if="is_ar">فريق مختص لخدمة الشركات والجهات واحتياجات المشاريع، مع متابعة مباشرة من الاستفسار حتى إتمام الطلب.</t><t t-else="">A specialist team for companies, organizations, and projects, with direct follow-up from enquiry through order completion.</t></p>
-                                <a href="/corporate-sales" class="service-link">
-                                    <t t-if="is_ar">مبيعات الشركات</t><t t-else="">Corporate sales</t>
-                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
-                                    </a>
-                            </div>
-                            <div class="service-row">
-                                <div class="col-icon">
-                                    <img src="https://www.edadcom.com/web/image/395053-2485985d/ecommerce-icon.svg?height=256" alt="ecommerce-icon"/>
-                                    <h3><t t-if="is_ar">التجارة الإلكترونية</t><t t-else="">E-commerce</t></h3>
-                                </div>
-                                <p><t t-if="is_ar">المتجر والتطبيقات يضعان الفئات والعلامات والمنتجات والعروض في متناول العملاء في مختلف مناطق المملكة.</t><t t-else="">Our online store and apps make categories, brands, products, and offers accessible to customers across Saudi Arabia.</t></p>
-                                <a href="/shop" class="service-link">
-                                    <t t-if="is_ar">زيارة المتجر</t><t t-else="">Visit store</t>
-                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
-                                    </a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-    
-                <section class="online" aria-labelledby="online-title">
-                    <div class="shell">
-                        <div class="online-grid">
-                            <div class="online-copy">
-                                <span class="eyebrow"><t t-if="is_ar">عددكم أونلاين</t><t t-else="">Edadcom Online</t></span>
-                                <h2 class="title-lg" id="online-title"><t t-if="is_ar">نفس خبرة عددكم، متاحة أينما كان العميل.</t><t t-else="">The same Edadcom expertise, available wherever the customer is.</t></h2>
-                                <p class="lead"><t t-if="is_ar">يعكس متجر عددكم الإلكتروني تنوع أعمالنا ومنتجاتنا: تصفح حسب الفئة أو العلامة التجارية، الوصول إلى أحدث المنتجات والعروض، وتجربة شراء متوافقة مع الكمبيوتر والجوال. كما تدعم تطبيقات عددكم هذا الحضور الرقمي لتوسيع الوصول إلى العملاء في مختلف مناطق المملكة.</t><t t-else="">Edadcom Online reflects the breadth of our business and product range: browse by category or brand, discover new products and offers, and shop through a responsive desktop and mobile experience. Our apps extend that digital access to customers across Saudi Arabia.</t></p>
-                                <div class="online-features">
-                                    <div class="online-feature"><img src="https://www.edadcom.com/web/image/395594-d14fb12a/grid-01.svg?height=256" alt="grid-icon"/><span><t t-if="is_ar">تصفح منظم حسب الفئات والعلامات التجارية</t><t t-else="">Structured browsing by category and brand</t></span></div>
-                                    <div class="online-feature"><img src="https://www.edadcom.com/web/image/395595-8f3aa8ef/sale-02.svg?height=256" alt="sale-icon"/><span><t t-if="is_ar">أحدث المنتجات والعروض في مكان واحد</t><t t-else="">New products and offers in one place</t></span></div>
-                                    <div class="online-feature"><img src="https://www.edadcom.com/web/image/395596-39c920de/phone-02.svg?height=256" alt="phone-icon"/><span><t t-if="is_ar">تجربة متوافقة مع الكمبيوتر والجوال والتطبيقات</t><t t-else="">A connected experience across desktop, mobile, and apps</t></span></div>
-                                </div>
-                                <div class="online-actions">
-                                    <a href="/shop" class="btnx btn-primaryx"><t t-if="is_ar">زيارة المتجر الإلكتروني</t><t t-else="">Visit Online Store</t></a>
-                                    <a href="/shop/all-brands" class="btnx btn-secondaryx"><t t-if="is_ar">استعرض العلامات</t><t t-else="">Browse Brands</t></a>
-                                </div>
-                            </div>
-                            <figure class="online-photo">
-                                
-                                <t t-if="is_ar">
-                                    <img src="https://www.edadcom.com/web/image/395654-08dcf93c/edadcom-online-bg-ar.jpg" alt="edadcom-online" fetchpriority="high" loading="eager"/>
-                                </t>
-                                <t t-else="">
-                                    <img src="https://www.edadcom.com/web/image/395653-8e8e1ac6/edadcom-online-bg-en.jpg" alt="edadcom-online" fetchpriority="high" loading="eager"/>
-                                </t>
-                            </figure>
-                        </div>
-                    </div>
-                </section>
-    
-                <section class="brands" aria-labelledby="brands-title">
-                    <div class="shell">
-                        <div class="section-head">
-                            <div>
-                                <span class="eyebrow"><t t-if="is_ar">محفظة العلامات</t><t t-else="">Brand Portfolio</t></span>
-                                <h2 class="title-lg" id="brands-title"><t t-if="is_ar">خيارات مهنية مبنية على الأداء والثقة.</t><t t-else="">Professional choice built around performance and trust.</t></h2>
-                            </div>
-                            <p class="lead"><t t-if="is_ar">تجمع عددكم بين علامات رئيسية ومحفظة أوسع من العلامات المهنية والعالمية، بما يمنح العملاء خيارات متعددة بحسب طبيعة الاستخدام والمواصفات والميزانية.</t><t t-else="">Edadcom combines key brands with a wider portfolio of professional and international names, giving customers choice across applications, specifications, and budgets.</t></p>
-                        </div>
-                        <div class="brand-focus">
-                            <article class="brand-card">
-                                <div class="brand-logo"><a href="/shop?attrib=1-20"><img src="/web/image/product.attribute.value/20/dr_image?unique=1788853045" alt="CAT" loading="lazy"/></a></div>
-                                <span class="brand-relation"><t t-if="is_ar">وكالة حصرية لأدوات CAT الكهربائية</t><t t-else="">Exclusive Agency · CAT Power Tools</t></span>
-                                <p><t t-if="is_ar">أدوات كهربائية وملحقات للاستخدامات المهنية والعملية، ضمن مجموعة واسعة من الحلول الموجهة للعمل.</t><t t-else="">Power tools and accessories for professional and practical applications across a broad working range.</t></p>
-                            </article>
-                            <article class="brand-card">
-                                <div class="brand-logo"><a href="/shop?attrib=1-250"><img src="/web/image/324523-10ce1b44/hd-brand-img.svg" alt="HD" loading="lazy"/></a></div>
-                                <span class="brand-relation"><t t-if="is_ar">مصممة لأداء يعتمد عليه</t><t t-else="">Engineered for Dependable Performance</t></span>
-                                <p><t t-if="is_ar">أدوات ومعدات بمواصفات مهنية تركز على جودة التصنيع والمتانة والأداء الموثوق والقيمة العملية.</t><t t-else="">Professional-grade tools and equipment focused on build quality, durability, dependable performance, and practical value.</t></p>
-                            </article>
-                            <article class="brand-card">
-                                <div class="brand-logo"><a href="/shop?attrib=1-1314"><img src="/web/image/324524-e6ca290c/wiha-brand-img.svg" alt="Wiha" loading="lazy"/></a></div>
-                                <span class="brand-relation"><t t-if="is_ar">موزع معتمد</t><t t-else="">Authorized distributor</t></span>
-                                <p><t t-if="is_ar">أدوات يدوية احترافية معروفة بالدقة والجودة، للاستخدامات الفنية والمهنية التي تتطلب مستوى عالياً من الاعتمادية.</t><t t-else="">Professional hand tools known for precision and quality in technical applications that demand a high level of reliability.</t></p>
-                            </article>
-                        </div>
-                        <div class="logo-strip" t-att-aria-label="'علامات مختارة' if is_ar else 'Selected brands'">
-                            <a class="logo-tile" href="/shop?attrib=1-197"><img src="/web/image/product.attribute.value/197/dr_image?unique=1746249564" alt="DELI" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-3075"><img src="/web/image/product.attribute.value/3075/dr_image?unique=1744184300" alt="AEG" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-333"><img src="/web/image/product.attribute.value/333/dr_image?unique=1741587455" alt="TOPTUL" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-4315"><img src="/web/image/product.attribute.value/4315/dr_image?unique=1745489960" alt="SATA" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-2633"><img src="/web/image/product.attribute.value/2633/dr_image?unique=1744309870" alt="Makita" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-6210"><img src="/web/image/product.attribute.value/6210/dr_image?unique=1758091801" alt="MEGA" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-3390"><img src="/web/image/product.attribute.value/3390/dr_image?unique=1744457200" alt="3M" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-819"><img src="/web/image/product.attribute.value/819/dr_image?unique=1741808799" alt="KYORITSU" loading="lazy"/></a>
-                            <a class="logo-tile" href="/shop?attrib=1-1442"><img src="/web/image/product.attribute.value/1442/dr_image?unique=1742416143" alt="KOBELCO" loading="lazy"/></a>
-                        </div>
-                        <div class="brands-more"><a href="/shop/all-brands"><t t-if="is_ar">عرض جميع العلامات التجارية</t><t t-else="">View all brands</t></a></div>
-                    </div>
-                </section>
-    
-                <section class="direction" aria-labelledby="direction-title">
-                    <div class="shell">
-                        <span class="eyebrow"><t t-if="is_ar">رؤيتنا وقيمنا</t><t t-else="">Vision &amp; Values</t></span>
-                        <h2 class="title-lg" id="direction-title"><t t-if="is_ar">نمو يستند إلى الثقة، لا إلى التوسع وحده.</t><t t-else="">Growth built on trust, not expansion alone.</t></h2>
-                        <div class="direction-shell">
-                            <div class="direction-grid">
-                                <article class="direction-card">
-                                    <div class="direction-card-head"><i class="fa fa-eye" aria-hidden="true"/><h3><t t-if="is_ar">رؤيتنا</t><t t-else="">Our Vision</t></h3></div>
-                                    <p><t t-if="is_ar">أن تكون عددكم الخيار الأول والمصدر الأكثر موثوقية للعدد والمعدات في المملكة، عبر منتجات عالية الجودة وتنوع يلائم احتياجات القطاعات المختلفة.</t><t t-else="">To be the first choice and most trusted source for tools and equipment in Saudi Arabia, offering quality products and a range that serves the needs of different sectors.</t></p>
-                                </article>
-                                <article class="direction-card">
-                                    <div class="direction-card-head"><i class="fa fa-bullseye" aria-hidden="true"/><h3><t t-if="is_ar">رسالتنا</t><t t-else="">Our Mission</t></h3></div>
-                                    <p><t t-if="is_ar">تلبية احتياجات السوق السعودي بمنتجات موثوقة وخيارات متنوعة وخدمة مهنية عبر قنواتنا المختلفة، بما يساعد عملاءنا على إنجاز أعمالهم بكفاءة وثقة.</t><t t-else="">To meet the needs of the Saudi market with dependable products, broad choice, and professional service across our channels, helping customers work with confidence and efficiency.</t></p>
-                                </article>
-                            </div>
-                            <div class="values" t-att-aria-label="'قيم عددكم الأساسية' if is_ar else 'Edadcom core values'">
-                                <span><t t-if="is_ar">الجودة أولًا</t><t t-else="">Quality First</t></span>
-                                <span><t t-if="is_ar">الصدق والثقة</t><t t-else="">Honesty &amp; Trust</t></span>
-                                <span><t t-if="is_ar">خدمة عمل احترافية</t><t t-else="">Professional Customer Service</t></span>
-                                <span><t t-if="is_ar">التحسين المستمر</t><t t-else="">Continuous Improvement</t></span>
-                                <span><t t-if="is_ar">روح الفريق</t><t t-else="">Team Spirit</t></span>
-                                <span><t t-if="is_ar">القيمة مقابل السعر</t><t t-else="">Value for Money</t></span>
-                                <span><t t-if="is_ar">السلامة والصحة</t><t t-else="">Safety &amp; Health</t></span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-    
-                     <!--   <section id="locations" class="locations" t-att-aria-label="'فروع عددكم' if is_ar else 'Edadcom Branches'">
-                            <div class="shell">
-                                <span class="eyebrow"><t t-if="is_ar">فروع عددكم</t><t t-else="">Edadcom Branches</t></span>
-                                <div class="locations-layout">
-                                    <div class="map-shell">
-                                        <button type="button" class="map-reset"><i class="fa fa-expand" aria-hidden="true"/> <t t-if="is_ar">عرض جميع الفروع</t><t t-else="">View all branches</t></button>
-                                        <iframe id="edadcomBranchesMap" src="https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;display:block;" t-att-title="'خريطة فروع عددكم' if is_ar else 'Edadcom branches map'"/>
-                                    </div>
-                                    <aside class="branch-directory" t-att-aria-label="'دليل فروع عددكم' if is_ar else 'Edadcom branch directory'">
-                                        <div class="branch-card">
-                                            <button type="button" class="branch-select" data-branch-index="0">
-                                                <span class="branch-city"><t t-if="is_ar">الرياض</t><t t-else="">Riyadh</t></span>
-                                                <span class="branch-name"><t t-if="is_ar">فرع الريل</t><t t-else="">Alreel Branch</t></span>
-                                                <span class="branch-address"><t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t><t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t></span>
-                                                <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
-                                            </button>
-                                            <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع الريل' if is_ar else 'Directions to Alreel Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
-                                        </div>
-                                        <div class="branch-card">
-                                            <button type="button" class="branch-select" data-branch-index="1">
-                                                <span class="branch-city"><t t-if="is_ar">الرياض</t><t t-else="">Riyadh</t></span>
-                                                <span class="branch-name"><t t-if="is_ar">فرع ثليم</t><t t-else="">Thulaim Branch</t></span>
-                                                <span class="branch-address"><t t-if="is_ar">شارع عمر المختار، حي ثليم، الرياض</t><t t-else="">Omar Al Mukhtar St, Thulaim, Riyadh</t></span>
-                                                <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
-                                            </button>
-                                            <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع ثليم' if is_ar else 'Directions to Thulaim Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
-                                        </div>
-                                        <div class="branch-card">
-                                            <button type="button" class="branch-select" data-branch-index="2">
-                                                <span class="branch-city"><t t-if="is_ar">جدة</t><t t-else="">Jeddah</t></span>
-                                                <span class="branch-name"><t t-if="is_ar">فرع جدة - البلدية</t><t t-else="">Jeddah - Al Baladiah Branch</t></span>
-                                                <span class="branch-address"><t t-if="is_ar">طريق الستين، البلدية، جدة 23334</t><t t-else="">Al Sittin Rd, Al Baladiah District, Jeddah 23334</t></span>
-                                                <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
-                                            </button>
-                                            <a class="branch-direction" href="https://maps.app.goo.gl/qtTg3upPimNQbpiS6" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع جدة - البلدية' if is_ar else 'Directions to Jeddah - Al Baladiah Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
-                                        </div>
-                                        <div class="branch-card">
-                                            <button type="button" class="branch-select" data-branch-index="3">
-                                                <span class="branch-city"><t t-if="is_ar">جدة</t><t t-else="">Jeddah</t></span>
-                                                <span class="branch-name"><t t-if="is_ar">فرع النخيل</t><t t-else="">Al Nakheel Branch</t></span>
-                                                <span class="branch-address"><t t-if="is_ar">حي النخيل، جدة</t><t t-else="">Al Nakheel District, Jeddah</t></span>
-                                                <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
-                                            </button>
-                                            <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع النخيل' if is_ar else 'Directions to Al Nakheel Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
-                                        </div>
-                                        <div class="branch-card">
-                                            <button type="button" class="branch-select" data-branch-index="4">
-                                                <span class="branch-city"><t t-if="is_ar">الدمام</t><t t-else="">Dammam</t></span>
-                                                <span class="branch-name"><t t-if="is_ar">فرع المحمدية</t><t t-else="">Al Muhammadiyah Branch</t></span>
-                                                <span class="branch-address"><t t-if="is_ar">حي المحمدية، الدمام</t><t t-else="">Al Muhammadiyah District, Dammam</t></span>
-                                                <span class="branch-view"><i class="fa fa-map-marker" aria-hidden="true"/><t t-if="is_ar">عرض على الخريطة</t><t t-else="">View on map</t></span>
-                                            </button>
-                                            <a class="branch-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735" target="_blank" rel="noopener" t-att-aria-label="'الاتجاهات إلى فرع المحمدية' if is_ar else 'Directions to Al Muhammadiyah Branch'"><i class="fa fa-location-arrow" aria-hidden="true"/></a>
-                                        </div>
-                                    </aside>
-                                </div>
-                            </div>
-                        </section>
-        -->
-                    <!-- Main Layout Grid -->
-                <div class="stores-grid-layout">
-                        
-                        <!-- Left Column: Branches Directory -->
-                        <aside class="branches-sidebar" id="branchesList">
-                            
-                            <!-- Branch 1: Alreel -->
-                            <div class="branch-item is-active" data-index="0" data-search="riyadh الرياض alreel الريل طريق عمر بن الخطاب">
-                                <div class="branch-item-top">
-                                    <div class="branch-title-wrap">
-                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
-                                        <span class="branch-city-name"><t t-if="is_ar">الرياض - فرع الريل</t><t t-else="">Riyadh - Alreel</t></span>
-                                    </div>
-                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
-                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
-                                    </a>
-                                </div>
-                                <p class="branch-short-address">
-                                    <t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t>
-                                    <t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t>
-                                </p>
-                                <div class="branch-item-footer">
-                                    <span class="status-indicator branch-status-label" data-status-index="0"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
-                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
-                                </div>
-                            </div>
-                
-                            <!-- Branch 2: Thulaim -->
-                            <div class="branch-item" data-index="1" data-search="riyadh الرياض alreel الريل 2 thulaim ثليم شارع عمر المختار">
-                                <div class="branch-item-top">
-                                    <div class="branch-title-wrap">
-                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
-                                        <span class="branch-city-name"><t t-if="is_ar">الرياض - فرع الريل 2</t><t t-else="">Riyadh - Alreel 2</t></span>
-                                    </div>
-                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
-                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
-                                    </a>
-                                </div>
-                                <p class="branch-short-address">
-                                    <t t-if="is_ar">شارع عمر المختار، حي ثليم، الرياض</t>
-                                    <t t-else="">Omar Al Mukhtar St, Thulaim, Riyadh</t>
-                                </p>
-                                <div class="branch-item-footer">
-                                    <span class="status-indicator branch-status-label" data-status-index="1"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
-                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
-                                </div>
-                            </div>
-                
-                            <!-- Branch 3: Jeddah - Al Baladiah -->
-                            <div class="branch-item" data-index="2" data-search="jeddah جدة al baladiah البلدية طريق الستين">
-                                <div class="branch-item-top">
-                                    <div class="branch-title-wrap">
-                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
-                                        <span class="branch-city-name"><t t-if="is_ar">جدة - فرع البلدية</t><t t-else="">Jeddah - Al Baladiah</t></span>
-                                    </div>
-                                    <a href="https://maps.app.goo.gl/qtTg3upPimNQbpiS6" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
-                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
-                                    </a>
-                                </div>
-                                <p class="branch-short-address">
-                                    <t t-if="is_ar">بداية طريق الستين، حي البلدية، جدة 23334</t>
-                                    <t t-else="">Al Sittin Rd, Al Baladiah District, Jeddah 23334</t>
-                                </p>
-                                <div class="branch-item-footer">
-                                    <span class="status-indicator branch-status-label" data-status-index="2"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
-                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
-                                </div>
-                            </div>
-                
-                            <!-- Branch 4: Jeddah - Al Nakheel -->
-                            <div class="branch-item" data-index="3" data-search="jeddah جدة al nakheel النخيل عارف حكمت arif hikmat">
-                                <div class="branch-item-top">
-                                    <div class="branch-title-wrap">
-                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
-                                        <span class="branch-city-name"><t t-if="is_ar">جدة - فرع النخيل</t><t t-else="">Jeddah - Al Nakheel</t></span>
-                                    </div>
-                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
-                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
-                                    </a>
-                                </div>
-                                <p class="branch-short-address">
-                                    <t t-if="is_ar">شارع عارف حكمت، حي النخيل، جدة 23241</t>
-                                    <t t-else="">Arif Hikmat St, Al Nakheel, Jeddah 23241</t>
-                                </p>
-                                <div class="branch-item-footer">
-                                    <span class="status-indicator branch-status-label" data-status-index="3"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
-                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
-                                </div>
-                            </div>
-                
-                            <!-- Branch 5: Dammam -->
-                            <div class="branch-item" data-index="4" data-search="dammam الدمام al muhammadiyah المحمدية عمر بن عبد العزيز omar bin abdulaziz">
-                                <div class="branch-item-top">
-                                    <div class="branch-title-wrap">
-                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
-                                        <span class="branch-city-name"><t t-if="is_ar">الدمام - فرع المحمدية</t><t t-else="">Dammam - Al Muhammadiyah</t></span>
-                                    </div>
-                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
-                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
-                                    </a>
-                                </div>
-                                <p class="branch-short-address">
-                                    <t t-if="is_ar">6869 شارع عمر بن عبد العزيز، حي المحمدية، الدمام 32432</t>
-                                    <t t-else="">6869 Omar Bin Abdulaziz St, Al Muhammadiyah, Dammam 32432</t>
-                                </p>
-                                <div class="branch-item-footer">
-                                    <span class="status-indicator branch-status-label" data-status-index="4"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
-                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
-                                </div>
-                            </div>
-                
-                            <div id="noBranchFound" class="no-branch-msg d-none">
-                                <i class="fa fa-info-circle"/> 
-                                <t t-if="is_ar">لا توجد فروع مطابقة للبحث</t>
-                                <t t-else="">No branches found matching your search</t>
-                            </div>
-                        </aside>
-                
-                        <!-- Right Column: Interactive Map + Interactive Details Section -->
-                        <main class="branch-view-area">
-                            
-                            <!-- Map Container -->
-                            <div class="map-shell">
-                                <!--
-                                <button type="button" class="map-reset-btn" id="mapResetBtn">
-                                    <i class="fa fa-expand"/> 
-                                    <t t-if="is_ar">عرض جميع الفروع</t>
-                                    <t t-else="">View all branches</t>
-                                </button>-->
-                                
-                                <iframe id="mapResetBtn" src="https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" t-att-title="'خريطة فروع عددكم' if is_ar else 'Edadcom branches map'">
-                                </iframe>
-                            </div>
-                
-                            <!-- Detailed Info Box -->
-                            <div class="branch-detail-panel" id="branchDetailPanel">
-                                
-                                <!-- Panel Header -->
-                                <div class="detail-panel-header">
-                                    <span class="status-indicator" id="detailStatus"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
-                                    <span class="details-badge"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t></span>
-                                </div>
-                
-                                <!-- Detail Body -->
-                                <div class="detail-panel-body">
-                                    
-                                    <!-- Working Hours -->
-                                    <div class="detail-row">
-                                        <div class="detail-row-header">
-                                            <img src="https://www.edadcom.com/web/image/384273-7ff72ebe/clock-icon.svg?height=256" alt="working-hours-icon" fetchpriority="high" loading="eager"/>
-                                            <span class="detail-title"><t t-if="is_ar">أوقات العمل</t><t t-else="">Working Hours</t></span>
-                                        </div>
-                                        <div class="detail-row-content">
-                                            <p class="days-text" id="detailDays"><t t-if="is_ar">السبت - الخميس: 8:00 صباحاً - 9:00 مساءً</t><t t-else="">Saturday - Thursday: 8:00 AM - 9:00 PM</t></p>
-                                            <p class="time-text" id="detailTime"><t t-if="is_ar">الجمعة: 4:00 مساءً - 8:00 مساءً</t><t t-else="">Friday: 4:00 PM - 8:00 PM</t></p>
-                                        </div>
-                                    </div>
-                
-                                    <!-- Phone Number -->
-                                    <div class="detail-row">
-                                        <div class="detail-row-header">
-                                            <img src="https://www.edadcom.com/web/image/384274-bb49e173/mobile-phone-icon.svg?height=256" alt="phone-icon" fetchpriority="high" loading="eager"/>
-                                            <span class="detail-title"><t t-if="is_ar">رقم الهاتف</t><t t-else="">Phone Number</t></span>
-                                        </div>
-                                        <div class="detail-row-content">
-                                            <a href="tel:920011599" id="detailPhone" class="detail-link-text">+966 9200 11599</a>
-                                        </div>
-                                    </div>
-                
-                                    <!-- Location -->
-                                    <div class="detail-row">
-                                        <div class="detail-row-header">
-                                            <img src="https://www.edadcom.com/web/image/384275-906d1709/marker-pin-icon.svg?height=256" alt="location-icon" fetchpriority="high" loading="eager"/>
-                                            <span class="detail-title"><t t-if="is_ar">الموقع</t><t t-else="">Location</t></span>
-                                        </div>
-                                        <div class="detail-row-content">
-                                            <p class="address-text" id="detailAddress"><t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t><t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t></p>
-                                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" id="detailDirectionsUrl" class="get-directions-btn">
-                                                <t t-if="is_ar">الحصول على الاتجاهات</t><t t-else="">Get Directions</t>
-                                            </a>
-                                        </div>
-                                    </div>
-                
-                                </div>
-                            </div>
-                
-                        </main>
-                    </div>
-    
-                 <section class="support" aria-labelledby="support-title">
-                    <div class="shell">
-                        <div class="support-card">
-                            <div>
-                                <span class="eyebrow"><t t-if="is_ar">خدمة ما بعد البيع</t><t t-else="">After-Sales Support</t></span>
-                                <h2 id="support-title"><t t-if="is_ar">العلاقة مع العميل لا تنتهي عند الشراء.</t><t t-else="">The customer relationship does not end at checkout.</t></h2>
-                                <p><t t-if="is_ar">نوفر قنوات واضحة للاستفسارات وخدمة العملاء والدعم بعد البيع، كما تتوفر مراكز صيانة معتمدة لمعدات CAT وHD وفق شروط الضمان.</t><t t-else="">We provide clear channels for enquiries, customer service, and after-sales support. Authorized service centers are also available for CAT and HD equipment in accordance with warranty terms, supporting customers beyond the purchase.</t></p>
-                            </div>
-                            <div class="support-actions">
-                                <a href="tel:+966920011599" class="btnx btn-primaryx"><i class="fa fa-phone" aria-hidden="true"/>920011599</a>
-                                <a href="/contactus" class="btnx btn-secondaryx"><i class="fa fa-envelope-o" aria-hidden="true"/><t t-if="is_ar">تواصل معنا</t><t t-else="">Contact Us</t></a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-         <!--   <script type="text/javascript">
-                (function () {
-                    var root=document.querySelector('.edadcom-about-v18');
-                    if(!root){return;}
-                    var map=root.querySelector('#edadcomBranchesMap');
-                    if(!map){return;}
-                    var overview='https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed';
-                    var branches=['24.6415977,46.7220875','24.6429465,46.7262959','شركة عددكم التجارية جدة Edadcom Trading Co, طريق الستين, البلدية, جدة 23334','21.5186413,39.2508771','26.4455411,50.0566735'];
-                    function clearActive(){
-                        root.querySelectorAll('.branch-card').forEach(function(card){card.classList.remove('is-active');});
-                    }
-                    root.addEventListener('click',function(event){
-                        var button=event.target.closest('.branch-select');
-                        if(!button||!root.contains(button)){return;}
-                        var index=parseInt(button.getAttribute('data-branch-index'),10);
-                        var query=branches[index];
-                        if(!query){return;}
-                        map.src='https://www.google.com/maps?q='+encodeURIComponent(query)+'&amp;z=17&amp;output=embed';
-                        clearActive();
-                        var card=button.closest('.branch-card');
-                        if(card){card.classList.add('is-active');}
-                        if(window.matchMedia&amp;&amp;window.matchMedia('(max-width: 1199px)').matches){
-                            map.scrollIntoView({behavior:'smooth',block:'center'});
-                        }
-                    });
-                    var reset=root.querySelector('.map-reset');
-                    if(reset){
-                        reset.addEventListener('click',function(){
-                            map.src=overview;
-                            clearActive();
-                        });
-                    }
-                })();
-                
-            </script>-->
-            
-            <script type="text/javascript">
-    //
-        (function () {
-            var overviewMap = 'https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed';
-            
-            // 0: Sun, 1: Mon, 2: Tue, 3: Wed, 4: Thu, 5: Fri, 6: Sat
-            var branchesData = [
-                {
-                    city_ar: "الرياض - فرع الريل",
-                    city_en: "Riyadh - Alreel Branch",
-                    address_ar: "طريق عمر بن الخطاب، الريل، الرياض 12645",
-                    address_en: "Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645",
-                    days_ar: "السبت - الخميس: 8:00 صباحاً - 9:00 مساءً",
-                    days_en: "Saturday - Thursday: 8:00 AM - 9:00 PM",
-                    time_ar: "الجمعة: 4:00 مساءً - 8:00 مساءً",
-                    time_en: "Friday: 4:00 PM - 8:00 PM",
-                    phone: "+966 9200 11599",
-                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
-                    startMin: 8 * 60,            // 8:00
-                    endMin: 21 * 60,            // 21:00
-                    friStartMin: 16 * 60,        // Friday 16:00
-                    friEndMin: 20 * 60,          // Friday 20:00
-                    query: "24.6415977,46.7220875",
-                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875"
-                },
-                {
-                    city_ar: "الرياض - فرع الريل 2",
-                    city_en: "Riyadh - Alreel 2 Branch",
-                    address_ar: "شارع عمر المختار، حي ثليم، الرياض",
-                    address_en: "Omar Al Mukhtar St, Thulaim, Riyadh",
-                    days_ar: "الأحد - الخميس",
-                    days_en: "Sunday- Thursday",
-                    time_ar: "8:00 صباحاً - 8:00 مساءً",
-                    time_en: "8:00 AM - 8:00 PM",
-                    phone: "+966 9200 11599",
-                    workDays: [0, 1, 2, 3, 4],    // Sun - Thu
-                    startMin: 8 * 60,            // 8:00
-                    endMin: 20 * 60,             // 20:00
-                    query: "24.6429465,46.7262959",
-                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959"
-                },
-                {
-                    city_ar: "جدة - فرع البلدية",
-                    city_en: "Jeddah - Al Baladiah Branch",
-                    address_ar: "بداية طريق الستين، حي البلدية، جدة 23334",
-                    address_en: "Al Sittin Rd, Al Baladiah District, Jeddah 23334",
-                    days_ar: "السبت - الخميس",
-                    days_en: "Saturday- Thursday",
-                    time_ar: "8:00 صباحاً - 8:00 مساءً",
-                    time_en: "8:00 AM - 8:00 PM",
-                    phone: "+966 9200 11599",
-                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
-                    startMin: 8 * 60,            // 8:00
-                    endMin: 20 * 60,            // 20:00
-                    query: "شركة عددكم التجارية جدة Edadcom Trading Co, طريق الستين, البلدية, جدة 23334",
-                    maps_url: "https://maps.app.goo.gl/qtTg3upPimNQbpiS6"
-                },
-                {
-                    city_ar: "جدة - فرع النخيل",
-                    city_en: "Jeddah - Al Nakheel Branch",
-                    address_ar: "شارع عارف حكمت، حي النخيل، جدة 23241",
-                    address_en: "Arif Hikmat St, Al Nakheel, Jeddah 23241",
-                    days_ar: "السبت - الخميس",
-                    days_en: "Saturday- Thursday",
-                    time_ar: "8:00 صباحاً - 6:00 مساءً",
-                    time_en: "8:00 AM - 6:00 PM",
-                    phone: "+966 9200 11599",
-                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
-                    startMin: 8 * 60,            // 8:00
-                    endMin: 18 * 60,            // 18:00
-                    query: "21.5186413,39.2508771",
-                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771"
-                },
-                {
-                    city_ar: "الدمام - فرع المحمدية",
-                    city_en: "Dammam - Al Muhammadiyah Branch",
-                    address_ar: "6869 شارع عمر بن عبد العزيز، حي المحمدية، الدمام 32432",
-                    address_en: "6869 Omar Bin Abdulaziz St, Al Muhammadiyah, Dammam 32432",
-                    days_ar: "السبت - الخميس",
-                    days_en: "Saturday- Thursday",
-                    time_ar: "8:00 صباحاً - 8:00 مساءً",
-                    time_en: "8:00 AM - 8:00 PM",
-                    phone: "+966 9200 11599",
-                    workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
-                    startMin: 8 * 60,            // 8:00
-                    endMin: 20 * 60,            // 20:00
-                    query: "26.4455411,50.0566735",
-                    maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735"
-                }
-            ];
-
-            // Helper to check if branch is currently open (Saudi Arabia Time UTC+3)
-            function isBranchOpen(branch) {
-                try {
-                    var saudiDate = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Riyadh" }));
-                    var currentDay = saudiDate.getDay();
-                    var currentMinutes = saudiDate.getHours() * 60 + saudiDate.getMinutes();
-
-                    if (currentDay === 5 &amp;&amp; branch.friStartMin != null) {
-                        return currentMinutes &gt;= branch.friStartMin &amp;&amp; currentMinutes &lt; branch.friEndMin;
-                    }
-
-                    var isDayAllowed = branch.workDays.indexOf(currentDay) !== -1;
-                    var isTimeAllowed = currentMinutes &gt;= branch.startMin &amp;&amp; currentMinutes &lt; branch.endMin;
-
-                    return isDayAllowed &amp;&amp; isTimeAllowed;
-                } catch (e) {
-                    return true;
-                }
-            }
-
-            function initStoresPage() {
-                var root = document.querySelector('.edadcom-stores-page');
-                if (!root) return;
-
-                var isAr = root.getAttribute('dir') === 'rtl';
-                var branchItems = root.querySelectorAll('.branch-item');
-                var mapIframe = root.querySelector('#edadcomBranchesMap');
-                var resetBtn = root.querySelector('#mapResetBtn');
-                
-                var detailDays = root.querySelector('#detailDays');
-                var detailTime = root.querySelector('#detailTime');
-                var detailPhone = root.querySelector('#detailPhone');
-                var detailAddress = root.querySelector('#detailAddress');
-                var detailDirectionsUrl = root.querySelector('#detailDirectionsUrl');
-                var detailStatus = root.querySelector('#detailStatus');
-
-                // Initialize all branch badges (Open/Closed status)
-                function updateAllStatusBadges() {
-                    branchesData.forEach(function (branch, idx) {
-                        var open = isBranchOpen(branch);
-                        var statusElements = root.querySelectorAll('.branch-status-label[data-status-index="' + idx + '"]');
-                        
-                        statusElements.forEach(function (el) {
-                            var textSpan = el.querySelector('.status-text');
-                            if (open) {
-                                el.classList.remove('is-closed');
-                                if (textSpan) textSpan.textContent = isAr ? 'مفتوح' : 'Open';
-                            } else {
-                                el.classList.add('is-closed');
-                                if (textSpan) textSpan.textContent = isAr ? 'مغلق' : 'Closed';
-                            }
-                        });
-                    });
-                }
-
-                // Update detail card &amp; map
-                function updateDetailsAndMap(index) {
-                    var data = branchesData[index];
-                    if (!data) return;
-
-                    // Update Map
-                    if (mapIframe &amp;&amp; data.query) {
-                        mapIframe.src = 'https://www.google.com/maps?q=' + encodeURIComponent(data.query) + '&amp;z=16&amp;output=embed';
-                    }
-
-                    // Update Status in detail box
-                    var open = isBranchOpen(data);
-                    if (detailStatus) {
-                        var statusText = detailStatus.querySelector('.status-text');
-                        if (open) {
-                            detailStatus.classList.remove('is-closed');
-                            if (statusText) statusText.textContent = isAr ? 'مفتوح' : 'Open';
-                        } else {
-                            detailStatus.classList.add('is-closed');
-                            if (statusText) statusText.textContent = isAr ? 'مغلق' : 'Closed';
-                        }
-                    }
-
-                    // Update Info in Details Panel
-                    if (detailDays) detailDays.textContent = isAr ? data.days_ar : data.days_en;
-                    if (detailTime) detailTime.textContent = isAr ? data.time_ar : data.time_en;
-                    if (detailPhone) {
-                        detailPhone.textContent = data.phone;
-                        detailPhone.setAttribute('href', 'tel:920011599');
-                    }
-                    if (detailAddress) detailAddress.textContent = isAr ? data.address_ar : data.address_en;
-                    if (detailDirectionsUrl) detailDirectionsUrl.setAttribute('href', data.maps_url);
-
-                    // Active highlight state
-                    branchItems.forEach(function(item) {
-                        item.classList.remove('is-active');
-                    });
-
-                    var currentItem = root.querySelector('.branch-item[data-index="' + index + '"]');
-                    if (currentItem) {
-                        currentItem.classList.add('is-active');
-                    }
-                }
-
-                // Initial status run
-                updateAllStatusBadges();
-                updateDetailsAndMap(0);
-
-                // Branch card click handler
-                branchItems.forEach(function (item) {
-                    item.addEventListener('click', function (e) {
-                        if (e.target.closest('.branch-nav-btn')) return;
-
-                        var index = parseInt(this.getAttribute('data-index'), 10);
-                        updateDetailsAndMap(index);
-
-                        if (window.innerWidth &lt; 992 &amp;&amp; mapIframe) {
-                            mapIframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                    });
-                });
-
-                // Reset Map Button Handler
-                if (resetBtn &amp;&amp; mapIframe) {
-                    resetBtn.addEventListener('click', function () {
-                        mapIframe.src = overviewMap;
-                        branchItems.forEach(function(item) {
-                            item.classList.remove('is-active');
-                        });
-                    });
-                }
-
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initStoresPage);
-            } else {
-                initStoresPage();
-            }
-        })();
-    //
-    </script>
-            
-            <style>
-                :root{
-                    --orange-color: #F26426;
-                    --main-color: #F26122;
-                    --main-text-color: #0C0D0D;
-                    --gray-color: #57595B;
                 }
                 /*start Update About-Us Page*/
                 .edadcom-about-v18,
@@ -1313,11 +534,692 @@
                     }
                 }
                 
-                
+                .edadcom-about-v18 .service-row{
+                    justify-content: space-between;
+                }
             </style>
+
+                <section class="hero" aria-labelledby="about-title">
+                    <div class="shell">
+                        <div class="hero-grid">
+                            <div class="hero-copy">
+                                <span class="eyebrow"><t t-if="is_ar">شركة عددكم التجارية · منذ 2015</t><t t-else="">Edadcom Trading Company · Since 2015</t></span>
+                                <h1 id="about-title" class="title-xl"><t t-if="is_ar">خبرة متخصصة في العدد والمعدات، وحضور يخدم مختلف مناطق المملكة.</t><t t-else="">Specialist expertise in tools and equipment, with reach across Saudi Arabia.</t></h1>
+                                <p class="lead"><t t-if="is_ar">تخدم عددكم الأفراد والمهنيين والتجار والشركات عبر صالات العرض والجملة ومبيعات الشركات والمشاريع والتجارة الإلكترونية، مع محفظة واسعة من المنتجات والعلامات المهنية.</t><t t-else="">Edadcom serves individual customers, professionals, traders, and businesses through showrooms, wholesale, corporate and project sales, and e-commerce, backed by a broad portfolio of professional products and brands.</t></p>
+                                <div class="hero-actions">
+                                    <a href="/shop" class="btnx btn-primaryx">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"/>
+                                            <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"/>
+                                            <path d="M1 2h3l2.6 11.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.5L22 6H5.2"/>
+                                        </svg>
+                                        <t t-if="is_ar">تسوق أونلاين</t><t t-else="">Shop Online</t></a>
+                                    <a href="/corporate-sales" class="btnx btn-secondaryx">
+                                        <!-- الشركات -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="3" y="7" width="18" height="13" rx="2"/>
+                                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            <path d="M3 12h18"/>
+                                            <circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/>
+                                        </svg>
+                                        <t t-if="is_ar">مبيعات الشركات</t><t t-else="">Corporate Sales</t></a>
+                                </div>
+                            </div>
+                            <figure class="hero-photo">
+                                <img src="/web/image/327421-073e7b55/EDADCOM%20%282%29.webp" t-att-alt="'مبنى شركة عددكم التجارية' if is_ar else 'Edadcom Trading Company building'" loading="eager" fetchpriority="high" decoding="async"/>
+                            </figure>
+                        </div>
+                        <div class="facts" t-att-aria-label="'عددكم في أرقام' if is_ar else 'Edadcom at a glance'">
+                            <div class="fact">
+                                <div class="col-span">
+                                    <img src="https://www.edadcom.com/web/image/394601-5a13cd9e/calendar.svg?height=256" alt="edadcom"/>
+                                    <span class="fact-value">2015</span>
+                                </div>
+                                <span><t t-if="is_ar">بداية رحلة عددكم</t><t t-else="">The start of Edadcom's journey</t></span></div>
+                            <div class="fact">
+                                <div class="col-span">
+                                    <img src="https://www.edadcom.com/web/image/394604-88dbfcf3/building-05.svg?height=256" alt="edadcom"/>
+                                    <span class="proof-value">5</span>
+                                </div>
+                                <span><t t-if="is_ar">فروع في الرياض وجدة والدمام</t><t t-else="">Branches in Riyadh, Jeddah and Dammam</t></span></div>
+                            <div class="fact">
+                                
+                                <div class="col-span">
+                                    <img src="https://www.edadcom.com/web/image/394606-7379be85/cube-01.svg?height=256" alt="edadcom"/>
+                                    <span class="fact-value">15,000+</span>
+                                </div>
+                                <span><t t-if="is_ar">صنف ضمن محفظة المنتجات</t><t t-else="">Products across our portfolio</t></span></div>
+                            <div class="fact">
+                                <div class="col-span">
+                                    <img src="https://www.edadcom.com/web/image/394607-136d099a/globe-02.svg?height=256" alt="edadcom"/>
+                                    <span class="fact-value">1</span>
+                                </div>
+                                <span><t t-if="is_ar">متجر إلكتروني يخدم مختلف مناطق المملكة</t><t t-else="">Online store serving customers across Saudi Arabia</t></span></div>
+                        </div>
+                    </div>
+                </section>
+    
+                <section class="story" aria-labelledby="story-title">
+                    <div class="shell">
+                        <div class="story-panel">
+                            <div>
+                                <span class="eyebrow"><t t-if="is_ar">من نحن</t><t t-else="">Who We Are</t></span>
+                                <h2 class="title-lg" id="story-title"><t t-if="is_ar">شركة نمت مع السوق، وتطورت حول احتياجات عملائها.</t><t t-else="">A company that grew with the market and evolved around customer needs.</t></h2>
+                            </div>
+                            <div class="story-copy">
+                                <p class="opening"><t t-if="is_ar">بدأت عددكم عام 2015 بصالة عرض متخصصة في العدد والمعدات. ومع اتساع قاعدة العملاء، توسعت محفظة المنتجات وتطورت قنوات البيع لتخدم الأفراد والمهنيين والتجار والشركات بطريقة أكثر مرونة وتخصصًا.</t><t t-else="">Edadcom began in 2015 as a specialist tools and equipment showroom. As our customer base expanded, so did our product portfolio and sales channels, allowing us to serve individuals, professionals, traders, and businesses with greater flexibility and focus.</t></p>
+                                <p><t t-if="is_ar">تغطي محفظتنا احتياجات الصيانة والإنشاءات والصناعة والميكانيكا والورش، من الأدوات اليدوية والكهربائية إلى المعدات والملحقات، ضمن تشكيلة تتجاوز 15,000 صنف.</t><t t-else="">Our portfolio supports maintenance, construction, industrial, mechanical, and workshop applications, spanning hand tools, power tools, equipment, and accessories across more than 15,000 products.</t></p>
+                                <p><t t-if="is_ar">الهدف ليس الاتساع وحده؛ بل أن يصل العميل إلى المنتج المناسب عبر القناة التي تناسب طريقة عمله وشرائه، سواء من صالة العرض أو الجملة أو مبيعات الشركات أو المتجر الإلكتروني.</t><t t-else="">Scale is not the objective on its own. Our focus is helping each customer reach the right product through the channel that best fits how they work and buy—showroom, wholesale, corporate sales, or online.</t></p>
+                                <div class="trust-line">
+                                    <span>
+                                        <img src="https://www.edadcom.com/web/image/395000-719655ce/check-icon.svg?height=256" alt="check-icon"/>
+                                        <t t-if="is_ar">خبرة في السوق السعودي</t><t t-else="">Saudi market experience</t></span>
+                                    <span>
+                                        <img src="https://www.edadcom.com/web/image/395000-719655ce/check-icon.svg?height=256" alt="check-icon"/>
+                                        <t t-if="is_ar">تشكيلة واسعة ومتخصصة</t><t t-else="">Broad, specialized portfolio</t></span>
+                                    <span>
+                                        <img src="https://www.edadcom.com/web/image/395000-719655ce/check-icon.svg?height=256" alt="check-icon"/>
+                                        <t t-if="is_ar">قنوات تخدم الأفراد والأعمال</t><t t-else="">Channels for consumers and businesses</t></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    
+                <section class="channels" aria-labelledby="channels-title">
+                    <div class="shell">
+                        <div class="section-head">
+                            <div>
+                                <span class="eyebrow"><t t-if="is_ar">قنوات أعمالنا</t><t t-else="">Our Business Channels</t></span>
+                                <h2 class="title-lg" id="channels-title"><t t-if="is_ar">طرق شراء مختلفة، بمعيار خدمة واحد.</t><t t-else="">Different ways to buy, one standard of service.</t></h2>
+                            </div>
+                            <p class="lead"><t t-if="is_ar">تنظم عددكم أعمالها حول احتياج العميل: معاينة مباشرة في صالات العرض، قناة متخصصة للجملة، فريق لمبيعات الشركات والمشاريع، وتجربة إلكترونية متاحة في مختلف مناطق المملكة.</t><t t-else="">Edadcom structures its business around customer needs: direct showroom access, a dedicated wholesale channel, specialist corporate and project sales, and a digital shopping experience available across Saudi Arabia.</t></p>
+                        </div>
+                        <div class="service-board">
+                            <div class="service-row">
+                                <div>
+                                    <div class="col-icon">
+                                        <img src="https://www.edadcom.com/web/image/395050-ed555147/showrooms-icon.svg?height=256" alt="showrooms"/>
+                                        <h3><t t-if="is_ar">صالات العرض</t><t t-else="">Showrooms</t></h3>
+                                    </div>
+                                    <p><t t-if="is_ar">معاينة المنتجات مباشرة والحصول على مساعدة مهنية في الاختيار بحسب الاستخدام والمواصفات.</t><t t-else="">See products first-hand and get professional guidance based on application and specification.</t></p>
+                                </div>
+                                <a href="#locations" class="service-link">
+                                    <t t-if="is_ar">الفروع</t><t t-else="">Branches</t>
+                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
+                                    </a>
+                            </div>
+                            <div class="service-row">
+                                <div>
+                                    <div class="col-icon">
+                                        <img src="https://www.edadcom.com/web/image/395051-34f02403/wholesale-icon.svg?height=256" alt="wholesale"/>
+                                        <h3><t t-if="is_ar">الجملة</t><t t-else="">البيع بالجملة</t></h3>
+                                    </div>
+                                    <p><t t-if="is_ar">قناة مخصصة للتجار والعملاء التجاريين، بخدمة تتناسب مع طبيعة أعمال الجملة ومتطلباتها.</t><t t-else="">A dedicated channel for traders and commercial customers, structured around wholesale business needs.</t></p>
+                                </div>
+                                <a href="/contactus" class="service-link">
+                                    <t t-if="is_ar">تواصل معنا</t><t t-else="">Contact us</t>
+                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
+                                    </a>
+                            </div>
+                            <div class="service-row">
+                                <div>
+                                    <div class="col-icon">
+                                        <img src="https://www.edadcom.com/web/image/395052-16929c73/corporate-sales-icon.svg?height=256" alt="corporate-sales"/>
+                                        <h3><t t-if="is_ar">مبيعات الشركات والمشاريع</t><t t-else="">Corporate &amp; Project Sales</t></h3>
+                                    </div>
+                               
+                                    <p><t t-if="is_ar">فريق مختص لخدمة الشركات والجهات واحتياجات المشاريع، مع متابعة مباشرة من الاستفسار حتى إتمام الطلب.</t><t t-else="">A specialist team for companies, organizations, and projects, with direct follow-up from enquiry through order completion.</t></p>
+                               </div> 
+                                <a href="/corporate-sales" class="service-link">
+                                    <t t-if="is_ar">مبيعات الشركات</t><t t-else="">Corporate sales</t>
+                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
+                                    </a>
+                            </div>
+                            <div class="service-row">
+                                <div>
+                                    <div class="col-icon">
+                                        <img src="https://www.edadcom.com/web/image/395053-2485985d/ecommerce-icon.svg?height=256" alt="ecommerce-icon"/>
+                                        <h3><t t-if="is_ar">التجارة الإلكترونية</t><t t-else="">E-commerce</t></h3>
+                                    </div>
+                                    <p><t t-if="is_ar">المتجر والتطبيقات يضعان الفئات والعلامات والمنتجات والعروض في متناول العملاء في مختلف مناطق المملكة.</t><t t-else="">Our online store and apps make categories, brands, products, and offers accessible to customers across Saudi Arabia.</t></p>
+                                </div>
+                                <a href="/shop" class="service-link">
+                                    <t t-if="is_ar">زيارة المتجر</t><t t-else="">Visit store</t>
+                                    <img src="https://www.edadcom.com/web/image/395073-291ab42c/arrow-up-right-icon.svg?height=256" alt="arrow-up-right-icon"/>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    
+                <section class="online" aria-labelledby="online-title">
+                    <div class="shell">
+                        <div class="online-grid">
+                            <div class="online-copy">
+                                <span class="eyebrow"><t t-if="is_ar">عددكم أونلاين</t><t t-else="">Edadcom Online</t></span>
+                                <h2 class="title-lg" id="online-title"><t t-if="is_ar">نفس خبرة عددكم، متاحة أينما كان العميل.</t><t t-else="">The same Edadcom expertise, available wherever the customer is.</t></h2>
+                                <p class="lead"><t t-if="is_ar">يعكس متجر عددكم الإلكتروني تنوع أعمالنا ومنتجاتنا: تصفح حسب الفئة أو العلامة التجارية، الوصول إلى أحدث المنتجات والعروض، وتجربة شراء متوافقة مع الكمبيوتر والجوال. كما تدعم تطبيقات عددكم هذا الحضور الرقمي لتوسيع الوصول إلى العملاء في مختلف مناطق المملكة.</t><t t-else="">Edadcom Online reflects the breadth of our business and product range: browse by category or brand, discover new products and offers, and shop through a responsive desktop and mobile experience. Our apps extend that digital access to customers across Saudi Arabia.</t></p>
+                                <div class="online-features">
+                                    <div class="online-feature"><img src="https://www.edadcom.com/web/image/395594-d14fb12a/grid-01.svg?height=256" alt="grid-icon"/><span><t t-if="is_ar">تصفح منظم حسب الفئات والعلامات التجارية</t><t t-else="">Structured browsing by category and brand</t></span></div>
+                                    <div class="online-feature"><img src="https://www.edadcom.com/web/image/395595-8f3aa8ef/sale-02.svg?height=256" alt="sale-icon"/><span><t t-if="is_ar">أحدث المنتجات والعروض في مكان واحد</t><t t-else="">New products and offers in one place</t></span></div>
+                                    <div class="online-feature"><img src="https://www.edadcom.com/web/image/395596-39c920de/phone-02.svg?height=256" alt="phone-icon"/><span><t t-if="is_ar">تجربة متوافقة مع الكمبيوتر والجوال والتطبيقات</t><t t-else="">A connected experience across desktop, mobile, and apps</t></span></div>
+                                </div>
+                                <div class="online-actions">
+                                    <a href="/shop" class="btnx btn-primaryx"><t t-if="is_ar">زيارة المتجر الإلكتروني</t><t t-else="">Visit Online Store</t></a>
+                                    <a href="/shop/all-brands" class="btnx btn-secondaryx"><t t-if="is_ar">استعرض العلامات</t><t t-else="">Browse Brands</t></a>
+                                </div>
+                            </div>
+                            <figure class="online-photo">
+                                
+                                <t t-if="is_ar">
+                                    <img src="https://www.edadcom.com/web/image/395654-08dcf93c/edadcom-online-bg-ar.jpg" alt="edadcom-online" fetchpriority="high" loading="eager"/>
+                                </t>
+                                <t t-else="">
+                                    <img src="https://www.edadcom.com/web/image/395653-8e8e1ac6/edadcom-online-bg-en.jpg" alt="edadcom-online" fetchpriority="high" loading="eager"/>
+                                </t>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+    
+                <section class="brands" aria-labelledby="brands-title">
+                    <div class="shell">
+                        <div class="section-head">
+                            <div>
+                                <span class="eyebrow"><t t-if="is_ar">محفظة العلامات</t><t t-else="">Brand Portfolio</t></span>
+                                <h2 class="title-lg" id="brands-title"><t t-if="is_ar">خيارات مهنية مبنية على الأداء والثقة.</t><t t-else="">Professional choice built around performance and trust.</t></h2>
+                            </div>
+                            <p class="lead"><t t-if="is_ar">تجمع عددكم بين علامات رئيسية ومحفظة أوسع من العلامات المهنية والعالمية، بما يمنح العملاء خيارات متعددة بحسب طبيعة الاستخدام والمواصفات والميزانية.</t><t t-else="">Edadcom combines key brands with a wider portfolio of professional and international names, giving customers choice across applications, specifications, and budgets.</t></p>
+                        </div>
+                        <div class="brand-focus">
+                            <article class="brand-card">
+                                <div class="brand-logo"><a href="/shop?attrib=1-20"><img src="/web/image/product.attribute.value/20/dr_image?unique=1788853045" alt="CAT" loading="lazy"/></a></div>
+                                <span class="brand-relation"><t t-if="is_ar">وكالة حصرية لأدوات CAT الكهربائية</t><t t-else="">Exclusive Agency · CAT Power Tools</t></span>
+                                <p><t t-if="is_ar">أدوات كهربائية وملحقات للاستخدامات المهنية والعملية، ضمن مجموعة واسعة من الحلول الموجهة للعمل.</t><t t-else="">Power tools and accessories for professional and practical applications across a broad working range.</t></p>
+                            </article>
+                            <article class="brand-card">
+                                <div class="brand-logo"><a href="/shop?attrib=1-250"><img src="/web/image/324523-10ce1b44/hd-brand-img.svg" alt="HD" loading="lazy"/></a></div>
+                                <span class="brand-relation"><t t-if="is_ar">مصممة لأداء يعتمد عليه</t><t t-else="">Engineered for Dependable Performance</t></span>
+                                <p><t t-if="is_ar">أدوات ومعدات بمواصفات مهنية تركز على جودة التصنيع والمتانة والأداء الموثوق والقيمة العملية.</t><t t-else="">Professional-grade tools and equipment focused on build quality, durability, dependable performance, and practical value.</t></p>
+                            </article>
+                            <article class="brand-card">
+                                <div class="brand-logo"><a href="/shop?attrib=1-1314"><img src="/web/image/324524-e6ca290c/wiha-brand-img.svg" alt="Wiha" loading="lazy"/></a></div>
+                                <span class="brand-relation"><t t-if="is_ar">موزع معتمد</t><t t-else="">Authorized distributor</t></span>
+                                <p><t t-if="is_ar">أدوات يدوية احترافية معروفة بالدقة والجودة، للاستخدامات الفنية والمهنية التي تتطلب مستوى عالياً من الاعتمادية.</t><t t-else="">Professional hand tools known for precision and quality in technical applications that demand a high level of reliability.</t></p>
+                            </article>
+                        </div>
+                        <div class="logo-strip" t-att-aria-label="'علامات مختارة' if is_ar else 'Selected brands'">
+                            <a class="logo-tile" href="/shop?attrib=1-197"><img src="/web/image/product.attribute.value/197/dr_image?unique=1746249564" alt="DELI" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-3075"><img src="/web/image/product.attribute.value/3075/dr_image?unique=1744184300" alt="AEG" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-333"><img src="/web/image/product.attribute.value/333/dr_image?unique=1741587455" alt="TOPTUL" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-4315"><img src="/web/image/product.attribute.value/4315/dr_image?unique=1745489960" alt="SATA" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-2633"><img src="/web/image/product.attribute.value/2633/dr_image?unique=1744309870" alt="Makita" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-6210"><img src="/web/image/product.attribute.value/6210/dr_image?unique=1758091801" alt="MEGA" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-3390"><img src="/web/image/product.attribute.value/3390/dr_image?unique=1744457200" alt="3M" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-819"><img src="/web/image/product.attribute.value/819/dr_image?unique=1741808799" alt="KYORITSU" loading="lazy"/></a>
+                            <a class="logo-tile" href="/shop?attrib=1-1442"><img src="/web/image/product.attribute.value/1442/dr_image?unique=1742416143" alt="KOBELCO" loading="lazy"/></a>
+                        </div>
+                        <div class="brands-more"><a href="/shop/all-brands"><t t-if="is_ar">عرض جميع العلامات التجارية</t><t t-else="">View all brands</t></a></div>
+                    </div>
+                </section>
+    
+                <section class="direction" aria-labelledby="direction-title">
+                    <div class="shell">
+                        <span class="eyebrow"><t t-if="is_ar">رؤيتنا وقيمنا</t><t t-else="">Vision &amp; Values</t></span>
+                        <h2 class="title-lg" id="direction-title"><t t-if="is_ar">نمو يستند إلى الثقة، لا إلى التوسع وحده.</t><t t-else="">Growth built on trust, not expansion alone.</t></h2>
+                        <div class="direction-shell">
+                            <div class="direction-grid">
+                                <article class="direction-card">
+                                    <div class="direction-card-head"><i class="fa fa-eye" aria-hidden="true"/><h3><t t-if="is_ar">رؤيتنا</t><t t-else="">Our Vision</t></h3></div>
+                                    <p><t t-if="is_ar">أن تكون عددكم الخيار الأول والمصدر الأكثر موثوقية للعدد والمعدات في المملكة، عبر منتجات عالية الجودة وتنوع يلائم احتياجات القطاعات المختلفة.</t><t t-else="">To be the first choice and most trusted source for tools and equipment in Saudi Arabia, offering quality products and a range that serves the needs of different sectors.</t></p>
+                                </article>
+                                <article class="direction-card">
+                                    <div class="direction-card-head"><i class="fa fa-bullseye" aria-hidden="true"/><h3><t t-if="is_ar">رسالتنا</t><t t-else="">Our Mission</t></h3></div>
+                                    <p><t t-if="is_ar">تلبية احتياجات السوق السعودي بمنتجات موثوقة وخيارات متنوعة وخدمة مهنية عبر قنواتنا المختلفة، بما يساعد عملاءنا على إنجاز أعمالهم بكفاءة وثقة.</t><t t-else="">To meet the needs of the Saudi market with dependable products, broad choice, and professional service across our channels, helping customers work with confidence and efficiency.</t></p>
+                                </article>
+                            </div>
+                            <div class="values" t-att-aria-label="'قيم عددكم الأساسية' if is_ar else 'Edadcom core values'">
+                                <span><t t-if="is_ar">الجودة أولًا</t><t t-else="">Quality First</t></span>
+                                <span><t t-if="is_ar">الصدق والثقة</t><t t-else="">Honesty &amp; Trust</t></span>
+                                <span><t t-if="is_ar">خدمة عمل احترافية</t><t t-else="">Professional Customer Service</t></span>
+                                <span><t t-if="is_ar">التحسين المستمر</t><t t-else="">Continuous Improvement</t></span>
+                                <span><t t-if="is_ar">روح الفريق</t><t t-else="">Team Spirit</t></span>
+                                <span><t t-if="is_ar">القيمة مقابل السعر</t><t t-else="">Value for Money</t></span>
+                                <span><t t-if="is_ar">السلامة والصحة</t><t t-else="">Safety &amp; Health</t></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                    <!-- Main Layout Grid -->
+                <div class="stores-grid-layout">
+                        
+                        <!-- Left Column: Branches Directory -->
+                        <aside class="branches-sidebar" id="branchesList">
+                            
+                            <!-- Branch 1: Alreel -->
+                            <div class="branch-item is-active" data-index="0" data-search="riyadh الرياض alreel الريل طريق عمر بن الخطاب">
+                                <div class="branch-item-top">
+                                    <div class="branch-title-wrap">
+                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                                        <span class="branch-city-name"><t t-if="is_ar">الرياض - فرع الريل</t><t t-else="">Riyadh - Alreel</t></span>
+                                    </div>
+                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                                    </a>
+                                </div>
+                                <p class="branch-short-address">
+                                    <t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t>
+                                    <t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t>
+                                </p>
+                                <div class="branch-item-footer">
+                                    <span class="status-indicator branch-status-label" data-status-index="0"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                                </div>
+                            </div>
+                
+                            <!-- Branch 2: Thulaim -->
+                            <div class="branch-item" data-index="1" data-search="riyadh الرياض alreel الريل 2 thulaim ثليم شارع عمر المختار">
+                                <div class="branch-item-top">
+                                    <div class="branch-title-wrap">
+                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                                        <span class="branch-city-name"><t t-if="is_ar">الرياض - فرع الريل 2</t><t t-else="">Riyadh - Alreel 2</t></span>
+                                    </div>
+                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                                    </a>
+                                </div>
+                                <p class="branch-short-address">
+                                    <t t-if="is_ar">شارع عمر المختار، حي ثليم، الرياض</t>
+                                    <t t-else="">Omar Al Mukhtar St, Thulaim, Riyadh</t>
+                                </p>
+                                <div class="branch-item-footer">
+                                    <span class="status-indicator branch-status-label" data-status-index="1"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                                </div>
+                            </div>
+                
+                            <!-- Branch 3: Jeddah - Al Baladiah -->
+                            <div class="branch-item" data-index="2" data-search="jeddah جدة al baladiah البلدية طريق الستين">
+                                <div class="branch-item-top">
+                                    <div class="branch-title-wrap">
+                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                                        <span class="branch-city-name"><t t-if="is_ar">جدة - فرع البلدية</t><t t-else="">Jeddah - Al Baladiah</t></span>
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/qtTg3upPimNQbpiS6" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                                    </a>
+                                </div>
+                                <p class="branch-short-address">
+                                    <t t-if="is_ar">بداية طريق الستين، حي البلدية، جدة 23334</t>
+                                    <t t-else="">Al Sittin Rd, Al Baladiah District, Jeddah 23334</t>
+                                </p>
+                                <div class="branch-item-footer">
+                                    <span class="status-indicator branch-status-label" data-status-index="2"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                                </div>
+                            </div>
+                
+                            <!-- Branch 4: Jeddah - Al Nakheel -->
+                            <div class="branch-item" data-index="3" data-search="jeddah جدة al nakheel النخيل عارف حكمت arif hikmat">
+                                <div class="branch-item-top">
+                                    <div class="branch-title-wrap">
+                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                                        <span class="branch-city-name"><t t-if="is_ar">جدة - فرع النخيل</t><t t-else="">Jeddah - Al Nakheel</t></span>
+                                    </div>
+                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                                    </a>
+                                </div>
+                                <p class="branch-short-address">
+                                    <t t-if="is_ar">شارع عارف حكمت، حي النخيل، جدة 23241</t>
+                                    <t t-else="">Arif Hikmat St, Al Nakheel, Jeddah 23241</t>
+                                </p>
+                                <div class="branch-item-footer">
+                                    <span class="status-indicator branch-status-label" data-status-index="3"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                                </div>
+                            </div>
+                
+                            <!-- Branch 5: Dammam -->
+                            <div class="branch-item" data-index="4" data-search="dammam الدمام al muhammadiyah المحمدية عمر بن عبد العزيز omar bin abdulaziz">
+                                <div class="branch-item-top">
+                                    <div class="branch-title-wrap">
+                                        <img src="https://www.edadcom.com/web/image/384148-bc35a528/store-icon.svg?height=256" alt="building-store-icon" fetchpriority="high" loading="eager"/>
+                                        <span class="branch-city-name"><t t-if="is_ar">الدمام - فرع المحمدية</t><t t-else="">Dammam - Al Muhammadiyah</t></span>
+                                    </div>
+                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735" target="_blank" rel="noopener" class="branch-nav-btn" title="Directions">
+                                        <img src="https://www.edadcom.com/web/image/384149-95937da7/view-map-icon.svg?height=256" alt="map-icon" fetchpriority="high" loading="eager"/>
+                                    </a>
+                                </div>
+                                <p class="branch-short-address">
+                                    <t t-if="is_ar">6869 شارع عمر بن عبد العزيز، حي المحمدية، الدمام 32432</t>
+                                    <t t-else="">6869 Omar Bin Abdulaziz St, Al Muhammadiyah, Dammam 32432</t>
+                                </p>
+                                <div class="branch-item-footer">
+                                    <span class="status-indicator branch-status-label" data-status-index="4"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                                    <span class="details-link"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t> <i t-att-class="'fa fa-angle-left' if is_ar else 'fa fa-angle-right'"/></span>
+                                </div>
+                            </div>
+                
+                            <div id="noBranchFound" class="no-branch-msg d-none">
+                                <i class="fa fa-info-circle"/> 
+                                <t t-if="is_ar">لا توجد فروع مطابقة للبحث</t>
+                                <t t-else="">No branches found matching your search</t>
+                            </div>
+                        </aside>
+                
+                        <!-- Right Column: Interactive Map + Interactive Details Section -->
+                        <main class="branch-view-area">
+                            
+                            <!-- Map Container -->
+                            <div class="map-shell">
+                                
+                                <iframe id="mapResetBtn" src="https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" t-att-title="'خريطة فروع عددكم' if is_ar else 'Edadcom branches map'">
+                                </iframe>
+                            </div>
+                
+                            <!-- Detailed Info Box -->
+                            <div class="branch-detail-panel" id="branchDetailPanel">
+                                
+                                <!-- Panel Header -->
+                                <div class="detail-panel-header">
+                                    <span class="status-indicator" id="detailStatus"><span class="dot"/> <span class="status-text"><t t-if="is_ar">مفتوح</t><t t-else="">Open</t></span></span>
+                                    <span class="details-badge"><t t-if="is_ar">التفاصيل</t><t t-else="">Details</t></span>
+                                </div>
+                
+                                <!-- Detail Body -->
+                                <div class="detail-panel-body">
+                                    
+                                    <!-- Working Hours -->
+                                    <div class="detail-row">
+                                        <div class="detail-row-header">
+                                            <img src="https://www.edadcom.com/web/image/384273-7ff72ebe/clock-icon.svg?height=256" alt="working-hours-icon" fetchpriority="high" loading="eager"/>
+                                            <span class="detail-title"><t t-if="is_ar">أوقات العمل</t><t t-else="">Working Hours</t></span>
+                                        </div>
+                                        <div class="detail-row-content">
+                                            <p class="days-text" id="detailDays"><t t-if="is_ar">السبت - الخميس: 8:00 صباحاً - 9:00 مساءً</t><t t-else="">Saturday - Thursday: 8:00 AM - 9:00 PM</t></p>
+                                            <p class="time-text" id="detailTime"><t t-if="is_ar">الجمعة: 4:00 مساءً - 8:00 مساءً</t><t t-else="">Friday: 4:00 PM - 8:00 PM</t></p>
+                                        </div>
+                                    </div>
+                
+                                    <!-- Phone Number -->
+                                    <div class="detail-row">
+                                        <div class="detail-row-header">
+                                            <img src="https://www.edadcom.com/web/image/384274-bb49e173/mobile-phone-icon.svg?height=256" alt="phone-icon" fetchpriority="high" loading="eager"/>
+                                            <span class="detail-title"><t t-if="is_ar">رقم الهاتف</t><t t-else="">Phone Number</t></span>
+                                        </div>
+                                        <div class="detail-row-content">
+                                            <a href="tel:920011599" id="detailPhone" class="detail-link-text">+966 9200 11599</a>
+                                        </div>
+                                    </div>
+                
+                                    <!-- Location -->
+                                    <div class="detail-row">
+                                        <div class="detail-row-header">
+                                            <img src="https://www.edadcom.com/web/image/384275-906d1709/marker-pin-icon.svg?height=256" alt="location-icon" fetchpriority="high" loading="eager"/>
+                                            <span class="detail-title"><t t-if="is_ar">الموقع</t><t t-else="">Location</t></span>
+                                        </div>
+                                        <div class="detail-row-content">
+                                            <p class="address-text" id="detailAddress"><t t-if="is_ar">طريق عمر بن الخطاب، الريل، الرياض 12645</t><t t-else="">Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645</t></p>
+                                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875" target="_blank" rel="noopener" id="detailDirectionsUrl" class="get-directions-btn">
+                                                <t t-if="is_ar">الحصول على الاتجاهات</t><t t-else="">Get Directions</t>
+                                            </a>
+                                        </div>
+                                    </div>
+                
+                                </div>
+                            </div>
+                
+                        </main>
+                    </div>
+    
+                 <section class="support" aria-labelledby="support-title">
+                    <div class="shell">
+                        <div class="support-card">
+                            <div>
+                                <span class="eyebrow"><t t-if="is_ar">خدمة ما بعد البيع</t><t t-else="">After-Sales Support</t></span>
+                                <h2 id="support-title"><t t-if="is_ar">العلاقة مع العميل لا تنتهي عند الشراء.</t><t t-else="">The customer relationship does not end at checkout.</t></h2>
+                                <p><t t-if="is_ar">نوفر قنوات واضحة للاستفسارات وخدمة العملاء والدعم بعد البيع، كما تتوفر مراكز صيانة معتمدة لمعدات CAT وHD وفق شروط الضمان.</t><t t-else="">We provide clear channels for enquiries, customer service, and after-sales support. Authorized service centers are also available for CAT and HD equipment in accordance with warranty terms, supporting customers beyond the purchase.</t></p>
+                            </div>
+                            <div class="support-actions">
+                                <a href="tel:+966920011599" class="btnx btn-primaryx"><i class="fa fa-phone" aria-hidden="true"/>920011599</a>
+                                <a href="/contactus" class="btnx btn-secondaryx"><i class="fa fa-envelope-o" aria-hidden="true"/><t t-if="is_ar">تواصل معنا</t><t t-else="">Contact Us</t></a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            <script type="text/javascript">
+            //
+                (function () {
+                    var overviewMap = 'https://www.google.com/maps?q=Edadcom+Trading+Company+Saudi+Arabia&amp;z=5&amp;output=embed';
+                    
+                    // 0: Sun, 1: Mon, 2: Tue, 3: Wed, 4: Thu, 5: Fri, 6: Sat
+                    var branchesData = [
+                        {
+                            city_ar: "الرياض - فرع الريل",
+                            city_en: "Riyadh - Alreel Branch",
+                            address_ar: "طريق عمر بن الخطاب، الريل، الرياض 12645",
+                            address_en: "Omar Ibn Al Khattab Rd, Alreel, Riyadh 12645",
+                            days_ar: "السبت - الخميس: 8:00 صباحاً - 9:00 مساءً",
+                            days_en: "Saturday - Thursday: 8:00 AM - 9:00 PM",
+                            time_ar: "الجمعة: 4:00 مساءً - 8:00 مساءً",
+                            time_en: "Friday: 4:00 PM - 8:00 PM",
+                            phone: "+966 9200 11599",
+                            workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                            startMin: 8 * 60,            // 8:00
+                            endMin: 21 * 60,            // 21:00
+                            friStartMin: 16 * 60,        // Friday 16:00
+                            friEndMin: 20 * 60,          // Friday 20:00
+                            query: "24.6415977,46.7220875",
+                            maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=24.6415977%2C46.7220875"
+                        },
+                        {
+                            city_ar: "الرياض - فرع الريل 2",
+                            city_en: "Riyadh - Alreel 2 Branch",
+                            address_ar: "شارع عمر المختار، حي ثليم، الرياض",
+                            address_en: "Omar Al Mukhtar St, Thulaim, Riyadh",
+                            days_ar: "الأحد - الخميس",
+                            days_en: "Sunday- Thursday",
+                            time_ar: "8:00 صباحاً - 8:00 مساءً",
+                            time_en: "8:00 AM - 8:00 PM",
+                            phone: "+966 9200 11599",
+                            workDays: [0, 1, 2, 3, 4],    // Sun - Thu
+                            startMin: 8 * 60,            // 8:00
+                            endMin: 20 * 60,             // 20:00
+                            query: "24.6429465,46.7262959",
+                            maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=24.6429465%2C46.7262959"
+                        },
+                        {
+                            city_ar: "جدة - فرع البلدية",
+                            city_en: "Jeddah - Al Baladiah Branch",
+                            address_ar: "بداية طريق الستين، حي البلدية، جدة 23334",
+                            address_en: "Al Sittin Rd, Al Baladiah District, Jeddah 23334",
+                            days_ar: "السبت - الخميس",
+                            days_en: "Saturday- Thursday",
+                            time_ar: "8:00 صباحاً - 8:00 مساءً",
+                            time_en: "8:00 AM - 8:00 PM",
+                            phone: "+966 9200 11599",
+                            workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                            startMin: 8 * 60,            // 8:00
+                            endMin: 20 * 60,            // 20:00
+                            query: "شركة عددكم التجارية جدة Edadcom Trading Co, طريق الستين, البلدية, جدة 23334",
+                            maps_url: "https://maps.app.goo.gl/qtTg3upPimNQbpiS6"
+                        },
+                        {
+                            city_ar: "جدة - فرع النخيل",
+                            city_en: "Jeddah - Al Nakheel Branch",
+                            address_ar: "شارع عارف حكمت، حي النخيل، جدة 23241",
+                            address_en: "Arif Hikmat St, Al Nakheel, Jeddah 23241",
+                            days_ar: "السبت - الخميس",
+                            days_en: "Saturday- Thursday",
+                            time_ar: "8:00 صباحاً - 6:00 مساءً",
+                            time_en: "8:00 AM - 6:00 PM",
+                            phone: "+966 9200 11599",
+                            workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                            startMin: 8 * 60,            // 8:00
+                            endMin: 18 * 60,            // 18:00
+                            query: "21.5186413,39.2508771",
+                            maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=21.5186413%2C39.2508771"
+                        },
+                        {
+                            city_ar: "الدمام - فرع المحمدية",
+                            city_en: "Dammam - Al Muhammadiyah Branch",
+                            address_ar: "6869 شارع عمر بن عبد العزيز، حي المحمدية، الدمام 32432",
+                            address_en: "6869 Omar Bin Abdulaziz St, Al Muhammadiyah, Dammam 32432",
+                            days_ar: "السبت - الخميس",
+                            days_en: "Saturday- Thursday",
+                            time_ar: "8:00 صباحاً - 8:00 مساءً",
+                            time_en: "8:00 AM - 8:00 PM",
+                            phone: "+966 9200 11599",
+                            workDays: [0, 1, 2, 3, 4, 6], // Sat - Thu
+                            startMin: 8 * 60,            // 8:00
+                            endMin: 20 * 60,            // 20:00
+                            query: "26.4455411,50.0566735",
+                            maps_url: "https://www.google.com/maps/dir/?api=1&amp;destination=26.4455411%2C50.0566735"
+                        }
+                    ];
+
+                    // Helper to check if branch is currently open (Saudi Arabia Time UTC+3)
+                    function isBranchOpen(branch) {
+                        try {
+                            var saudiDate = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Riyadh" }));
+                            var currentDay = saudiDate.getDay();
+                            var currentMinutes = saudiDate.getHours() * 60 + saudiDate.getMinutes();
+
+                            if (currentDay === 5 &amp;&amp; branch.friStartMin != null) {
+                                return currentMinutes &gt;= branch.friStartMin &amp;&amp; currentMinutes &lt; branch.friEndMin;
+                            }
+
+                            var isDayAllowed = branch.workDays.indexOf(currentDay) !== -1;
+                            var isTimeAllowed = currentMinutes &gt;= branch.startMin &amp;&amp; currentMinutes &lt; branch.endMin;
+
+                            return isDayAllowed &amp;&amp; isTimeAllowed;
+                        } catch (e) {
+                            return true;
+                        }
+                    }
+
+                    function initStoresPage() {
+                        var root = document.querySelector('.edadcom-stores-page');
+                        if (!root) return;
+
+                        var isAr = root.getAttribute('dir') === 'rtl';
+                        var branchItems = root.querySelectorAll('.branch-item');
+                        var mapIframe = root.querySelector('#edadcomBranchesMap');
+                        var resetBtn = root.querySelector('#mapResetBtn');
+                        
+                        var detailDays = root.querySelector('#detailDays');
+                        var detailTime = root.querySelector('#detailTime');
+                        var detailPhone = root.querySelector('#detailPhone');
+                        var detailAddress = root.querySelector('#detailAddress');
+                        var detailDirectionsUrl = root.querySelector('#detailDirectionsUrl');
+                        var detailStatus = root.querySelector('#detailStatus');
+
+                        // Initialize all branch badges (Open/Closed status)
+                        function updateAllStatusBadges() {
+                            branchesData.forEach(function (branch, idx) {
+                                var open = isBranchOpen(branch);
+                                var statusElements = root.querySelectorAll('.branch-status-label[data-status-index="' + idx + '"]');
+                                
+                                statusElements.forEach(function (el) {
+                                    var textSpan = el.querySelector('.status-text');
+                                    if (open) {
+                                        el.classList.remove('is-closed');
+                                        if (textSpan) textSpan.textContent = isAr ? 'مفتوح' : 'Open';
+                                    } else {
+                                        el.classList.add('is-closed');
+                                        if (textSpan) textSpan.textContent = isAr ? 'مغلق' : 'Closed';
+                                    }
+                                });
+                            });
+                        }
+
+                        // Update detail card &amp; map
+                        function updateDetailsAndMap(index) {
+                            var data = branchesData[index];
+                            if (!data) return;
+
+                            // Update Map
+                            if (mapIframe &amp;&amp; data.query) {
+                                mapIframe.src = 'https://www.google.com/maps?q=' + encodeURIComponent(data.query) + '&amp;z=16&amp;output=embed';
+                            }
+
+                            // Update Status in detail box
+                            var open = isBranchOpen(data);
+                            if (detailStatus) {
+                                var statusText = detailStatus.querySelector('.status-text');
+                                if (open) {
+                                    detailStatus.classList.remove('is-closed');
+                                    if (statusText) statusText.textContent = isAr ? 'مفتوح' : 'Open';
+                                } else {
+                                    detailStatus.classList.add('is-closed');
+                                    if (statusText) statusText.textContent = isAr ? 'مغلق' : 'Closed';
+                                }
+                            }
+
+                            // Update Info in Details Panel
+                            if (detailDays) detailDays.textContent = isAr ? data.days_ar : data.days_en;
+                            if (detailTime) detailTime.textContent = isAr ? data.time_ar : data.time_en;
+                            if (detailPhone) {
+                                detailPhone.textContent = data.phone;
+                                detailPhone.setAttribute('href', 'tel:920011599');
+                            }
+                            if (detailAddress) detailAddress.textContent = isAr ? data.address_ar : data.address_en;
+                            if (detailDirectionsUrl) detailDirectionsUrl.setAttribute('href', data.maps_url);
+
+                            // Active highlight state
+                            branchItems.forEach(function(item) {
+                                item.classList.remove('is-active');
+                            });
+
+                            var currentItem = root.querySelector('.branch-item[data-index="' + index + '"]');
+                            if (currentItem) {
+                                currentItem.classList.add('is-active');
+                            }
+                        }
+
+                        // Initial status run
+                        updateAllStatusBadges();
+                        updateDetailsAndMap(0);
+
+                        // Branch card click handler
+                        branchItems.forEach(function (item) {
+                            item.addEventListener('click', function (e) {
+                                if (e.target.closest('.branch-nav-btn')) return;
+
+                                var index = parseInt(this.getAttribute('data-index'), 10);
+                                updateDetailsAndMap(index);
+
+                                if (window.innerWidth &lt; 992 &amp;&amp; mapIframe) {
+                                    mapIframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }
+                            });
+                        });
+
+                        // Reset Map Button Handler
+                        if (resetBtn &amp;&amp; mapIframe) {
+                            resetBtn.addEventListener('click', function () {
+                                mapIframe.src = overviewMap;
+                                branchItems.forEach(function(item) {
+                                    item.classList.remove('is-active');
+                                });
+                            });
+                        }
+
+                    }
+
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', initStoresPage);
+                    } else {
+                        initStoresPage();
+                    }
+                })();
+            //
+            </script>
         </div>
     </t>
 </t>
-
 
 
